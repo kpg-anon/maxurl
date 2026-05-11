@@ -118341,6 +118341,14 @@ var $$IMU_EXPORT$$;
 			if (!options.automatic) {
 				popup_hold = false;
 				override_album = null;
+
+				// Drop the remembered zoom on user-initiated resets so the
+				// next manual popup (and any gallery navigations it spawns)
+				// starts from the configured fit/fill behavior instead of
+				// inheriting a zoom level from a previous popup session.
+				if (get_single_setting("mouseover_zoom_use_last") !== "always") {
+					popup_last_zoom = null;
+				}
 			}
 
 			if (!options.new_popup) {
