@@ -77,7 +77,7 @@ var __assign = (this && this.__assign) || function() {
 // @description:zh-TW 為11,000多個網站查找更大或原始圖像
 // @description:zh-HK 為11,000多個網站查找更大或原始圖像
 // @namespace         http://tampermonkey.net/
-// @version           2026.11.0
+// @version           2026.11.1
 // @author            qsniyg
 // @homepageURL       https://qsniyg.github.io/maxurl/options.html
 // @supportURL        https://github.com/qsniyg/maxurl/issues
@@ -107,8 +107,8 @@ var __assign = (this && this.__assign) || function() {
 // @run-at            document-start
 // @license           Apache-2.0
 // non-greasyfork/oujs versions need updateURL and downloadURL to auto-update for certain userscript managers
-// @updateURL         https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript.meta.js
-// @downloadURL       https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript_smaller.user.js
+// @updateURL         https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript.meta.js
+// @downloadURL       https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript_smaller.user.js
 // imu:require_rules  (this is replaced by the build system for userscript versions that require external rules)
 // ==/UserScript==
 // If you see "A userscript wants to access a cross-origin resource.", it's used for:
@@ -216,12 +216,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var archive_options_page = "https://web.archive.org/web/20210328063940/https://qsniyg.github.io/maxurl/options.html";
 	var preferred_options_page = options_page;
 	var firefox_addon_page = "https://addons.mozilla.org/en-US/firefox/addon/image-max-url/";
-	var userscript_update_url = "https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript_smaller.user.js";
+	var userscript_update_url = "https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript_smaller.user.js";
 	var greasyfork_update_url = userscript_update_url;
 	//var greasyfork_update_url = "https://greasyfork.org/scripts/36662-image-max-url/code/Image%20Max%20URL.user.js";
 	var github_issues_page = "https://github.com/qsniyg/maxurl/issues";
 	var imu_icon = "https://raw.githubusercontent.com/qsniyg/maxurl/b5c5488ec05e6e2398d4e0d6e32f1bbad115f6d2/resources/logo_256.png";
-	var current_version = "2026.11.0";
+	var current_version = "2026.11.1";
 	var imagetab_ok_override = false;
 	var has_ffmpeg_lib = true;
 	// -- Currently this is unused, it'll be used in a future release (to workaround the 1MB and 2MB limits for OUJS and Greasyfork respectively) --
@@ -527,10 +527,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var base64_decode_urlsafe = function(s) {
 		return base64_decode_base(s, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
 	};
-	var base64_decode, base64_encode, is_array, array_indexof, string_indexof, 
-	// https://www.bing.com/ overrides Blob
-	// https://www.dpreview.com/ overrides URL
-	native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, set_interval, clear_interval, document_createElement;
+	var base64_decode, base64_encode, is_array, array_indexof, string_indexof, native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, set_interval, clear_interval, document_createElement;
 	if (is_node) {
 		base64_decode = function(a) {
 			return Buffer.from(a, 'base64').toString('binary');
@@ -763,7 +760,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		get_compat_base64();
 		var get_compat_array_indexof = function() {
-			// https://www.mycomicshop.com/search?minyr=1938&maxyr=1955&TID=29170235
 			// this site replaces Array.indexOf
 			// cache Array.prototype.indexOf in case it changes while the script is executing
 			var array_prototype_indexof = Array.prototype.indexOf;
@@ -2053,7 +2049,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var headers_to_set = {};
 				if (data.imu_mode === "document" || data.imu_mode === "iframe") {
 					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9";
-					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8";
 					headers_to_set["Sec-Fetch-Dest"] = data.imu_mode === "document" ? "document" : "iframe";
 					headers_to_set["Sec-Fetch-Mode"] = "navigate";
 					headers_to_set["Sec-Fetch-Site"] = data.imu_mode === "document" ? "same-origin" : "cross-site";
@@ -2313,16 +2310,25 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		return filename;
 	};
 	var is_same_origin = function(url1, url2) {
-		// https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 		// FIXME: this returns failure for http://site.com:80/ and http://site.com/
 		var norm = function(url) { return url.replace(/^([a-z]+:\/\/[^/]+\/+).*/, "$1"); };
 		return norm(url1) === norm(url2);
 	};
-	var finalize_imu_headers = function(headers) {
+	var finalize_imu_headers = function(headers, imu_obj) {
 		headers = deepcopy(headers);
+		if (!headers || Object.keys(headers).length === 0) {
+			var referer_host = window.location.href;
+			if (!/^https?:\/\//.test(referer_host)) // e.g. file://
+				referer_host = "";
+			headers = {
+				//"Origin": url_domain,
+				"Referer": referer_host
+			};
+		} else if (!headers.Origin && !headers.origin) {
+			//headers.Origin = url_domain;
+		}
 		if (settings.disable_webp_autoconvert && headerobj_get(headers, "Accept") === void 0) {
 			// squarespace requires */*;q=0.8 instead of */*
-			// https://images.squarespace-cdn.com/content/v1/63beb1552f2a41471a264ee4/324d8a8c-510e-43e1-9646-d09969f9519b/Copy+of+92130_STA_Polyster_009_23.jpeg?format=original
 			headerobj_set(headers, "Accept", "*/*;q=0.8");
 		}
 		if (headerobj_get(headers, "Accept")) {
@@ -2331,6 +2337,34 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 			if (headerobj_get(headers, "Pragma") === void 0) {
 				headerobj_set(headers, "Pragma", "no-cache");
+			}
+		}
+		var add_headers = {};
+		if (imu_obj) {
+			if (imu_obj.media_info && imu_obj.media_info.type === "image") {
+				add_headers["Sec-Fetch-Dest"] = "image";
+				add_headers["Sec-Fetch-Mode"] = "no-cors";
+			}
+			if (imu_obj.url && headerobj_get(headers, "Referer") !== void 0) {
+				var referer = headerobj_get(headers, "Referer");
+				var imu_domain = get_domain_from_url(imu_obj.url);
+				var referer_domain = get_domain_from_url(referer);
+				if (imu_domain === referer_domain) {
+					add_headers["Sec-Fetch-Site"] = "same-origin";
+				} else {
+					var imu_domain_nosub = get_domain_nosub(imu_domain);
+					var referer_domain_nosub = get_domain_nosub(referer_domain);
+					if (imu_domain_nosub === referer_domain_nosub) {
+						add_headers["Sec-Fetch-Site"] = "same-site";
+					} else {
+						add_headers["Sec-Fetch-Site"] = "cross-site";
+					}
+				}
+			}
+		}
+		for (var header in add_headers) {
+			if (headerobj_get(headers, header) === void 0) {
+				headerobj_set(headers, header, add_headers[header]);
 			}
 		}
 		return headers;
@@ -2387,8 +2421,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return do_browser_download(imu, filename, cb);
 		}
 		imu = deepcopy(imu);
-		if (imu.headers)
-			imu.headers = finalize_imu_headers(imu.headers);
+		imu.headers = finalize_imu_headers(imu.headers, imu);
 		if (is_extension) {
 			extension_send_message({
 				type: "download",
@@ -7582,6 +7615,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		disable_keybind_when_editing: true,
 		enable_gm_download: true,
 		gm_download_max: 15,
+		popup_download_transformed_images: false,
+		rotated_image_max_quality: 0.92,
 		enable_chunked_download: false,
 		// thanks to pax romana on discord for the idea: https://github.com/qsniyg/maxurl/issues/372
 		// this must be false, because it requires a permission
@@ -7861,6 +7896,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		mouseover_allow_popup_when_fullscreen: false,
 		//mouseover_support_pointerevents_none: false,
 		mouseover_find_els_mode: "hybrid",
+		popup_reset_pointerevents: true,
 		popup_allow_cache: true,
 		popup_cache_duration: 30,
 		popup_cache_itemlimit: 20,
@@ -10177,6 +10213,27 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			category: "popup",
 			subcategory: "behavior"
 		},
+		popup_download_transformed_images: {
+			name: "Download transformed images",
+			description: "Exports transformed popup images so manual rotation or flip is kept in downloads. When disabled, downloads use the original media file.",
+			requires: "action:popup",
+			category: "popup",
+			subcategory: "behavior",
+			advanced: true
+		},
+		rotated_image_max_quality: {
+			name: "Maximum quality for transformed JPEG downloads",
+			description: "Caps the quality used when exporting transformed popup images as JPEG. PNG exports remain lossless.",
+			requires: {
+				popup_download_transformed_images: true
+			},
+			type: "number",
+			number_min: 0,
+			number_max: 1,
+			category: "popup",
+			subcategory: "behavior",
+			advanced: true
+		},
 		mouseover_close_key: {
 			name: "Close key",
 			description: "Closes the popup when this key is pressed. Currently, ESC will also close the popup regardless of the value of this setting.",
@@ -10755,6 +10812,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				"full": "This will result in a much higher CPU load for websites such as Facebook, and will occasionally return the wrong element.\nUse this option with caution."
 			},
 			//advanced: true, // Commenting this out because the option is important
+			category: "popup",
+			subcategory: "source"
+		},
+		popup_reset_pointerevents: {
+			name: "Modify styles when finding elements",
+			description: "Temporarily resets styles that can hinder IMU from finding the media element. This will not affect the flow of the website.",
+			requires: {
+				mouseover: true
+			},
+			advanced: true,
 			category: "popup",
 			subcategory: "source"
 		},
@@ -12627,9 +12694,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	var norm_url = function(url) {
 		return url
-			// https://www.test.com?test -> https://www.test.com/?test
 			.replace(/^([a-z]+:\/\/[^/]+)(\?.*)/, "$1/$2")
-			// https://www.test.com./ -> https://www.test.com/
 			.replace(/^([a-z]+:\/\/[^/]+\.[^/]+)\.([?#/].*)?$/, "$1$2");
 	};
 	var get_base = function(document, url) {
@@ -12964,7 +13029,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		n = n + '';
 		return n.length >= width ? n : new Array(width - n.length + 1).join(z) + n;
 	};
-	// https://www.w3resource.com/javascript-exercises/javascript-string-exercise-28.php
 	function hex_to_ascii(str1) {
 		var hex = str1.toString();
 		var str = '';
@@ -13372,7 +13436,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	}
 	// bug in chrome, see
 	// https://github.com/qsniyg/maxurl/issues/7
-	// https://our.umbraco.org/forum/using-umbraco-and-getting-started/91715-js-error-when-aligning-content-left-center-right-justify-in-richtext-editor
 	if (is_node || true) {
 		fullurl = function(url, x) {
 			return urljoin(url, x, true);
@@ -13802,7 +13865,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 	};
 	var add_scripttag_function = function(body) {
-		// https://violentmonkey.github.io/posts/inject-scripts-with-blob-urls/
 		if (false) {
 			var script = document.createElement("script");
 			script.textContent = body;
@@ -14669,7 +14731,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["imgur_api_fetch_album_media"] = function(do_request, api_cache, type, id, cb) {
 		// another option: https://api.imgur.com/3/image/id?client_id=...
-		//                 https://api.imgur.com/3/album/id?client_id=...
 		// works for logged in accounts, does it work for anonymous accounts too? is there a reason to use this instead?
 		if (type === "album")
 			type = "albums";
@@ -14847,9 +14908,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["wix_image_info"] = function(url) {
 		var obj = {};
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/06653b48-43c3-403f-9d72-c1c5519db560/ddl6lkp-cde05779-5a0a-47d8-8d43-f31a063fd30e.jpg/v1/fill/w_623,h_350,q_100/into_the_light_by_pajunen_ddl6lkp-350t.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/faa48d2d-12c2-43d1-bf23-b5e99857825b/ddo0eau-c742e0f9-07f9-4a22-8d47-933e9fd3fb2b.png/v1/crop/w_244,h_350,x_0,y_0,scl_0.066812705366922,q_70,strp/railway_road_to_the_stars_by_ellysiumn_ddo0eau-350t.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/e04c7e93-4504-4dbe-91f9-fd353fc145f2/dcx503r-30c02b72-c26d-4732-9c9f-14fcbc633aaa.jpg
 		var match = url.match(/^[a-z]+:\/\/[^/]+\/+(?:intermediary\/+)?([if])\/+[-0-9a-f]{20,}\/+[^/?]+([?#].*)?$/);
 		if (match) {
 			if (match[3] && match[3][0] === "?") {
@@ -14897,7 +14955,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return null;
 		// needed to avoid constant reloading between /intermediary/ and /f/.*?token
 		// thanks to Wisedrow on discord for reporting
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/4ac770c0-c37b-43a0-866f-2a2707ea61c7/d854mkr-cf30cc53-6b99-4651-916d-1703c943255c.jpg
 		if (info1.original && info2.original) {
 			if (info2.has_token) {
 				return url1;
@@ -14935,9 +14992,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return newsrc;
 		}
 		// thanks to MrSeyker on github: https://github.com/qsniyg/maxurl/issues/616#issuecomment-762570739
-		// https://www.deviantart.com/hugotendaz/art/Rosetta-The-Best-Buns-Cartoony-PinUp-Comm-729023803
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a776a3e5-3e6f-4f61-89b7-1724ab9c2567/dc21id7-2610a389-46ea-4388-83ec-e144cfa0b73c.jpg?token=... -- 71kb
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/a776a3e5-3e6f-4f61-89b7-1724ab9c2567/dc21id7-2610a389-46ea-4388-83ec-e144cfa0b73c.jpg -- 43kb, visible artifacting
 		if (!/^[a-z]+:\/\/[^/]+\/+f\/+[-0-9a-f]{36}\/+[a-z0-9]{5,}-[-0-9a-f]{36}\.[^/.?#]+\?token=[^&]+(?:#.*)?$/.test(src)) {
 			newsrc = src.replace(/(:\/\/[^/]*\/)(f\/+[-0-9a-f]{36}\/+.*?)[?&]token=.*$/, "$1intermediary/$2");
 			if (newsrc !== src) {
@@ -14965,9 +15019,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["deviantart_fullimage"] = function(options, api_cache, src, id, cb) {
 		// animated:
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-5342115a-06a6-4f89-9c54-a2843719553a.jpg/v1/fit/w_150,h_150,q_70,strp/spaghetti_high_by_f1x_2_ddabn1h-150.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-5342115a-06a6-4f89-9c54-a2843719553a.jpg -- 1920x1080, but original size says 1280x720 and is animated. however, it doesn't look upscaled either
-		//   https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-1d7ac558-1fa8-4943-a3b6-0ad8b06be106.gif
 		common_functions["deviantart_page_from_id"](options.do_request, api_cache, id, function(result) {
 			if (!result) {
 				return cb(null);
@@ -15050,8 +15101,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						for (var i = types.length - 1; i >= 0; i--) {
 							var link = null;
 							var tokenid = 0;
-							// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/40458dca-4360-4b4b-8aca-ba831f8db36d/ddsdflz-9484b31e-187e-4761-9724-6853698242a7.png/v1/fill/w_712,h_1123,q_100/morning_sun_by_pegaite_ddsdflz-pre.png
-							// https://www.deviantart.com/pegaite/art/Morning-Sun-833716295
 							if ("r" in types[i] && types[i].r < deviation_media.token.length)
 								tokenid = types[i].r;
 							var tokenq = "?token=" + deviation_media.token[tokenid];
@@ -15336,7 +15385,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (newurl !== image_url)
 			return newurl;
 		// thanks to robindz on github for reporting: https://github.com/qsniyg/maxurl/issues/983
-		// https://scontent-bru2-1.cdninstagram.com/v/t51.2885-15/e35/271760634_141729454899363_6673546970842196313_n.webp.jpg
 		newurl = image_url.replace(/.*\/([^/.?#]*)\.[^/]*(?:[?#].*)?$/, "$1");
 		if (newurl === image_url)
 			return null;
@@ -15638,7 +15686,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		var get_www_claim = function(cb) {
 			if (get_localstorage) {
-				// https://www.instagram.com/static/bundles/es6/ConsumerLibCommons.js/...
 				get_localstorage("https://www.instagram.com/", ["www-claim-v2"], function(data) {
 					if (data && data["www-claim-v2"]) {
 						cb(data["www-claim-v2"]);
@@ -15714,7 +15761,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				} catch (e) {
 					console_warn("Unable to find maxTouchPoints");
 				}
-				// https://www.instagram.com/static/bundles/es6/ConsumerLibCommons.js/...
 				var headers = {
 					"Accept": "*/*",
 					"X-ASBD-ID": "359341", // .ASBD_ID, todo: fetch! -- same as of june 28 2022
@@ -15728,7 +15774,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					"X-IG-App-ID": "936619743392459", // instagramWebDesktopFBAppId
 					"X-IG-Max-Touch-Points": maxtouchpoints,
 					"X-Requested-With": "XMLHttpRequest",
-					"Origin": "https://www.instagram.com",
+					"Origin": "https://www.instagram.com", // FIXME: remove?
 					"Referer": "https://www.instagram.com/",
 					"Sec-Fetch-Site": "same-origin",
 					"Sec-Fetch-Mode": "cors",
@@ -16145,8 +16191,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			var candidates_sorter = function(a, b) {
 				// thanks to robindz on github: https://github.com/qsniyg/maxurl/issues/1000
-				// https://www.instagram.com/p/B7AXLsplw6Y/
-				// https://www.instagram.com/p/B8BFW14Ffwz/
 				if (!a.is_unprocessed || !b.is_unprocessed) {
 					if (a.is_unprocessed)
 						return -1;
@@ -16265,8 +16309,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				if (node.video_url) {
 					// width/height corresponds to the image, not the video
 					// apparently not anymore?
-					// https://www.instagram.com/p/CAIJRpshE0z/ (thanks to fireattack on discord)
-					// https://www.instagram.com/p/CAatETTofMK/ graphql returns 640x640 but states it to be 750x750. app api returns 720x720, but is of a lower quality than 640x640 (thanks to remlap and Regis on discord)
 					//width = 0;
 					//height = 0;
 					// This is a terrible hack, but it works
@@ -16935,7 +16977,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 			// home
 			if (current.tagName === "ARTICLE" && host_url.match(/:\/\/[^/]+\/+(?:[?#].*)?$/)) {
-				var timeel = current.querySelector("a > time");
+				var timeel = current.querySelector("a time");
 				if (!timeel)
 					timeel = current.querySelector("a > div > time");
 				if (timeel) {
@@ -16955,7 +16997,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 			// stories
-			// https://www.instagram.com/stories/hollyearl__/2271839116690161119/
 			if (current.tagName === "BODY" && host_url.match(/:\/\/[^/]*\/+stories\/+([^/]*)(?:\/+[0-9]+)?\/*(?:[?#].*)?$/)) {
 				// try to find image instead of video because video ids change for app stories
 				var newel = common_functions["instagram_get_el_for_imageid"](element);
@@ -17252,7 +17293,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 	};
 	common_functions["get_tiktok_from_ttloader"] = function(site, api_cache, do_request, url, cb) {
-		// https://codecanyon.net/item/tiktok-video-downloader-wordpress-plugin/26370715
 		// returns hd (720p)
 		// ttloader.com, onlinetik.com, demo.wppress.net, tiktokdownloader.in, savevideo.ninja
 		// uses older versions (watermarked):
@@ -17380,8 +17420,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		});
 	};
 	common_functions["get_tiktok_from_socialvideodownloader"] = function(site, api_cache, do_request, url, cb) {
-		// https://codecanyon.net/item/social-video-downloader-wordpress-plugin/26563734?s_rank=3
-		// https://demo.wppress.net/social-video-downloader/
 		// hd:
 		// savevideo.ninja (thanks to remlap on discord)
 		var cache_key = site + ":" + url;
@@ -17802,7 +17840,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					do_request({
 						// &ratio=1080p actually lowers the resolution to 480x* (instead of 576x*):
 						// &ratio=default returns the original version (thanks to remlap on discord)
-						// https://www.tiktok.com/@mariamenounos/video/6830547359403937030
 						url: request_url,
 						headers: {
 							Referer: "https://www.tiktok.com/",
@@ -17816,7 +17853,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						onload: function(resp) {
 							if (resp.readyState !== 4)
 								return;
-							// https://www.tiktok.com/@auliicravalho/video/6813323310521224454 - returns 302
 							// sometimes it can return 503 (service unavailable), but still return a video url (thanks to JoshuaCalvert on discord for reporting)
 							//   the video url still doesn't work though, so let's not check for that?
 							if (resp.status === 503) {
@@ -18389,7 +18425,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						var ext = item.url.replace(/^[^?#]+\.([^/.?#]+)(?:[?#].*)?$/, "$1");
 						if (ext !== item.url) {
 							if (!item.codecs) {
-								// https://cconcolato.github.io/media-mime-support/
 								if (ext === "mp4") {
 									//item.codecs = "avc1.640028";
 									item.codecs = "avc1.4d401f";
@@ -18601,6 +18636,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	common_functions["get_ldjsons"] = function(resptext) {
 		var ldjsons = [];
 		var matches = match_all(resptext, /<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+		if (!matches)
+			return [];
 		for (var _i = 0, matches_3 = matches; _i < matches_3.length; _i++) {
 			var match = matches_3[_i];
 			var json = null;
@@ -18610,9 +18647,26 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				console_error(e);
 				continue;
 			}
+			if (json.mainEntity) {
+				for (var key in json.mainEntity) {
+					if (!(key in json))
+						json[key] = json.mainEntity[key];
+				}
+			}
 			ldjsons.push(json);
 		}
 		return ldjsons;
+	};
+	common_functions["get_full_ldjson"] = function(resptext) {
+		var result = {};
+		var ldjsons = common_functions["get_ldjsons"](resptext);
+		for (var _i = 0, ldjsons_1 = ldjsons; _i < ldjsons_1.length; _i++) {
+			var ldjson = ldjsons_1[_i];
+			for (var key in ldjson) {
+				result[key] = ldjson[key];
+			}
+		}
+		return result;
 	};
 	common_functions["fill_ldjson"] = function(urls, resp, options) {
 		if (!options)
@@ -18638,9 +18692,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (typeof options.ldjson === "string") {
 			ldjsontxt = options.ldjson;
 		} else {
-			var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
-			if (ldjsonmatch)
-				ldjsontxt = ldjsonmatch[1];
+			if (options.ldjson) {
+				ldjson = common_functions["get_full_ldjson"](resp.responseText);
+			} else {
+				var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+				if (ldjsonmatch)
+					ldjsontxt = ldjsonmatch[1];
+			}
 		}
 		if (ldjsontxt && options.ldjson) {
 			try {
@@ -18663,11 +18721,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (!ogtitle)
 			ogtitle = ldjson.name;
 		if (!ogtitle)
+			ogtitle = ldjson.caption; // cosmos.so
+		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "twitter:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "title");
+		if (!ogtitle)
+			ogtitle = ldjson.description;
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:description");
 		if (!ogtitle)
@@ -18681,7 +18743,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			created_date = new Date(ldjson.datePublished).getTime();
 		if (!created_date) {
 			// thanks to Bayraktar on discord for reporting:
-			// https://music.apple.com/us/album/loud-deluxe/1440895867
 			var date = get_meta(resp.responseText, "music:release_date");
 			if (date)
 				created_date = new Date(date).getTime();
@@ -18695,7 +18756,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				dates.push(created_date);
 			if (ldjson.tracks && is_array(ldjson.tracks)) {
 				// thanks to Bayraktar on discord for reporting:
-				// https://music.apple.com/us/album/loud-deluxe/1440895867
 				// find the latest upload date for any of the tracks
 				for (var _i = 0, _a = ldjson.tracks; _i < _a.length; _i++) {
 					var track = _a[_i];
@@ -19486,13 +19546,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		var newsrc, match;
 		if (string_indexof(obj.url, "/profile_images/") >= 0) {
-			// https://pbs.twimg.com/profile_images/539057632435122178/1_MUcoAZ_bigger.jpeg
-			// https://pbs.twimg.com/profile_images/642139282325417984/uXOHdmTV_mini.png
-			// https://pbs.twimg.com/profile_images/1079712585186852864/l9IiWuzk_reasonably_small.jpg
-			//   https://pbs.twimg.com/profile_images/1079712585186852864/l9IiWuzk.jpg
 			// thanks to Liz on discord:
-			// https://pbs.twimg.com/profile_images/1120032409045602304/id2Moo0W_x96.png
-			//   https://pbs.twimg.com/profile_images/1120032409045602304/id2Moo0W.png
 			//return src.replace(/_[a-zA-Z0-9]+\.([^/_]*)$/, "\.$1");
 			newsrc = obj.url
 				.replace(/[?#].*$/, "")
@@ -19505,11 +19559,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if (string_indexof(obj.url, "/profile_banners/") >= 0) {
-			// https://pbs.twimg.com/profile_banners/811769379020947458/1503413326/1500x500 -- stretched
-			//   https://pbs.twimg.com/profile_banners/811769379020947458/1503413326
 			// thanks to Gyuri on discord:
-			// https://pbs.twimg.com/profile_banners/4746636714/1520928319/1500x500 -- possibly not stretched?
-			//   https://pbs.twimg.com/profile_banners/4746636714/1520928319
 			newsrc = obj.url.replace(/\/[0-9]+x[0-9]+(?:[?#].*)?$/, "");
 			if (newsrc !== obj.url) {
 				obj.url = newsrc;
@@ -19529,8 +19579,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (false && !(/\/(?:card|ad|semantic_core)_img\//.test(obj.url))) {
 			// replace format=jpg to .jpg, doesn't work for /card_img/
 			// doesn't work for some tweet images too (thanks to llacb47 on github for reporting: https://github.com/qsniyg/maxurl/issues/545)
-			// https://pbs.twimg.com/media/EnlTOuPVkAEVFcG?format=jpg&name=medium
-			//   https://pbs.twimg.com/media/EnlTOuPVkAEVFcG?format=jpg&name=orig
 			if (false) {
 				newsrc = obj.url
 					.replace(/(\/[^/.?]+)\?(.*?&)?format=([^&]*)(.*?$)?/, "$1.$3?$2$4")
@@ -19551,8 +19599,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				obj.url = newsrc;
 			}
 		}
-		// http://pbs.twimg.com/tweet_video_thumb/EmCgOz9U4AA0bib.jpg
-		//   https://pbs.twimg.com/tweet_video/EmCgOz9U4AA0bib.mp4
 		match = obj.url.match(/\/tweet_video_thumb\/+([^/.?#]+)\./);
 		if (match) {
 			return {
@@ -19561,11 +19607,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 		}
 		// try various names (thanks to rEnr3n for reporting): https://github.com/qsniyg/maxurl/issues/165
-		// https://pbs.twimg.com/media/Bu4G7k3CcAA6Nx7.jpg
-		//   https://pbs.twimg.com/media/Bu4G7k3CcAA6Nx7.jpg?name=medium -- same size, anything higher doesn't work
 		// thanks to fireattack on discord for reporting:
-		// https://pbs.twimg.com/media/F7L8Rmyb0AAxAro?format=jpg&name=small
-		//   https://pbs.twimg.com/media/F7L8Rmyb0AAxAro?format=jpg&name=medium -- 404
 		var names = ["orig", "4096x4096", "large", "medium"];
 		var baseobj = obj;
 		var mobj = [];
@@ -19876,10 +19918,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		//   2015/03/30/647/n/1922564/ccc1eafd_edit_img_cover_file_864129_1397566805/i/Emma-Watson-Best-Red-Carpet-Looks.png
 		// /t85Z6EqhDjIu8EaEzfzk5hOJ1Ck/0x360:2400x2394/fit-in/728xorig/filters:format_auto-!!-:strip_icc-!!-:watermark-!popsugar-watermark.png,-5,-5,0!-/2020/01/16/687/n/1922564/4606d55d5e20819816a430.09594567_/i/selena-gomez-style-for-new-album-release-2020.jpg
 		//   2020/01/16/687/n/1922564/4606d55d5e20819816a430.09594567_/i/selena-gomez-style-for-new-album-release-2020.jpg
-		// https://images.macrumors.com/t/H0ZN9uTQCAlcNAvgJLkUkfNyHDI=/112x112/smart/article-new/2021/05/Top-Stories-59-Feature.jpg
 		//   article-new/2021/05/Top-Stories-59-Feature.jpg
-		// https://images.vs-static.com/yfr09nm8pH3P694LHLLivqhMRDg=/0x314:2999x2001/1900x0/Getty_Images_1330811041_046fcd0f40/Getty_Images_1330811041_046fcd0f40.jpg
-		// https://data.sniffspot.com/filters:format(webp)/full-fit-in/256x256/Photos/Dogs/78491/65069CDE-6004-470C-A454-90441E32EB5F.jpg
 		src = src
 			.replace(/^\/*/, "/")
 			.replace(/^\/[-_0-9a-zA-Z]{20,}=?\/+/, "/")
@@ -19912,8 +19951,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			array_foreach(images, function(image) {
 				var node = image.node;
 				// webpUrl seems to be better quality than sourceUrl?
-				// https://img.discogs.com/Amgne6j0gBvX12BXuwyyx1U6afU=/fit-in/600x600/filters:strip_icc():format(webp):mode_rgb():quality(90)/discogs-images/R-6114127-1413723322-8982.jpeg.jpg
-				// https://img.discogs.com/_4HU0V6fRalpgDVx08VPdQl7ZMk=/fit-in/600x600/filters:strip_icc():format(jpeg):mode_rgb():quality(90)/discogs-images/R-6114127-1413723322-8982.jpeg.jpg
 				out_images.push(node.fullsize.webpUrl);
 			});
 			done(out_images, 6 * 60 * 60);
@@ -20108,7 +20145,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		return true;
 	};
 	var match_file_signature = function(data) {
-		// https://en.wikipedia.org/wiki/List_of_file_signatures
 		var signatures = {
 			mp4: [
 				[null, null, null, null, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6F, 0x6D],
@@ -20285,6 +20321,45 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		return parse_el(root);
 	};
+	common_functions["parse_next_f_basic"] = function(responseText) {
+		var matches = match_all(responseText, /<script[^>]*>self\.__next_f\.push\(\[1,(".*?")\]\)\<\/script>/);
+		if (!matches || !matches.length) {
+			console_error("Unable to parse next_f for", { responseText: responseText });
+			return null;
+		}
+		var parts = [];
+		for (var _i = 0, matches_4 = matches; _i < matches_4.length; _i++) {
+			var match = matches_4[_i];
+			var str = match[1];
+			try {
+				var str_parsed = JSON_parse(str);
+				parts.push(str_parsed);
+			} catch (e) {
+				console_error("next_f: Skipping part:", { str: str });
+				console_error(e);
+				continue;
+			}
+		}
+		var fullstr = parts.join("");
+		var vars = {};
+		var splitted = fullstr.split("\n");
+		for (var _a = 0, splitted_1 = splitted; _a < splitted_1.length; _a++) {
+			var part = splitted_1[_a];
+			var match = part.match(/^([0-9a-f]+):([\[{"].*)$/);
+			if (!match)
+				continue;
+			var varname = match[1];
+			var json_str = match[2];
+			try {
+				var json = JSON_parse(json_str);
+				vars[varname] = json;
+			} catch (e) {
+				console_warn("next_f: Unable to parse:", { varname: varname, json_str: json_str, part: part });
+				continue;
+			}
+		}
+		return vars;
+	};
 	// -- end common_functions --
 	var get_domain_from_url = function(url) {
 		return url.replace(/^[a-z]+:\/\/([^/]*)(?:\/+.*)?$/, "$1");
@@ -20348,9 +20423,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var domain_nosub = get_domain_nosub(domain);
 		var amazon_container = null;
 		if (string_indexof(domain, ".amazonaws.com") >= 0) {
-			// https://timely-api-public.s3.us-west-2.amazonaws.com/116743_phpg7Ixww_small.JPG
-			// https://pixls-discuss.s3.dualstack.us-east-1.amazonaws.com/optimized/3X/0/5/0530ef1424b7bace746cd10d2bc26b5cd58d5e27_2_690x388.png
-			// http://stezor-img-res.s3-website.eu-central-1.amazonaws.com/600x0/0eefab17-aa8b-4f8e-9017-7b9442d1ee9e
 			if (domain.match(/^s3(?:-website)?(?:\.dualstack)?(?:[-.][-a-z0-9]+)?\.amazonaws\.com/))
 				amazon_container = src.replace(/^[a-z]*:\/\/[^/]*\/+([^/]*)\/.*/, "$1");
 			else if (domain.match(/[^/]*\.s3(?:-website)?(?:\.dualstack)?(?:[-.][-a-z0-9]+)?\.amazonaws\.com/))
@@ -20374,9 +20446,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		var digitalocean_container = null;
 		if (domain_nosub === "digitaloceanspaces.com") {
-			// https://sfo2.digitaloceanspaces.com/btrtoday/uploads/20190611114017/ft.Cyberpunk2077.jpg
-			// https://btrtoday.sfo2.digitaloceanspaces.com/uploads/20190611114017/ft.Cyberpunk2077.jpg
-			// https://movieassetsdigital.sgp1.cdn.digitaloceanspaces.com/thumb/ca584e585152f32d7eeb9fb1837732ea5566d431
 			if (/^[a-z]{3}[0-9]+\.(?:cdn\.)?digitaloceanspaces\./.test(domain)) {
 				digitalocean_container = src.replace(/^[a-z]*:\/\/[^/]*\/+([^/]*)\/.*/, "$1");
 			} else {
@@ -20435,24 +20504,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// instart logic morpheus
 		// test urls:
 		// char - 5
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f94x2f415044x2ftwnlnsfqx2fjzs-on-bts-wjhtwinsl-fwynx78yx78-fsi-lwtzux78-umtyt-z6x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/49/960599/original/eun-ji-won-recording-artists-and-groups-photo-u1?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f03x2f6698837x2ftwnlnsfqx2fmjj-hmzq-umtyt-z4x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/58/1143382/original/hee-chul-photo-u9?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f16x2f6757374x2ftwnlnsfqx2fmdzs-dtzsl-z7x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/61/1202829/original/hyun-young-u2?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-7npsfqifvt0x24jnh-t-nto-dpnx2eblbnbjafex2eofu.g01.msn.com/g00/3_c-7x78x78x78.nto.dpn_/c-7NPSFQIFVT0x24iuuqtx3ax2fx2fjnh-t-nto-dpn.blbnbjafe.ofux2fufoboux2fbnqx2ffoujuzjex2fBBFFIbi.jnhx3fix3d2191x26x78x3d2031x26nx3d7x26rx3d71x26px3dgx26mx3dgx26yx3d665x26zx3d341x26j21d.nbslx3djnbhf_$/$/$/$/$
-		//   https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAEEHah.img
 		//
-		// http://c-6rtwjumjzx7877x24bbbx2esfstanx78twx2ent.g00.tomshardware.com/g00/3_c-6bbb.ytrx78mfwibfwj.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fbbb.sfstanx78tw.ntx2fx40u6x2fHfhmjfgqjHXXx3fywfhpx26n65h.rfwp.qnsp.yduj_$/$/$
-		//   https://www.nanovisor.io/@p1/CacheableCSS?track
 		//
 		// char - 8
-		// https://c-5uwzmx78pmca09x24quoqfx2ezivsmzx2ekwu.g00.ranker.com/g00/3_c-5eee.zivsmz.kwu_/c-5UWZMXPMCA09x24pbbx78ax3ax2fx2fquoqf.zivsmz.kwux2fcamz_vwlm_quox2f25x2f716313x2fwzqoqvitx2fmuui-eibawv-x78mwx78tm-qv-bd-x78pwbw-c01x3fex3d903x26px3d903x26nqbx3dkzwx78x26kzwx78x3dnikmax26yx3d48x26nux3drx78ox26q98k.uizs.quiom.bgx78m_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/47/938535/original/emma-watson-people-in-tv-photo-u23?w=125&h=125&fit=crop&crop=faces&q=60&fm=jpg
 		//
-		// http://c-6rtwjumjzx7877x24zlh-56x2ehfkjrtrx78yfynhx2ehtr.g00.cafemom.com/g00/3_c-6ymjx78ynw.hfkjrtr.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fzlh-56.hfkjrtrx78yfynh.htrx2fljsx2fhwtux2f705x2f695x2f25x2f7563x2f57x2f56x2f65x2f82x2fibx2futpmy32vnt27.uslx3fn65h.rfwpx3dnrflj_$/$/$/$/$/$/$/$/$/$/$/$/$
-		//   https://ugc-01.cafemomstatic.com/gen/crop/250/140/70/2018/02/01/10/37/dw/pokht87qio72.png
 		if (string_indexof(src, "/g00/") >= 0 && /\.g0[0-9]\./.test(domain)) {
 			var str = "";
 			//var i;
@@ -20493,7 +20548,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (count > 0) {
 							// + 2 for http://
 							var newurl = urlparts.split("/").slice(0, count + 2).join("/");
-							// https://ugc-01.cafemomstatic.com/gen/crop/250/140/70/2018/02/01/10/37/dw/pokht87qio72.png?i10c.mark=image_$
 							//newurl = newurl.split("&").slice(0,-1).join("&"); // remove &i10c.mark.link.type_...
 							newurl = newurl.replace(/[?&]i10c\.mark[^/]*$/, "");
 							if (newurl)
@@ -21494,7 +21548,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "hscicdn.com" && /^img[0-9]*\./.test(domain)) ||
 			domain === "media-catalog.giglio.com" ||
 			(domain === "media.truereligion.com" && /\/image\/+upload\//.test(src)) ||
+			(domain === "media.rolex.com" && /\/image\/+upload\//.test(src)) ||
+			(domain_nosub === "consumerreports.org" && /\.images\./.test(domain)) ||
+			(domain === "media.formula1.com" && /\/image\/+upload\//.test(src)) ||
+			(domain === "media.i.allsaints.com" && /\/image\/+list\//.test(src)) ||
+			((domain === "media.thereformation.com" ||
+				domain === "bc.gmg.io") && /\/image\/+upload\//.test(src)) ||
 			domain === "resource.logitechg.com") {
+			var baseobj_1 = {
+				url: src
+			};
+			if (domain === "bc.gmg.io") {
+				baseobj_1.head_wrong_contentlength = true;
+				baseobj_1.head_wrong_contenttype = true;
+			}
 			newsrc = src
 				.replace(/%2C/g, ",")
 				.replace(/\/if_(?:else|[^/_,]+_(?:eq|[gl]te?)_[^/_,]+),[^/]+\//, "/")
@@ -21507,15 +21574,21 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				.replace(/\/private\/+t_[-0-9_]+\//, "/private/f_png/") // img.olympicchannel.com
 				.replace(/\/v[0-9]{10}\//, "/")
 				.replace(/\/image\/+upload\/+t_[^/]*\//, "/image/upload/");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj_1.url = newsrc;
+				return baseobj_1;
+			}
 			newsrc = src
 				.replace(/\/v[0-9]+\//, "/");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj_1.url = newsrc;
+				return baseobj_1;
+			}
 			newsrc = src.replace(/\.webp(?:[?#].*)?$/, ".png");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj_1.url = newsrc;
+				return baseobj_1;
+			}
 		}
 		if (domain === "image.kkday.com") return src.replace(/\/image\/+get\/+[^/]*(?:%2C|,)[^/]*\//, "/image/get/");
 		if (domain === "cdn.skim.gs") {
@@ -21862,6 +21935,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "cdn-live.foreignaffairs.com" ||
 			domain_nowww === "negrusty.pro" ||
 			domain === "information.tv5monde.com" ||
+			(domain === "cdn.sega.co.uk" && /\/public\/+(?:styles|content)\//.test(src)) ||
 			src.match(/\/sites\/[^/]*\/files2?\/styles\/[^/]*/) ||
 			src.match(/\/sites\/[^/]*\/files2?\/[^/]*\/styles\/[^/]*/) ||
 			src.match(/(?:(?:\/sites\/+[^/]*)?\/files\/+|\/sites\/+[^/]*\/+)imagecache\/+[^/]*|\/sites\/+[^/]*\/+public\/+styles\/+/) ||
@@ -21870,9 +21944,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			newsrc = src
 				.replace(/\/styles\/+.*?\/+(?:public|private)\//, "/")
 				.replace(/\/imagecache\/+[^/]*\/+(?:files\/)?/, "/");
-			if (newsrc !== src)
-				return newsrc;
-			newsrc = src.replace(/(\.jpe?g)\.webp([?#].*)?$/i, "$1$2");
+			if (newsrc !== src) {
+				return newsrc
+					.replace(/(\.(?:jpe?g|png))\.webp([?#].*)?$/i, "$1$2");
+			}
+			newsrc = src.replace(/(\.(?:jpe?g|png))\.webp([?#].*)?$/i, "$1$2");
 			if (newsrc !== src)
 				return newsrc;
 			newsrc = src.replace(/\.webp([?#].*)?$/, ".jpg$1");
@@ -21966,16 +22042,23 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "gstatic.com" && /\/marketing-cms\/+assets\/+images\//.test(src)) ||
 			domain_nosub === "ggpht.com") {
 			newsrc = src;
+			var baseobj_2 = {
+				url: newsrc,
+				can_head: false // 404
+			};
 			if (!(/^[a-z]+:\/\/[^/]+\/+[^/?#=%]{30,}(?:=|%3D)x[0-9]+-y[0-9]+-z[0-9]+-t[^-/?#]{23,}(?:[?#].*)?$/.test(src))) {
 				newsrc = keep_queries(src.replace(/#.*$/, ""), ["key"])
 					.replace(/\/[swh][0-9]*(-[^/]*]*)?\/([^/]*)$/, "/s0/$2")
 					.replace(/(?:(?:=|%3D)[^/?]*)?(\?.*)?$/, "=s0$1");
 				newsrc = add_queries(newsrc, { "imgmax": "0" });
 			}
-			return {
-				url: newsrc,
-				can_head: false // 404
-			};
+			if (newsrc !== src) {
+				baseobj_2.url = newsrc;
+				return baseobj_2;
+			}
+			newsrc = src.replace(/^([a-z]+:\/\/)yt([0-9]+\.)/, "$1lh$2");
+			baseobj_2.url = newsrc;
+			return baseobj_2;
 		}
 		if (domain === "ssl.gstatic.com") {
 			if (/\/docs\/+common\/+[^/]+\.svg(?:[?#].*)?$/.test(src)) {
@@ -23266,13 +23349,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (parent_1) {
 				var videoconfig = parent_1.getAttribute("data-config-video");
 				var videojson = JSON_parse(decode_entities(videoconfig));
-				var baseobj_1 = {
+				var baseobj_3 = {
 					extra: {
 						created_date: videojson.addedOn
 					}
 				};
 				if (videojson.updatedOn)
-					baseobj_1.extra.updated_date = videojson.updatedOn;
+					baseobj_3.extra.updated_date = videojson.updatedOn;
 				var urls_4 = [
 					{
 						url: videojson.alexandriaUrl.replace(/{variant}/, "playlist.m3u8"),
@@ -23282,7 +23365,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: videojson.alexandriaUrl.replace(/{variant}/, "thumbnail")
 					}
 				];
-				return fillobj_urls(urls_4, baseobj_1);
+				return fillobj_urls(urls_4, baseobj_3);
 			}
 		}
 		if (domain_nosub === "sqspcdn.com") {
@@ -23375,8 +23458,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "townnews.com" && domain.match(/bloximages\..*vip\.townnews\.com/)) ||
 			domain === "steamuserimages-a.akamaihd.net" ||
 			(domain_nosub === "pressassociation.io" && domain.match(/\.assets\.pressassociation\.io$/)) ||
-			domain === "media.immediate.co.uk" ||
-			domain === "images.immediate.co.uk" ||
 			domain === "media.npr.org" ||
 			domain === "assets.teamrock.com" ||
 			(domain_nosub === "woopic.com" && domain.match(/^media[0-9]\.woopic\.com/)) ||
@@ -23913,6 +23994,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "grand-seiko.com" && /\/media\/+Images\//i.test(src)) ||
 			domain === "img.autocarpro.in" ||
 			(domain_nowww === "trtc.io" && /\/_next\/+static\/+media\//.test(src)) ||
+			(domain_nosub === "f-cdn.com" && /^cdn[0-9]*\./.test(domain)) ||
+			(domain === "cdn.f1connect.net" && /:\/\/[^/]+\/+photo\//.test(src)) ||
+			(domain === "media.soliver.com" && /:\/\/[^/]+\/+i\//.test(src)) ||
+			(domain === "assets-labs.zeta-ai.io" && string_indexof(src, "/assets/") >= 0) ||
+			domain === "cdn.cosmos.so" ||
+			(domain === "img.bdg.com" && /\/uploads\/+image\//.test(src)) ||
+			(domain === "images.platforum.cloud" && string_indexof(src, "/uploads/") >= 0) ||
+			(domain === "kuvat.kaleva.media" && /\/images\/+v1\//.test(src)) ||
+			domain === "p2.bahamut.com.tw" ||
 			src.match(/\/demandware\.static\//) ||
 			src.match(/\?i10c=[^/]*$/) ||
 			/^[a-z]+:\/\/[^?]*\/wp(?:-content\/+(?:uploads|blogs.dir)|\/+uploads)\//.test(src)
@@ -23990,6 +24080,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return {
 				url: src.replace(/\?.*$/, ""),
 				head_wrong_contenttype: true
+			};
+		}
+		if (domain_nosub === "immediate.co.uk" && /^(?:images|media)\./.test(domain)) {
+			return {
+				url: src.replace(/\?.*$/, ""),
+				head_wrong_contenttype: true,
+				head_wrong_contentlength: true
 			};
 		}
 		if ((domain_nowww === "bristolworld.com" ||
@@ -24453,6 +24550,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "move.org" && /\/app\/+uploads\//.test(src)) ||
 			(domain_nowww === "octane-magazine.com" && /\/app\/+uploads\//.test(src)) ||
 			domain === "pic.mingtuiw.com" ||
+			(domain_nowww === "opcinailidza.ba" && string_indexof(src, "/skladiste/") >= 0) ||
+			(domain_nowww === "felt.co.nz" && /\/media\/+blog\//.test(src)) ||
 			domain === "cdn.entameclip.com") {
 			src = src.replace(/-[0-9]+x[0-9]+\.([^/]*(?:[?#].*)?)$/, ".$1");
 		}
@@ -24993,8 +25092,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					}
 					var id = website_match[1];
 					var response = null;
-					for (var _i = 0, matches_5 = matches; _i < matches_5.length; _i++) {
-						var match_1 = matches_5[_i];
+					for (var _i = 0, matches_6 = matches; _i < matches_6.length; _i++) {
+						var match_1 = matches_6[_i];
 						var json_1 = JSON_parse(match_1[1]);
 						var response_data = null;
 						if (json_1.response)
@@ -25309,6 +25408,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			newsrc = src.replace(/(:\/\/[^/]+\/+[-a-f0-9]{10,})\/+.*$/, "$1");
 			if (newsrc !== src)
 				return newsrc;
+			newsrc = src.replace(/(\/images\/+[0-9a-f]\/+[0-9a-f]{2}\/+[^/]+)\/*(?:[?#].*)?$/, "$1/revision/latest");
+			if (newsrc !== src)
+				return newsrc;
 			newsrc = src.replace(/(\/revision\/[^/?#]+\/*)(?:[?#].*)?$/, "$1?format=original");
 			if (newsrc !== src) {
 				obj.url = newsrc;
@@ -25405,7 +25507,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nosub === "zhimg.com" &&
 			domain.match(/pic[0-9a-z]\.zhimg\.com/)) {
-			var baseobj_2 = {
+			var baseobj_4 = {
 				url: src,
 				headers: {
 					Referer: ""
@@ -25418,20 +25520,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			newsrc = src.replace(/(:\/\/[^/]+\/+)[0-9]+\/+/, "$1")
 				.replace(/\/((?:v[0-9]*-)?[0-9a-f]+)(?:_[^/._]*)?(\.[^/.]*)$/, "/$1_r$2");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_4.url = newsrc;
+				return baseobj_4;
 			}
 			newsrc = src.replace(/\.webp(?:[?#].*)?$/, ".jpg");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_4.url = newsrc;
+				return baseobj_4;
 			}
 			newsrc = src.replace(/(\/(?:v[0-9]*-)?[0-9a-f]+)(?:_r)\.[a-z]+(?:[?#].*)?$/, "$1");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_4.url = newsrc;
+				return baseobj_4;
 			}
-			return baseobj_2;
+			return baseobj_4;
 		}
 		if (domain === "img.hb.aicdn.com" ||
 			domain === "hbimg.huabanimg.com" ||
@@ -25632,7 +25734,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				.replace(/\/(?:small|medium)(\/[^/]*)$/, "/large$1")
 				.replace(/\?.*$/, "")
 				.replace(/\[[WH][-0-9]*\](\.[^/.]*)$/, "$1")
-				.replace(/\[[XF][0-9]+,[0-9]+\](\.[^/.]*)$/, "$1");
+				.replace(/\[[XFS][0-9]+,[0-9]+\](\.[^/.]*)$/, "$1");
 		}
 		if (domain === "cdnimg.melon.co.kr" ||
 			domain === "image.melon.co.kr" ||
@@ -26409,7 +26511,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				domain.match(/images[0-9]*\./))) {
 			var bad_if = [{
 					headers: {
-						"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
 						"Content-Length": "8091",
 						"Content-Type": "image/jpeg"
 					}
@@ -26418,7 +26519,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				url: src,
 				bad_if: bad_if
 			};
-			var baseobj_3 = {
+			var baseobj_5 = {
 				url: src,
 				bad_if: bad_if
 			};
@@ -26437,7 +26538,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				obj_1.url = newsrc;
 				return [
 					obj_1,
-					baseobj_3
+					baseobj_5
 				];
 			}
 			return obj_1;
@@ -28345,10 +28446,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "nyafuu.org" && /^archive-media/.test(domain)) ||
 			(domain === "arch.b4k.dev" && string_indexof(src, "/media/") >= 0) ||
 			domain_nowww === "archiveofsins.com") {
-			var baseobj_4 = {};
+			var baseobj_6 = {};
 			if (domain_nowww === "thebarchive.com" ||
 				domain_nowww === "archiveofsins.com") {
-				baseobj_4 = {
+				baseobj_6 = {
 					headers: {
 						Referer: "https://" + domain + "/"
 					}
@@ -28358,9 +28459,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src && domain_nosub === "b4k.dev")
 				newsrc = newsrc.replace(/\/media\/+([^/]+\/+image\/+)[0-9]{4}\/+[0-9]{2}\/+/, "/$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc), baseobj_4);
-			baseobj_4.url = src;
-			return baseobj_4;
+				return fillobj_urls(add_full_extensions(newsrc), baseobj_6);
+			baseobj_6.url = src;
+			return baseobj_6;
 		}
 		if (domain === "arch.b4k.co") {
 			newsrc = src.replace(/^[a-z]+:\/\/[^/]+\/+files\/+([^/]+)\/+thumb\/+[0-9]+\/+[0-9]+\/+([0-9]+s\.[^/.]*)$/, "https://i.4cdn.org/$1/$2");
@@ -30632,7 +30733,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				website_regex: /^[a-z]+:\/\/[^/]+\/+photo\/+([0-9]+)(?:[?#].*)?$/,
 				query_for_id: "https://www.pornhub.com/photo/${id}",
 				process: function(done, resp, cache_key) {
-					var imagesrc = get_meta(resp.responseText, "twitter:image:src"); //og:image is thumbnail
+					var imagesrc = null;
+					var match = resp.responseText.match(/<a href="\/photo\/+[0-9]+">\s*<img src="(https?:\/\/[^"]+)"/);
+					if (match)
+						imagesrc = decode_entities(match[1]);
+					if (!imagesrc)
+						imagesrc = get_meta(resp.responseText, "twitter:image"); //og:image is thumbnail
 					if (!imagesrc) {
 						console_error(cache_key, "Unable to find source image for", resp);
 						return done(null, false);
@@ -31394,7 +31500,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "host.church" && /^simp[0-9]*\./.test(domain)) ||
 			(domain_nosub === "jpg5.su" && /^simp[0-9]*\./.test(domain)) ||
 			(domain_nosub === "selti-delivery.ru" && /^simp[0-9]*\./.test(domain)) ||
-			(domain_nosub === "cuckcapital.cr" && /^simp[0-9]*\./.test(domain)) ||
+			domain_nosub === "cuckcapital.cr" ||
 			(domain_nosub === "jpg6.su" && string_indexof(src, "/images/") >= 0) ||
 			(domain_nowww === "photoloading.com" && string_indexof(src, "/images/") >= 0) ||
 			(domain_nosub === "lensdump.com" && /^i[0-9]*\./.test(domain)) ||
@@ -31412,7 +31518,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nowww === "hamster.is" ||
 			domain_nowww === "trafficimage.club" ||
 			domain_nowww === "image-bugs.com") {
-			var baseobj_5 = {
+			var baseobj_7 = {
 				headers: {
 					"Accept": "*/*",
 					"Referer": "https://" + domain + "/",
@@ -31421,10 +31527,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			newsrc = src.replace(/\.(?:th|md)(\.[^/.]*)$/, "$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], false), baseobj_5);
+				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], false), baseobj_7);
 			newsrc = src.replace(/\.fr(\.[^/.]*)$/, "$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], true), baseobj_5);
+				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], true), baseobj_7);
 		}
 		if (domain_nowww === "imgpile.com" && /\/images\//.test(src)) {
 			return {
@@ -31658,7 +31764,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				try {
 					var item = data.itemInfo.itemStruct;
 					var caption = item.desc;
-					var baseobj_6 = {
+					var baseobj_8 = {
 						extra: {
 							caption: caption
 						},
@@ -31673,9 +31779,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						can_head: false,
 					};
 					if (data.metaParams && data.metaParams.canonicalHref) {
-						baseobj_6.extra.page = data.metaParams.canonicalHref;
+						baseobj_8.extra.page = data.metaParams.canonicalHref;
 					} else {
-						baseobj_6.extra.page = "https://www.tiktok.com/@" + item.author.uniqueId + "/video/" + item.id;
+						baseobj_8.extra.page = "https://www.tiktok.com/@" + item.author.uniqueId + "/video/" + item.id;
 					}
 					var urls_6 = [];
 					for (var _i = 0, _a = item.video.bitrateInfo; _i < _a.length; _i++) {
@@ -31698,7 +31804,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						});
 					}
-					var finalobj = fillobj_urls(urls_6, baseobj_6);
+					var finalobj = fillobj_urls(urls_6, baseobj_8);
 					for (var _b = 0, finalobj_1 = finalobj; _b < finalobj_1.length; _b++) {
 						var obj_3 = finalobj_1[_b];
 						common_functions["set_tiktok_vid_filename"](obj_3);
@@ -31919,25 +32025,25 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if ((domain_nosub === "muscdn.com" || domain_nosub === "tiktokcdn.com") && /^v[0-9]+m?\./.test(domain)) {
-			var baseobj_7 = {
+			var baseobj_9 = {
 				url: src,
 				video: true,
 				can_head: false // 503 sometimes
 			};
-			common_functions["set_tiktok_vid_filename"](baseobj_7);
+			common_functions["set_tiktok_vid_filename"](baseobj_9);
 			if (options.do_request && options.cb && options.rule_specific && options.rule_specific.tiktok_no_watermarks) {
 				common_functions["get_best_tiktok_url"](api_cache, options.do_request, src, function(newurl) {
 					if (newurl) {
-						baseobj_7.url = newurl;
+						baseobj_9.url = newurl;
 					}
-					common_functions["set_tiktok_vid_filename"](baseobj_7);
-					options.cb(baseobj_7);
+					common_functions["set_tiktok_vid_filename"](baseobj_9);
+					options.cb(baseobj_9);
 				});
 				return {
 					waiting: true
 				};
 			} else {
-				return baseobj_7;
+				return baseobj_9;
 			}
 		}
 		if ((domain_nosub === "pstatp.com" ||
@@ -32264,6 +32370,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "image.jamtlandstidning.se" ||
 			domain === "image.euroman.dk" ||
 			domain === "image.theregister.com" ||
+			domain === "image.journalisten.no" ||
+			domain === "image.kampanje.com" ||
 			domain_nowww === "dbstatic.no") {
 			newsrc = src
 				.replace(/(:\/\/[^/]+\/+(?:images\/+)?[0-9]+\.[^/.?#]*)(?:[?#].*)?$/, "$1?width=-1&height=-1")
@@ -32321,7 +32429,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "cdn.strangemusicinc.net" ||
 			domain_nowww === "sublimet.com" ||
 			/^[a-z]+:\/\/[^/]+\/+[0-9]+-(?:home|large|thickbox|medium)_default\/+[^/.]+\.(?:jpg|webp)(?:[?#].*)?$/.test(src)) {
-			var baseobj_8 = {
+			var baseobj_10 = {
 				url: src
 			};
 			var prefix = "(://[^/]+/+";
@@ -32332,17 +32440,17 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				prefix += "en/+";
 			} else if (domain_nowww === "allbrandstoys.com") {
 				prefix += "ABT2/+";
-				baseobj_8.can_head = false; // hangs otherwise
+				baseobj_10.can_head = false; // hangs otherwise
 			}
 			newsrc = src.replace(/(\/img\/+p\/+(?:[0-9]\/+){1,}[0-9]+)[-_][^/.]*(\.[^/.]*)$/, "$1$2");
 			if (newsrc !== src) {
-				baseobj_8.url = newsrc;
-				return baseobj_8;
+				baseobj_10.url = newsrc;
+				return baseobj_10;
 			}
 			newsrc = src.replace(new RegExp(prefix + "[0-9]+(?:-[0-9]+)?)(?:[-_][^/]*?)?(\/[^/]*)$"), "$1$2");
 			if (newsrc !== src) {
-				baseobj_8.url = newsrc;
-				return baseobj_8;
+				baseobj_10.url = newsrc;
+				return baseobj_10;
 			}
 		}
 		if (domain_nowww === "desistore.cz") return src.replace(/(:\/\/[^/]+\/+[0-9]+)-[a-z]+_[a-z0-9]+\/+/, "$1/");
@@ -34540,6 +34648,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain === "waganeko.sakura.ne.jp") return src.replace(/\/\.thumbnail\/([^/]*\.[^/.]*)\.[^/.]*$/, "/$1");
 		if (domain_nosub === "storage-yahoo.jp") return src.replace(/_(?:m|thumb)(\?.*)?$/, "$1");
 		if (domain === "static-mercari-jp-imgtr2.akamaized.net" ||
+			domain === "u-mercari-images.mercdn.net" ||
 			domain === "mercari-images.global.ssl.fastly.net") {
 			return src
 				.replace(/\/thumb\/+(photos|members)\/+/, "/$1/")
@@ -35578,13 +35687,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "laughspark.info") return src.replace(/\/thumbfiles\/[0-9]+X[0-9]+\//, "/uploadfiles/");
 		if (domain_nosub === "giphy.com" && domain.match(/^(?:media[0-9]*|i)\./)) {
-			var baseobj_9 = {
+			var baseobj_11 = {
 				url: src,
 				headers: {
 					Referer: "https://giphy.com/"
 				}
 			};
-			obj = baseobj_9;
+			obj = baseobj_11;
 			match = src.match(/\/media\/+([^/]{10,})\/+/);
 			if (match) {
 				var get_giphy_page = function(id) {
@@ -35592,7 +35701,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 				id = match[1];
 				var page = get_giphy_page(id);
-				baseobj_9.extra = { page: page };
+				baseobj_11.extra = { page: page };
 				var query_giphy = function(id, cb) {
 					var cache_key = "giphy:" + id;
 					api_cache.fetch(cache_key, cb, function(done) {
@@ -35632,7 +35741,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						var images = data.images;
 						var get_image = function(obj) {
-							var ourobj = deepcopy(baseobj_9);
+							var ourobj = deepcopy(baseobj_11);
 							ourobj.url = obj.url;
 							return ourobj;
 						};
@@ -36857,7 +36966,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "avatars.yandex.net" ||
 			domain === "avatars.dzeninfra.ru") {
 			obj = {
-				url: src.replace(/\/(?:[a-z]+_(?:[a-z]+_)?|[a-zA-Z]|pjpg)?[0-9]+(?:x[0-9]+)?(?:[A-Za-z_0-9]+)([?&].*)?$/, "/orig$1")
+				url: src.replace(/\/(?:(?:[a-z]+_(?:[a-z]+_)?|[a-zA-Z]|pjpg)?[0-9]+(?:x[0-9]+)?(?:[A-Za-z_0-9]+)|X*[SML])([?&].*)?$/, "/orig$1")
 			};
 			match = src.match(/\/get-[^/]+\/+([0-9]+)\/+[^/]+\/+[^/]+(?:[?#].*)?$/);
 			if (match)
@@ -37792,32 +37901,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src)
 				return add_extensions(newsrc);
 		}
-		if (domain_nowww === "ibb.co") {
-			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+([a-zA-Z0-9]+)(?:[?#].*)?$/,
-				query_for_id: "https://ibb.co/${id}",
-				process: function(done, resp, cache_key) {
-					var match = resp.responseText.match(/CHV\.obj\.image_viewer\.image\s*=\s*{.*?[^a-zA-Z0-9_]["']?url["']?:["'](.*?)["']/);
-					if (!match) {
-						console_error(cache_key, "Unable to find match for", resp);
-						return done(null, false);
-					}
-					var url = JSON_parse('"' + match[1] + '"');
-					var obj = {
-						url: url,
-						extra: {
-							page: urljoin(resp.finalUrl + "/", url.replace(/.*\/([^/.]*).*?$/, "$1"), true)
-						}
-					};
-					var title = get_meta(resp.responseText, "og:title");
-					if (title)
-						obj.extra.caption = title;
-					return done(obj, 6 * 60 * 60);
-				}
-			});
-			if (newsrc)
-				return newsrc;
-		}
 		if (domain === "i.ibb.co" ||
 			domain === "image.ibb.co" ||
 			domain === "thumb.ibb.co" ||
@@ -38120,7 +38203,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						"Content-Type": "image/jpeg"
 					}
 				}];
-			var baseobj_10 = {
+			var baseobj_12 = {
 				url: src,
 				bad_if: bad_if
 			};
@@ -38131,7 +38214,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: "https://www.imagebam.com/image/" + id,
 						is_pagelink: true
 					},
-					baseobj_10
+					baseobj_12
 				];
 			}
 			id = src.replace(/.*\/([0-9A-Z]+)_t\.[^/.]+$/, "$1");
@@ -38141,7 +38224,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: "https://www.imagebam.com/view/" + id,
 						is_pagelink: true
 					},
-					baseobj_10
+					baseobj_12
 				];
 			}
 		}
@@ -39497,6 +39580,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nosub === "shameless.com" ||
 			domain_nowww === "familyporn.tv" ||
 			domain_nowww === "yesporn.vip" ||
+			domain_nowww === "omegleporn.to" ||
 			domain_nosub === "mylust.com" ||
 			domain_nosub === "yourlust.com" ||
 			domain_nowww === "pornrewind.com") {
@@ -39956,6 +40040,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					var urls = [];
 					var function_header = "function" + "/";
 					for (var key in flashvars) {
+						if (typeof flashvars[key] !== "string")
+							continue;
 						if (flashvars[key].substring(0, 9) === function_header) {
 							var url = flashvars[key].substring(function_header.length);
 							urls.push({ key: key, url: url });
@@ -40064,7 +40150,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					resptext = resptext.replace(/low_quality_for_uc == true\)\s*{\s*var flashvars[\s\S]+?}\s*else\s*{/, ""); // zbporn.com
 					if (!/(?:var|const|let)\s+flashvars\s*=/.test(resptext)) {
 						resptext = resptext
-							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*video_id:)/, "var flashvars$1")
+							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*"?video_id"?:)/, "var flashvars$1")
 							.replace(/var\s+data_[0-9]+(\s*=\s*{\s*video_id:)/, "var flashvars$1");
 					}
 					var match = resptext.match(/(?:var|const|let)\s+flashvars\s*=\s*({[\s\S]+?})\s*;/);
@@ -41234,7 +41320,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/\/thumb\/images\/(.*?)(?:[?#].*)?$/, "/images/$1");
 		}
 		if (domain_nowww === "mad-movies.com") return src.replace(/(:\/\/[^/]*\/)[0-9]+-[0-9]+-[0-9]+-images\//, "$1images/");
-		if (domain === "assets.mycast.io") return src.replace(/(\/[0-9]+)_[a-z]+(\.[^/.]*)$/, "$1_original$2");
+		if (domain === "assets.mycast.io") return src.replace(/(\/(?:[^/.#?]*-)?[0-9]+)_[a-z]+(\.[^/.]*)$/, "$1_original$2");
 		if (domain === "cdn.cinemur.fr") return src.replace(/(?:\/cache\/[0-9]+x[0-9]+_|\/blur\/)([0-9]+\.[^/.]*)$/, "/original/$1");
 		if (domain_nowww === "farfarawaysite.com") return src.replace(/\/hires\/t\//, "/hires/");
 		if (domain === "movieplayer.net-cdn.it" ||
@@ -41328,6 +41414,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "about.hm.com" ||
 			domain_nowww === "prada.com" ||
 			(domain_nowww === "miumiu.com" && /\/content\/+dam\//.test(src)) ||
+			(domain_nowww === "zeiss.com" && /\/content\/+dam\//.test(src)) ||
 			domain_nowww === "hbo.com") {
 			return src.replace(/(\/[^/]*\.[^/.]*)\/(?:_jcr_content|jcr:content)\/renditions\/.*/, "$1");
 		}
@@ -41379,7 +41466,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if ((domain_nosub === "fastpic.ru" || domain_nosub === "fastpic.org") &&
 			domain.match(/^i[0-9]*\./)) {
-			var baseobj_11 = {
+			var baseobj_13 = {
 				url: src,
 				extra: {},
 				headers: {
@@ -41392,7 +41479,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			match = src.match(/^[a-z]+:\/\/i([0-9]+)\.[^/]+\/+(?:thumb|big)\/+([0-9]{4}\/+[0-9]{4})\/+[0-9a-f]{2}\/+(_?[0-9a-f]{10,}\.[a-z]+)(?:[?#].*)?$/);
 			if (match) {
 				page = "https://fastpic.org/view/" + match[1] + "/" + match[2] + "/" + match[3].replace(/\.jpeg$/, ".jpg") + ".html";
-				baseobj_11.extra.page = page;
+				baseobj_13.extra.page = page;
 			}
 			if (page && /:\/\/[^/]+\/+thumb\//.test(src)) {
 				return [
@@ -41400,13 +41487,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: page,
 						is_pagelink: true
 					},
-					baseobj_11
+					baseobj_13
 				];
 			}
 			newsrc = src.replace(/(:\/\/[^/]*\/)thumb(\/.*\.)jpeg/, "$1big$2jpg?noht=1");
 			if (newsrc !== src)
-				return fillobj_urls([newsrc, src], baseobj_11);
-			return baseobj_11;
+				return fillobj_urls([newsrc, src], baseobj_13);
+			return baseobj_13;
 		}
 		if (domain_nowww === "fastpic.ru" || domain_nowww === "fastpic.org") {
 			newsrc = website_query({
@@ -41747,7 +41834,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					return {
 						url: "https://www.turboimagehost.com/p/" + id,
 						headers: {
-							"Sec-Fetch_Dest": "document",
+							"Sec-Fetch-Dest": "document",
 							"Sec-Fetch-Mode": "navigate",
 							"Sec-Fetch-Site": "none"
 						},
@@ -42474,7 +42561,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nosub === "hometownnudes.com" ||
 			domain_nosub === "eroticmetart.com"
 		) {
-			var baseobj_12 = {
+			var baseobj_14 = {
 				headers: {
 					Referer: "http://" + domain_nosub + "/"
 				},
@@ -42484,13 +42571,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			newsrc = src.replace(/\.webp([?#].*)?$/, ".jpg$1");
 			if (newsrc !== src) {
-				baseobj_12.url = newsrc;
-				return baseobj_12;
+				baseobj_14.url = newsrc;
+				return baseobj_14;
 			}
 			newsrc = src.replace(/(\/content\/+[^/]*\/+)(?:[^/]*\/+[^/]*\/+)?(?:tn@[^/]*|[0-9]+|main(?:@[^/]*)?)\/+((?:[^/.]+_)?[0-9]+\.[^/.]*)$/, "$1full/$2");
 			if (newsrc !== src) {
-				baseobj_12.url = newsrc;
-				return baseobj_12;
+				baseobj_14.url = newsrc;
+				return baseobj_14;
 			}
 		}
 		if (domain_nowww === "barahla.net") return src.replace(/(\/images\/photo\/[0-9]+\/[0-9]+\/[0-9]+\/)(?:[a-z]+\/)?([0-9]+)(?:_[a-z]+)?(\.[^/.]*)$/, "$1big/$2_big$3");
@@ -42906,11 +42993,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					},
 					src
 				];
-				var baseobj_13 = {};
+				var baseobj_15 = {};
 				var match = src.match(/\/([0-9]+)-[^/]+\.[^/.]+(?:[?#].*)?$/);
 				if (match) {
 					id = match[1];
-					baseobj_13.extra = {
+					baseobj_15.extra = {
 						page: "https://www.123rf.com/photo_" + id + ".html"
 					};
 					if (options.do_request && options.cb) {
@@ -42918,25 +43005,25 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							url: "https://www.123rf.com/photo_" + id + ".html",
 						}, function(data) {
 							if (data) {
-								baseobj_13 = data;
+								baseobj_15 = data;
 							}
-							return options.cb(fillobj_urls(urls, baseobj_13));
+							return options.cb(fillobj_urls(urls, baseobj_15));
 						}, function(done, resp, cache_key) {
 							var match = resp.responseText.match(/dataLayer\.push\({[\s\S]+?["']product_name["']:\s*["'](.*?)["'],/);
-							baseobj_13.extra.page = resp.finalUrl;
+							baseobj_15.extra.page = resp.finalUrl;
 							if (match) {
-								baseobj_13.extra.caption = match[1];
+								baseobj_15.extra.caption = match[1];
 							} else {
 								console_warn(cache_key, "Unable to find match in", resp);
 							}
-							done(baseobj_13, 24 * 60 * 60);
+							done(baseobj_15, 24 * 60 * 60);
 						});
 						return {
 							waiting: true
 						};
 					}
 				}
-				return fillobj_urls(urls, baseobj_13);
+				return fillobj_urls(urls, baseobj_15);
 			}
 		}
 		if (domain_nowww === "chenderroad.com") {
@@ -42966,7 +43053,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return add_http(decodeURIComponent(newsrc));
 		}
 		if (domain === "files.sirclocdn.xyz") return src.replace(/(\/products\/_[0-9]+_[^/._]*)(?:_[a-z]+)?(\.[^/.]*)$/, "$1_ori$2");
-		if (domain === "s.tvp.pl") return src.replace(/(\/images2?\/(?:[0-9a-f]\/){3})[-_a-zA-Z0-9]*(uid_[0-9a-f]+)[^/.]*?(\.[^/.]*)$/, "$1$2_width_9999999999999$3");
+		if (domain_nosub === "tvp.pl" && /^s[0-9]*\./.test(domain)) {
+			return src.replace(/(\/images2?\/(?:[0-9a-f]\/){3})[-_a-zA-Z0-9]*(uid_[0-9a-f]+)[^/.]*?(\.[^/.]*)$/, "$1$2_width_9999999999999$3");
+		}
 		if (domain === "sf.be.com") return src.replace(/(\/photo\/[0-9]+\/[0-9a-z]+\/[^/]*-)[a-z][0-9]+(\.[^/.]*)$/, "$1img$2");
 		if (domain_nowww === "fitwell.bg") return src.replace(/(\/pictures\/[0-9]+)_[0-9]+_*(\.[^/.]*)$/, "$1$2");
 		if (domain === "bilder.bild.de") return src.replace(/\/fotos-skaliert(\/[^/]*\/)([0-9]+),[^/.]*(\.bild\.[^/.]*)$/, "/fotos$1Bild/$2$3");
@@ -44006,7 +44095,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					};
 				},
 				process: function(done, resp, cache_key) {
-					var match = resp.responseText.match(/<a href="(https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+[^"]+)" title="([^"]+)"[^>]*><img class="[^"]+" src="https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+/);
+					var match = resp.responseText.match(/<a\s+(?:class="[^"]+"\s+)href="(https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+[^"]+)" title="([^"]+)"[^>]*><img\s+(?:class="[^"]+"\s+)?src="https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+/);
 					if (!match) {
 						console_error(cache_key, "Unable to find match for", resp);
 						return done(null, false);
@@ -45510,7 +45599,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain === "images.spicyadulttools.com") return src.replace(/\/images\/+thumb\/+([0-9]+\.[^/.]*)(?:[?#].*)?$/, "/images/full/$1");
 		if (domain_nosub === "trafficdeposit.com" &&
 			domain.match(/^[sb][0-9]*\./)) {
-			var baseobj_14 = {
+			var baseobj_16 = {
 				url: src,
 				extra: {}
 			};
@@ -45518,9 +45607,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			match = src.match(/^[a-z]+:\/\/[^/]+\/+(?:blog|pivi)\/+(?:[0-9]+\/+[0-9]+\/+)?(?:vid|img)\/+(?:[0-9a-zA-Z]+\/+[0-9]+\/+)?(?:[0-9a-f]+|porn-collection)\/+([0-9a-f]{10,})\/+[^/]+$/);
 			if (match) {
 				id = match[1];
-				baseobj_14.extra.page = "https://sxyprn.com/post/" + id + ".html";
+				baseobj_16.extra.page = "https://sxyprn.com/post/" + id + ".html";
 				urls.push({
-					url: baseobj_14.extra.page,
+					url: baseobj_16.extra.page,
 					is_pagelink: true
 				});
 			}
@@ -45529,7 +45618,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				urls.push(newsrc);
 			}
 			urls.push(src);
-			return fillobj_urls(urls, baseobj_14);
+			return fillobj_urls(urls, baseobj_16);
 		}
 		if (domain_nosub === "sxyprn.com") {
 			newsrc = website_query({
@@ -46126,7 +46215,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "files.elfann.com") return src.replace(/\/imagine\/+pictures_[0-9]+(?:_[0-9]+)?\/+/, "/pictures/");
 		if (domain === "cdn.axar.az") return src.replace(/(:\/\/[^/]*\/[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+)[0-9]+\/+([^/]*)(?:[?#].*)?$/, "$1$2");
-		if (domain === "media.milovana.com") return src.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[a-z]+\/+/, "$1tb_l/");
+		if (domain === "media.milovana.com") {
+			return src
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_xl\/+/, "$1")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_l\/+/, "$1tb_xl/")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[sm]\/+/, "$1tb_l/");
+		}
 		if (domain === "uploads.spiritfanfiction.com") return src.replace(/\/fanfics\/+thumbs\/+/, "/fanfics/historias/");
 		if (domain_nosub === "homepornbay.com") return src.replace(/(\/[0-9]+\/+[0-9]+\/+[0-9]+\/+[0-9]+)st?(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "cdn.funpic.us") return src.replace(/(-[0-9]+)-[a-z]+(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
@@ -47672,7 +47766,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain === "d2l930y2yx77uc.cloudfront.net" ||
 			domain === "assets.st-note.com") {
 			return src
-				.replace(/(:\/\/[^/]+\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "$1")
+				.replace(/:\/\/[^/]+(\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://d2l930y2yx77uc.cloudfront.net$1")
 				.replace(/(\/production\/+uploads\/+images\/+[0-9]+\/+)(?:[^/]*_)?([0-9a-f]+\.[^/.]*?)(?:[?#].*)?$/, "$1$2");
 		}
 		if (domain === "d1jo5b1m9v3ic.cloudfront.net") return src.replace(/(\/(?:item|profile)\/+[a-z][0-9]+\/+[a-z]?[0-9a-f]+)-[a-z]+(\.[^/.]*)(?:[?#].*)?$/, "$1-large$2");
@@ -48631,7 +48725,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src)
 				return "https://i.imgur.com/" + newsrc;
 		}
-		if (domain_nowww === "fappenist.com") return src.replace(/(\/Uploads\/+Media\/+[^/]*\/+[^/]*\/+[0-9]+\/+)[a-z]_([0-9a-f]+\.[^/.]*)(?:[?#].*)?$/, "$1$2");
+		if (domain_nowww === "fappenist.com") {
+			if (/\/Media\/+[A-Z][a-z]+[0-9]+\/+[A-Z][a-z]+[0-9]+\/+[0-9]+\//.test(src)) {
+				newsrc = src.replace(/\/[a-z]_([0-9a-f]+\.[^/.?#]+)(?:[?#].*)?$/, "/$1");
+				if (newsrc !== src)
+					return newsrc;
+				newsrc = src.replace(/\.[a-zA-Z]+(?:[?#].*)?$/, ".m4v");
+				if (newsrc !== src) {
+					return {
+						url: newsrc,
+						video: true
+					};
+				}
+			}
+		}
 		if (domain_nowww === "hitek.fr") return src.replace(/(\/img\/+products\/+.*?\/+photos\/+)w_([^/]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "cdn.dribbble.com") {
 			newsrc = src.replace(/\?.*/, "");
@@ -49116,7 +49223,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "assets.fireside.fm") return src.replace(/(\/images\/+[0-9a-f]\/+[-0-9a-f]{20,}\/+(?:[^/]*\/+[0-9a-f]\/+[-0-9a-f]{20,}\/+)?[^/]*)_(?:thumb|small|medium)(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "disk.mediaindonesia.com") return src.replace(/\/thumbs\/+[-0-9]+x[-0-9]+\/+/, "/files/");
-		if (domain === "images.lindependant.fr") return src.replace(/(\/api\/+v[0-9]+\/+images\/+view\/+[0-9a-f]{15,}\/+)[^/]*\/+/, "$1");
+		if (domain === "images.ladepeche.fr" ||
+			domain === "images.lindependant.fr") {
+			return src.replace(/(\/api\/+v1\/+images\/+view\/+[0-9a-f]+\/+)(?:small|thumb|large|full|standard|medium)\/+/, "$1original/");
+		}
 		if (domain_nowww === "kurir.rs") return src.replace(/(\/data\/+images\/+[0-9]{4}\/+(?:[0-9]{2}\/+){2}[0-9]+\/+[^/]*)_[a-z]{2}(?:-[a-z]+)?(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "reunion.orange.fr") return src.replace(/\/images\/+[0-9]+x[0-9]+\/+actu\/+/, "/IMG/");
 		if (domain === "cdn.sahafahn.net" ||
@@ -50201,7 +50311,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nosub === "erome.com" && /^s[0-9]*\./.test(domain)) {
 			return src.replace(/\/thumbs\/+([^/]*\.[^/.]*)(?:[?#].*)?$/, "/$1");
 		}
-		if (domain_nosub === "erome.com" && /^v[0-9]*\./.test(domain)) {
+		if (domain_nosub === "erome.com" && /^v[0-9]*(?:-[^/.]+)?\./.test(domain)) {
 			var video = void 0;
 			if (/\.mp4(?:[?#])$/.test(src))
 				video = true;
@@ -50348,6 +50458,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 		}
 		if (domain === "uimg.ngfiles.com") return src.replace(/(\/icons\/+[0-9]+\/+[0-9]+_)(?:small|medium)\./, "$1large.");
+		if (domain === "aicon.ngfiles.com") {
+			newsrc = src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)_cover(\.[a-z]+)(?:[?#].*)?$/, "$1_raw$2");
+			if (newsrc !== src)
+				return add_extensions(newsrc);
+		}
 		if (domain_nowww === "newgrounds.com") {
 			newsrc = website_query({
 				website_regex: /^[a-z]+:\/\/[^/]+\/+content\/+share\/+([0-9]+\/+[0-9]+)(?:[?#].*)?$/,
@@ -51821,7 +51936,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			};
 			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+posts\/+(?:[^/?#]+-)?([0-9]+)(?:[?#].*)?$/,
+				website_regex: /^[a-z]+:\/\/[^/]+\/+(?:[^/]+\/+)?posts\/+(?:[^/?#]+-)?([0-9]+)(?:[?#].*)?$/,
 				query_for_id: "https://www.patreon.com/posts/${id}",
 				override_cb: function(cb, data) {
 					if (!data)
@@ -51858,17 +51973,28 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					cb(data);
 				},
 				process: function(done, resp, cache_key) {
+					var json = null;
 					var match = resp.responseText.match(/window\.patreon\s*=\s*({.*?});\s/);
 					if (!match) {
 						match = resp.responseText.match(/<script id="__NEXT_DATA__" type="application\/json">({.*?})<\/script>/);
 					}
-					if (!match) {
+					if (match) {
+						json = JSON_parse(match[1]);
+						if (json.props && json.props.pageProps) {
+							json = json.props.pageProps.bootstrapEnvelope;
+						}
+					} else {
+						var next_f_vars = common_functions["parse_next_f_basic"](resp.responseText);
+						for (var varname in next_f_vars) {
+							var varvalue = next_f_vars[varname];
+							if (is_array(varvalue) && varvalue.length === 4 && typeof varvalue[3] === "object" && varvalue[3] && varvalue[3].bootstrapEnvelope) {
+								json = varvalue[3].bootstrapEnvelope;
+							}
+						}
+					}
+					if (!json) {
 						console_error(cache_key, "Unable to find bootstrap match for", resp);
 						return done(null, false);
-					}
-					var json = JSON_parse(match[1]);
-					if (json.props && json.props.pageProps) {
-						json = json.props.pageProps.bootstrapEnvelope;
 					}
 					if (json.bootstrap)
 						json = json.bootstrap;
@@ -51881,11 +52007,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					var attributes = post.data.attributes;
 					var metadata = attributes.post_metadata;
 					var image_ids = [];
-					if (metadata)
+					if (metadata && metadata.image_order) // undefined for locked posts
 						image_ids = metadata.image_order;
 					var included = post.included;
 					var images = [];
-					array_foreach(image_ids, function(image_id) {
+					for (var _i = 0, image_ids_1 = image_ids; _i < image_ids_1.length; _i++) {
+						var image_id = image_ids_1[_i];
 						var image_data = find_id_in_included(included, image_id).attributes;
 						var image_url;
 						if (image_data.image_urls.original) {
@@ -51897,13 +52024,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						if (!image_url) {
 							console_warn(cache_key, "Unable to find image URL in", image_data);
-							return;
+							continue;
 						}
 						images.push({
 							url: image_url,
 							is_current: false
 						});
-					});
+					}
 					if (!images.length) {
 						if (attributes.image) {
 							var imageobj = attributes.image;
@@ -52009,8 +52136,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return done(null, false);
 					}
 					var images = [];
-					for (var _i = 0, matches_6 = matches; _i < matches_6.length; _i++) {
-						var match_4 = matches_6[_i];
+					for (var _i = 0, matches_7 = matches; _i < matches_7.length; _i++) {
+						var match_4 = matches_7[_i];
 						images.push(urljoin(resp.finalUrl, decode_entities(match_4[1]), true));
 					}
 					images.sort(function(a, b) {
@@ -52846,10 +52973,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							url: data.urls.thumbnail,
 							private: true
 						});
+					var caption = tags.join(" ");
+					if (data.description)
+						caption = data.description + " " + caption;
 					return cb(fillobj_urls(urls, {
 						extra: {
 							page: data._pagelink,
-							caption: tags.join(" ")
+							author_username: data.userName,
+							created_date: data.createDate * 1000,
+							caption: caption
 						}
 					}));
 				});
@@ -53603,10 +53735,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			regex = /(\/live\/+cover_images\/+.*_)([0-9]+x[0-9]+)(\.[^/.]+)(?:[?#].*)?$/;
 			match = src.match(regex);
 			if (match) {
-				var baseobj_15 = { url: src };
+				var baseobj_17 = { url: src };
 				var idmatch = src.match(/\/live\/+cover_images\/+[^/]+\/+([^/_]{5,15})_/);
 				if (idmatch) {
-					baseobj_15.extra = { page: "https://www.bitchute.com/video/" + idmatch[1] + "/" };
+					baseobj_17.extra = { page: "https://www.bitchute.com/video/" + idmatch[1] + "/" };
 				}
 				var sizes = [
 					"1280x720",
@@ -53621,14 +53753,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var newurls = [];
 				array_foreach(sizes, function(size) {
 					if (urlsize < sizetoint(size)) {
-						var obj = deepcopy(baseobj_15);
+						var obj = deepcopy(baseobj_17);
 						obj.url = src.replace(regex, "$1" + size + "$3");
 						newurls.push(obj);
 					}
 				});
-				if (idmatch && baseobj_15.extra && baseobj_15.extra.page) {
+				if (idmatch && baseobj_17.extra && baseobj_17.extra.page) {
 					newurls.unshift({
-						url: baseobj_15.extra.page,
+						url: baseobj_17.extra.page,
 						is_pagelink: true
 					});
 				}
@@ -53637,8 +53769,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 				var videourl = src.replace(/^[a-z]+:\/\/static-([0-9])\.bitchute\.com\/+live\/+cover_images\/+([^/]+\/+[^/_]{5,15})_[0-9]+x[0-9]+\..*/, "https://seed$100.bitchute.com/$2.mp4");
 				if (videourl !== src) {
-					baseobj_15.url = videourl;
-					return baseobj_15;
+					baseobj_17.url = videourl;
+					return baseobj_17;
 				}
 			}
 		}
@@ -55496,6 +55628,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "d21ld3wfckjpu2.cloudfront.net" ||
 			domain === "media.hswstatic.com" ||
 			domain === "ugcmods.bethesda.net" ||
+			domain === "img.festival-cannes.com" ||
 			domain === "images.ams-prd.blv.cloud") {
 			match = src.match(/^([a-z]+:\/\/[^/]+\/+(?:(?:resize|image)\/+)?)([^-_/.]{20,})(?:[?#].*)?$/);
 			if (match) {
@@ -55507,9 +55640,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					"d21ld3wfckjpu2.cloudfront.net/appleticktbox": "https://appleticktbox.s3.amazonaws.com/",
 					"media.hswstatic.com/content.hswstatic.com": "http://content.hswstatic.com/",
 				};
-				var baseobj_16 = {};
+				var baseobj_18 = {};
 				if (domain_nosub === "privacy.com.br") {
-					baseobj_16 = {
+					baseobj_18 = {
 						headers: {
 							Referer: "https://" + domain_nosub + "/"
 						}
@@ -55534,7 +55667,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!/[?&]Signature=/i.test(src))
 						urls_12.push(host + base64_encode(JSON_stringify(json)));
 					if (urls_12.length > 0)
-						return fillobj_urls(urls_12, baseobj_16);
+						return fillobj_urls(urls_12, baseobj_18);
 				} catch (e) {
 					console_error(e);
 				}
@@ -55801,8 +55934,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return done(null, false);
 					}
 					var raw_urls = [];
-					for (var _i = 0, matches_7 = matches; _i < matches_7.length; _i++) {
-						var match_5 = matches_7[_i];
+					for (var _i = 0, matches_8 = matches; _i < matches_8.length; _i++) {
+						var match_5 = matches_8[_i];
 						var json_4 = JSON_parse(match_5[1]);
 						if (json_4.contentUrl)
 							array_upush(raw_urls, json_4.contentUrl);
@@ -59595,12 +59728,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var urls = [];
 				array_extend(urls, objs.watermark);
 				array_extend(urls, objs.smaller);
-				var baseobj_18 = {
+				var baseobj_20 = {
 					extra: {
 						page: "https://www.imago-images.de/st/" + match[1]
 					}
 				};
-				return fillobj_urls(urls, baseobj_18);
+				return fillobj_urls(urls, baseobj_20);
 			}
 		}
 		if (domain_nowww === "banned.video" ||
@@ -60270,6 +60403,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nowww === "mixdrop.my" ||
 			domain_nowww === "mixdrop.cv" ||
 			domain_nowww === "mixdrop.top" ||
+			domain_nowww === "mxdrop.click" ||
 			domain_nowww === "mxdrop.to") {
 			var query_domain = domain;
 			if (domain_nowww === "mxdrop.to")
@@ -60287,6 +60421,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!unpacked) {
 						console_error(cache_key, "Unable to unpack", match[0], "in", resp);
 						return done(null, false);
+					}
+					var baseobj = {
+						extra: {
+							page: resp.finalUrl
+						}
+					};
+					var title_match = resp.responseText.match(/<b title="([^"]+)">/);
+					if (title_match) {
+						baseobj.extra.caption = decode_entities(title_match[1]);
 					}
 					var urls = [];
 					match = unpacked.match(/MDCore\.wurl=("[^"]+");/);
@@ -60308,7 +60451,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						console_error(cache_key, "Unable to find urls in", unpacked, "from", resp);
 						return done(null, false);
 					}
-					return done(urls, 60 * 60);
+					return done(fillobj_urls(urls, baseobj), 60 * 60);
 				}
 			});
 			if (newsrc)
@@ -60433,8 +60576,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					var matches = match_all(resp.responseText, /document\.getElementById\('(.*?)'\)\.innerHTML *= *(["'](\/\/*s.*?));/);
 					var match = null;
 					if (matches) {
-						for (var _i = 0, matches_8 = matches; _i < matches_8.length; _i++) {
-							var m = matches_8[_i];
+						for (var _i = 0, matches_9 = matches; _i < matches_9.length; _i++) {
+							var m = matches_9[_i];
 							if (m[1] === "botlink")
 								match = m;
 						}
@@ -64182,7 +64325,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "seprun.com") return src.replace(/\/media\/+[0-9]*x[0-9]+\/+/, "/uploads/");
 		if (domain === "df0a04043ae3b0be60ce-0769ebb99367e103e6cc409064fb3339.ssl.cf2.rackcdn.com") return src.replace(/(:\/\/[^/]+\/+[-0-9a-f]{10,})(?:__S)?\./, "$1__L.");
-		if (domain === "fdn.gsmarena.com") return src.replace(/\/-[0-9]+(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
+		if (domain === "fdn.gsmarena.com") return src.replace(/\/-[0-9]*(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
 		if (domain === "cvxf2z6hud.user-space.cdn.idcfcloud.net") {
 			return {
 				url: src.replace(/\?.*/, ""),
@@ -64310,6 +64453,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			};
 			newsrc = replace_roblox_sizes([
+				"/1680/1680/",
+				"/1260/1260/",
 				"/1024/1024/",
 				"/720/720/",
 				"/700/700/",
@@ -64833,8 +64978,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return done(null, false);
 					}
 					var urls = [];
-					for (var _i = 0, matches_9 = matches; _i < matches_9.length; _i++) {
-						var match_9 = matches_9[_i];
+					for (var _i = 0, matches_10 = matches; _i < matches_10.length; _i++) {
+						var match_9 = matches_10[_i];
 						urls.push(decode_entities(match_9[1]));
 					}
 					done(urls, 30); // 60 second expiry
@@ -66327,10 +66472,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "snapxcdn.com") {
 			match = src.match(/[?&]token=eyJ[^.&]+\.(eyJ[^.&]+)\./);
 			if (match) {
-				var splitted_2 = match[1].split("_");
-				var jsonstr_1 = base64_decode(splitted_2[0]);
-				if (splitted_2[1])
-					jsonstr_1 += "?" + base64_decode(splitted_2[1]);
+				var splitted_3 = match[1].split("_");
+				var jsonstr_1 = base64_decode(splitted_3[0]);
+				if (splitted_3[1])
+					jsonstr_1 += "?" + base64_decode(splitted_3[1]);
 				var json_7 = JSON_parse(jsonstr_1);
 				return json_7.url;
 			}
@@ -66392,6 +66537,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "bunkr.si" ||
 			domain_nowww === "bunkr.cr" ||
 			domain_nowww === "bunkr.red" ||
+			domain_nowww === "bunkr.fi" ||
 			domain_nowww === "bunkr.pk") {
 			var query_bunkr_videostream_1 = function(id, cb) {
 				api_query("bunkr_videostream:" + id, {
@@ -66440,7 +66586,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				});
 			};
 			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([0-9a-zA-Z]+)(?:[?#].*)?$/,
+				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([^/?#]+)(?:[?#].*)?$/,
 				query_for_id: "https://" + domain + "/f/${id}",
 				process: function(done, resp, cache_key) {
 					var baseobj = {
@@ -66510,6 +66656,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if ((host_domain_nowww === "bunkr.cr" ||
 			host_domain_nowww === "bunkr.si" ||
 			host_domain_nowww === "bunkr.red" ||
+			host_domain_nowww === "bunkr.fi" ||
 			host_domain_nowww === "bunkr.pk") && options.element) {
 			var linkregex = /:\/\/[^/]+\/+f\/+[0-9a-zA-Z]+(?:[?#].*)?$/;
 			newsrc = common_functions["get_pagelink_el_matching"](options.element, linkregex);
@@ -66995,10 +67142,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "img.dfrag.gg") {
 			newsrc = src.replace(/.*?\/(aHR0c[^.?#]+?)(?:[?#.].*)?$/, "$1");
 			if (newsrc !== src) {
-				var splitted_3 = newsrc.split("/");
+				var splitted_4 = newsrc.split("/");
 				var decoded_7 = [];
-				for (var _h = 0, splitted_1 = splitted_3; _h < splitted_1.length; _h++) {
-					var s = splitted_1[_h];
+				for (var _h = 0, splitted_2 = splitted_4; _h < splitted_2.length; _h++) {
+					var s = splitted_2[_h];
 					decoded_7.push(base64_decode(s));
 				}
 				return decoded_7.join("");
@@ -70397,16 +70544,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (match) {
 						var page_4 = JSON_parse(match[1]);
 						if (!/^https?:\/\/(?:[^/]*\.)?facecheck\.id\//.test(page_4)) {
-							var baseobj_19 = {
+							var baseobj_21 = {
 								url: origsrc,
 								extra: {
 									page: page_4
 								}
 							};
 							if (looks_like_valid_link(page_4, true)) {
-								return [page_4, baseobj_19];
+								return [page_4, baseobj_21];
 							} else {
-								return baseobj_19;
+								return baseobj_21;
 							}
 						}
 					}
@@ -71069,8 +71216,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					}
 					var splitted = addmatch[2].split(/\s*\+\s*/);
 					var value = [];
-					for (var _a = 0, splitted_4 = splitted; _a < splitted_4.length; _a++) {
-						var sval = splitted_4[_a];
+					for (var _a = 0, splitted_5 = splitted; _a < splitted_5.length; _a++) {
+						var sval = splitted_5[_a];
 						value.push(sval);
 					}
 					return done({
@@ -71202,6 +71349,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							return cb(null);
 						return cb({
 							url: url,
+							extra: {
+								page: "https://" + domain + "/embed/" + match[1]
+							},
 							video: true,
 							headers: {
 								Referer: "https://" + domain + "/embed/" + match[1]
@@ -72394,15 +72544,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			match = src.match(/\/usuaris\/+libros\/+thumbs\/+[-0-9a-f]{10,}\/+[^/]+\/+([^/]+)\.[a-z]+(?:[?#].*)?$/);
 			if (match) {
 				var matches = match_all(options.document.documentElement.innerHTML, /\/usuaris\/libros\/fotos\/[0-9]+\/original\/([^/\"\s.]+)\.[a-z]+/);
-				for (var _l = 0, matches_4 = matches; _l < matches_4.length; _l++) {
-					var smatch = matches_4[_l];
+				for (var _l = 0, matches_5 = matches; _l < matches_5.length; _l++) {
+					var smatch = matches_5[_l];
 					if (smatch[1] === match[1]) {
 						return smatch[0];
 					}
 				}
 			}
 		}
-		if (domain === "starzone.ragalahari.com") return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
+		if (domain === "starzone.ragalahari.com" ||
+			domain === "img.ragalahari.com") {
+			return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
+		}
 		if (domain === "d1ldvf68ux039x.cloudfront.net" ||
 			domain === "d2cto119c3bgok.cloudfront.net") {
 			newsrc = src.replace(/^[a-z]+:\/\/[^/]+\/+.*\/(photos\/+[0-9]{4}\/+[0-9]+)\/+[^/]+(\.[a-z]+)(?:[?#].*)?$/, "https://d34w7g4gy10iej.cloudfront.net/$1$2");
@@ -72635,7 +72788,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return newsrc;
 			return add_extensions(src.replace(/(\/gallery\/+products\/+[a-z]+\/+)webp\/+([^/.?#]+)\.webp(?:[?#].*)?$/, "$1$2.png"));
 		}
-		if (domain_nowww === "qooza.jp") return src.replace(/\/media\/+cache\/+resize\/.*(\/html\/+upload\/)/, "$1");
+		if (domain_nowww === "qooza.jp" ||
+			domain === "medicos-e-shop.net") {
+			return src.replace(/\/media\/+cache\/+resize\/.*(\/html\/+upload\/)/, "$1");
+		}
 		if (domain_nowww === "nashchelyabinsk.ru") return src.replace(/(\/media\/+main_images\/+[0-9a-f]{10,})\.(?:low|normal)\./, "$1.");
 		if (domain === "static.ngs.ru") return src.replace(/(\/news\/+[0-9]+\/+preview\/+[0-9a-f]{10,})_[0-9]+\./, "$1_0.");
 		if (domain === "photos.wikimapia.org") {
@@ -73134,6 +73290,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if (domain_nowww === "goonbox.cr") {
+			if (/\/assets\/+(?:desktop|mobile)-[^/]+\./.test(src))
+				return {
+					url: src,
+					bad: "mask" // background
+				};
 			var query_goonbox_img_1 = function(id, cb) {
 				api_query("goonbox:" + id, {
 					url: "https://" + domain_nosub + "/api/images/" + id,
@@ -73154,10 +73315,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						extra: {
 							created_date: new Date(resp.image.created_at).getTime(),
 							updated_date: new Date(resp.image.updated_at).getTime(),
-							author_username: resp.image.user.username,
 							page: "https://" + domain + "/img/" + id
+						},
+						headers: {
+							Referer: "https://" + domain_nowww + "/img/" + id
 						}
 					};
+					if (resp.uploader)
+						obj.extra.author_username = resp.uploader.username;
 					return done(obj, 6 * 60 * 60);
 				});
 			};
@@ -73170,7 +73335,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc)
 				return newsrc;
 		}
-		if (domain_nosub === "cuckcapital.cr" && /^simp[0-9]*\./.test(domain) && options.element) {
+		if (domain_nosub === "cuckcapital.cr" && options.element) {
 			var link_8 = common_functions["get_link_el_matching"](options.element, /^[a-z]+:\/\/goonbox\.cr\/+img\/+[0-9a-zA-Z]+(?:[?#].*)?$/);
 			if (link_8) {
 				return {
@@ -74641,8 +74806,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				query_for_id: "https://" + domain + "/video/${id}",
 				process: function(done, resp, cache_key) {
 					var ldjsons = common_functions["get_ldjsons"](resp.responseText);
-					for (var _i = 0, ldjsons_1 = ldjsons; _i < ldjsons_1.length; _i++) {
-						var json_15 = ldjsons_1[_i];
+					for (var _i = 0, ldjsons_2 = ldjsons; _i < ldjsons_2.length; _i++) {
+						var json_15 = ldjsons_2[_i];
 						if (!json_15.contentUrl)
 							continue;
 						var urls_21 = [];
@@ -74651,7 +74816,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							video: "hls"
 						});
 						urls_21.push(json_15.thumbnailUrl[json_15.thumbnailUrl.length - 1]);
-						var baseobj_20 = {
+						var baseobj_22 = {
 							extra: {
 								caption: json_15.description,
 								author_username: json_15.name,
@@ -74659,7 +74824,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								created_date: new Date(json_15.uploadDate).getTime()
 							}
 						};
-						return done(fillobj_urls(urls_21, baseobj_20), 6 * 60 * 60);
+						return done(fillobj_urls(urls_21, baseobj_22), 6 * 60 * 60);
 					}
 					console_error(cache_key, "Unable to find ldjson match for", resp);
 					return done(null, false);
@@ -74774,11 +74939,19 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 			}
 		}
-		if (domain_nowww === "yuvideos.com") {
+		if (domain_nowww === "yuvideos.com" ||
+			domain_nowww === "celebsnudeworld.com") {
 			newsrc = website_query({
 				website_regex: /^[a-z]+:\/\/[^/]+\/+([0-9]+)\/+(?:[^/]+\/*)?(?:[?#].*)?$/,
 				query_for_id: "https://" + domain + "/${id}/",
 				process: function(done, resp, cache_key, urlmatch) {
+					var videotag_match = resp.responseText.match(/<video id="player-fluid"[^>]*>\s*<source[\s\S]*?<\/video>/);
+					if (videotag_match) {
+						var obj_19 = common_functions["get_videotag_obj"](resp);
+						if (videotag_match) {
+							return done(obj_19, 60 * 60);
+						}
+					}
 					var vid = urlmatch[1].replace(/^0*/, "");
 					var match = resp.responseText.match(/let f\s*=\s*(\[{.*?},*\]);/);
 					if (!match) {
@@ -75279,7 +75452,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 		}
 		if (domain === "images.euronews.com") return src.replace(/(\/articles\/+stories\/.*\/)[0-9]+x[0-9]+_(cmsv2_[^/]+)(?:[?#].*)?$/, "$1$2");
-		if (domain === "cdn-images.farfetch-contents.com") return src.replace(/(\/[0-9]{2}\/+[0-9]+_[0-9]+)_[0-9]+\./, "$1.");
+		if (domain === "cdn-images.farfetch-contents.com") {
+			return {
+				url: src.replace(/(\/[0-9]{2}\/+[0-9]+_[0-9]+)_[0-9]+\./, "$1."),
+				head_wrong_contentlength: true
+			};
+		}
 		if (domain_nowww === "scania.com" ||
 			domain === "assets.central.co.th" ||
 			domain_nowww === "otempo.com.br" ||
@@ -75344,10 +75522,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "streetart.media") return src.replace(/(\/[0-9a-f]\/[-0-9a-f]{10,}\/+)[0-9]+\./, "$1orig.");
 		if (domain === "image.volkskrant.nl") return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+width\/+)[0-9]+\/+/, "$10/");
-		if (domain_nowww === "filester.gg") {
+		if (domain_nowww === "filester.gg" ||
+			domain_nowww === "filester.si" ||
+			domain_nowww === "filester.me") {
 			var query_filester_file_1 = function(id, cb) {
 				api_query("filester:" + id, {
-					url: "https://filester.gg/v2/api/public/view",
+					url: "https://" + domain_nowww + "/v2/api/public/view",
 					method: "POST",
 					data: JSON_stringify({ file_slug: id }),
 					headers: {
@@ -75389,6 +75569,23 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			});
 			if (newsrc)
 				return newsrc;
+		}
+		if ((host_domain_nowww === "filester.gg" ||
+			host_domain_nowww === "filester.si" ||
+			host_domain_nowww === "filester.me") && options.element) {
+			var current_4 = options.element;
+			do {
+				if (current_4.tagName === "DIV" && current_4.classList.contains("file-item") && current_4.hasAttribute("onclick")) {
+					var onclick_2 = current_4.getAttribute("onclick");
+					var onclick_match = onclick_2.match(/'(\/d\/+[0-9A-Za-z]+)'/);
+					if (onclick_match) {
+						return {
+							url: urljoin(options.host_url, onclick_match[1], true),
+							is_pagelink: true
+						};
+					}
+				}
+			} while (current_4 = current_4.parentElement);
 		}
 		if (domain_nowww === "starwalk.space") return src.replace(/(\/gallery\/+images\/+[^/]+\/+(?:it\/+)?)[0-9]+x[0-9]+(?:\.[a-z]+)(?:[?#].*)?$/, "$1original");
 		if (domain_nowww === "puregirl.tv") {
@@ -75469,8 +75666,394 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "fisharchive.cc") return src.replace(/(\/character-art\/+v[0-9]+\/+)small\/+/, "$1view/");
 		if (domain === "uploads.scratch.mit.edu" ||
 			(domain_nosub === "mit.edu" && /^cdn[0-9]*\.scratch\./.test(domain))) {
-			return src.replace(/(\/get_image\/+project\/+[0-9]+)_[0-9]+x[0-9]+\./, "$1_999999x999999.");
+			return src.replace(/(\/get_image\/+[a-z]+\/+[0-9]+)_[0-9]+x[0-9]+\./, "$1_999999x999999.");
 		}
+		if (domain === "cdn.gosu-noob.com") {
+			return {
+				url: src
+					.replace(/(\/static\/+img\/+.*)-[0-9]+x[0-9]+-([a-z]{3})\.webp(?:[?#].*)?$/, "$1.$2")
+					.replace(/(\/static\/+img\/+.*)-[0-9]+x[0-9]+(\.[a-z]+)(?:[?#].*)?$/, "$1$2"),
+				can_head: false, // 403
+				headers: {
+					Referer: "https://www.gosunoob.com/",
+					"Sec-Fetch-Dest": "document",
+					"Sec-Fetch-Mode": "navigate",
+					"Sec-Fetch-Site": "none"
+				}
+			};
+		}
+		if (domain === "d3stdg5so273ei.cloudfront.net") {
+			return {
+				url: src.replace(/(:\/\/[^/]+\/+.*\/[0-9]+\/+)[AUTO0-9]+x[AUTO0-9]+\/+/, "$1"),
+				can_head: false // 400
+			};
+		}
+		if (domain_nosub === "xsz-av.com") {
+			if (/:\/\/[^/]+\/+media\/+v_[0-9a-f]{10,}\./.test(src)) {
+				var media_info = {
+					type: "video"
+				};
+				if (/\.m3u8/.test(src)) {
+					media_info.delivery = "hls",
+						media_info.problems = ["incorrect_ts_ext"]; // .jpeg
+				}
+				return {
+					url: src,
+					headers: {
+						Accept: "*/*",
+						Origin: "https://" + domain_nosub,
+						Referer: "https://" + domain_nosub + "/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-origin"
+					},
+					media_info: media_info,
+					can_head: false
+				};
+			}
+		}
+		if (domain === "img.creativepool.com") {
+			return src
+				.replace(/(\/files\/+candidate\/+portfolio\/+)(?:_[wh][0-9]+|2col)\/+/, "$1full/")
+				.replace(/(\/files\/+profileimage\/+(?:[0-9a-f]{2}\/+){2}[0-9a-f]{10,})_(?:thumb|medium)\./, "$1_full.");
+		}
+		if (domain_nowww === "thotsauce.ai" ||
+			domain_nowww === "thotsauce.app") {
+			var get_random_uuid_1 = function() {
+				var random_hex = get_random_text(32, "hex");
+				return random_hex.substring(0, 8) + "-" + random_hex.substring(8, 12) + "-" + random_hex.substring(12, 16) + "-" + random_hex.substring(16, 20) + "-" + random_hex.substring(20, 32);
+			};
+			var query_thotsauce_manifest_1 = function(videoid, cb) {
+				api_query("thotsauce_manifest:", {
+					url: "https://assets.thotsauce.ai/v1/" + videoid + "/1.0/manifest.json",
+					headers: {
+						Accept: "*/*",
+						Origin: "https://" + domain_nowww,
+						Referer: "https://" + domain_nowww + "/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					imu_mode: "xhr",
+					json: true
+				}, cb, function(done, resp, cache_key) {
+					if (!resp || !resp.video_id) {
+						console_error(cache_key, "Invalid response", resp);
+						return done(null, false);
+					}
+					return done(resp, 6 * 60 * 60);
+				});
+			};
+			var query_thotsauce_1 = function(videoid, cb) {
+				query_thotsauce_manifest_1(videoid, function(manifest) {
+					if (!manifest)
+						return cb(null);
+					var video_info = {
+						"videoId": videoid,
+						"mode": "r2"
+					};
+					if (manifest.playback && manifest.playback.provider) {
+						var provider = manifest.playback.provider;
+						if (provider === "site1") {
+							video_info = {
+								"videoId": videoid,
+								"assetsVersion": "1.0",
+								"mode": provider,
+								"requestId": get_random_uuid_1(),
+								"preference": "h264",
+								"capabilitiesKnown": false,
+								"supportedConfigurations": [],
+								"throughputBps": 0,
+								"bufferSeconds": 0,
+								"position": 0,
+								"excludeNodes": []
+							};
+						} else {
+							video_info.mode = provider;
+						}
+					}
+					api_query("thotsauce:" + videoid, {
+						url: "https://thotsauce.ai/api/stream-token",
+						method: "POST",
+						data: JSON_stringify(video_info),
+						headers: {
+							"Accept": "*/*",
+							"Content-Type": "application/json",
+							"Origin": "https://" + domain_nowww,
+							"Referer": "https://" + domain_nowww + "/v/" + videoid,
+							"Sec-Fetch-Dest": "empty",
+							"Sec-Fetch-Mode": "cors",
+							"Sec-Fetch-Site": "same-origin",
+						},
+						imu_mode: "xhr",
+						json: true
+					}, cb, function(done, resp, cache_key) {
+						if (!resp) {
+							console_error(cache_key, "Invalid response", resp);
+							return done(null, false);
+						}
+						if (!resp.url && resp.token && resp.proxyDomain) {
+							var end = "/1.0/playlist.m3u8";
+							if (manifest.playback && manifest.playback.src) {
+								var end_match = manifest.playback.src.match(/(\/[0-9.]+\/+[^/]+\.m3u8)$/);
+								if (end_match)
+									end = end_match[1];
+							}
+							resp.url = "https://" + resp.proxyDomain + "/" + resp.token + "/" + videoid + end;
+						}
+						return done(resp, 60 * 60);
+					});
+				});
+			};
+			newsrc = website_query({
+				website_regex: [
+					/^[a-z]+:\/\/[^/]+\/+v\/+([^/.?#]+)(?:[?#].*)?$/,
+					/^[a-z]+:\/\/[^/]+\/+s\/+.*?[?&]selected=([^/.&?#]+)(?:[?&#].*)?$/
+				],
+				run: function(cb, match) {
+					query_thotsauce_1(match[1], function(data) {
+						if (!data)
+							return cb(null);
+						return cb({
+							url: data.url,
+							video: "hls",
+							extra: {
+								page: "https://" + domain_nowww + "/v/" + match[1]
+							},
+							headers: {
+								Origin: "https://" + domain_nowww,
+								Referer: "https://" + domain_nowww + "/",
+								"Sec-Fetch-Dest": "empty",
+								"Sec-Fetch-Mode": "cors",
+								"Sec-Fetch-Site": "same-site"
+							}
+						});
+					});
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain === "assets.thotsauce.ai") {
+			match = src.match(/:\/\/[^/]+\/+v[0-9]+\/+([^/]+)\/+/);
+			if (match) {
+				return {
+					url: "https://" + domain_nosub + "/v/" + match[1],
+					is_pagelink: true
+				};
+			}
+		}
+		if (domain === "faso.artfulcdn.com") return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)w[0-9]+(\.[a-zA-Z0-9]+)(?:[?#].*)?$/, "$1$2");
+		if (domain === "sc-de.jigsawplanet.com") return src.replace(/(\/i\/+[0-9a-f]{10,}\/+)(?:32|96|160|320)\/+/, "$11280/");
+		if (domain_nowww === "jigsawplanet.com") {
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+\?(?:.*&)?pid=([0-9a-f]+)/,
+				query_for_id: "https://" + domain + "/?rc=play&pid=${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					var match = resp.responseText.match(/tibo\.jp\.game\.putPuzzle\("[^"]+",\s*{.*?"puzzleImage":\s*("[^"]+")/);
+					if (!match) {
+						console_error(cache_key, "Unable to find puzzleImage match for", resp);
+						return done(null, false);
+					}
+					var puzzleimage = JSON_parse(match[1]);
+					return done({
+						url: puzzleimage,
+						extra: {
+							page: resp.finalUrl
+						}
+					}, 6 * 60 * 60);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (host_domain_nowww === "jigsawplanet.com" && options.element) {
+			newsrc = common_functions["get_host_el_matching"](options.element, options.host_url, function(x) {
+				return x.tagName === "DIV" && x.classList.contains("game");
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain_nowww === "kotiliesi.fi" && /:\/\/[^/]+\/+awpo\/+img\/+/.test(src)) {
+			return keep_queries(src, ["s"]);
+		}
+		if (domain === "assets.metalmagazine.eu") return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
+		if (domain === "static.time.com") {
+			return keep_queries(src, ["branch"]);
+		}
+		if (domain === "media.animexx.de") return src.replace(/\/images\/+(fotos\/+[0-9/]+\/+[0-9]+\.gross\.[a-z]+)-[-0-9]+\.[a-z]+(?:[?#].*)?$/, "/himitsu/$1");
+		if (domain_nosub === "penguin.com.au" && /^cdn[0-9]*\./.test(domain)) {
+			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
+		}
+		if (domain === "di42ln5csmt5f.cloudfront.net") return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
+		if (domain === "static.soov.ee") return src.replace(/(\/listing\/+)[0-9]+_[0-9]+_([0-9a-zA-Z]{10,}\.)/, "$10_0_$2");
+		if (domain_nowww === "meee.com.tw") {
+			match = src.match(/:\/\/[^/]+\/+([^/.?#]{7})(?:[?#].*)?$/);
+			if (match)
+				return "https://i." + domain_nosub + "/" + match[1] + ".jpg";
+		}
+		if (domain_nosub === "bahamut.com.tw" && /^avatar[0-9]*\./.test(domain)) {
+			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
+		}
+		if (domain_nowww === "mudae.net") {
+			return src
+				.replace(/(:\/\/[^/]+\/+(?:covers|(?:[^/]+\/+)?uploads|(?:tag)?logos|pictags|customs|sitenews)\/+)(?:thumbnails\/+)?((?:(?:event)?[0-9]+\/+)?[^/?#]+)(?:[?#].*)?$/, "$1$2?og")
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)\./, "$1_large.")
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)_small\./, "$1.")
+				.replace(/\/img-opt\/+[^/]+\/+(.*\.[a-z]+)\.webp(?:[?$].*)?$/, "/$1");
+		}
+		if (domain_nowww === "qvoice.co.uk") return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
+		if (domain_nowww === "theseikoguy.com") return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
+		if (domain_nowww === "cosmos.so") {
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+e\/+([0-9]+)(?:[?#].*)?$/,
+				query_for_id: "https://" + domain + "/e/${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					var ldjson = common_functions["get_full_ldjson"](resp.responseText);
+					var caption = ldjson.caption;
+					if (caption)
+						caption = caption.replace(/<\/?[a-z]+>/g, ""); // <n>...</n>
+					return done(common_functions["fill_ldjson"]([], resp, {
+						caption: caption
+					}), 60 * 60);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (host_domain_nowww === "cosmos.so" && options.element) {
+			var parent_17 = common_functions["get_parent_el_matching"](options.element, function(x) { return x.tagName === "DIV" && x.hasAttribute("data-elt-id"); });
+			if (parent_17) {
+				return {
+					url: "https://" + host_domain + "/e/" + parent_17.getAttribute("data-elt-id"),
+					is_pagelink: true
+				};
+			}
+		}
+		if (domain_nowww === "tbs.co.jp") {
+			if (/:\/\/[^/]+\/+(?:um\/+)?img\/+cover\.[a-z]+(?:[?#].*)?$/.test(src))
+				return {
+					url: src,
+					bad: "mask"
+				};
+		}
+		if (domain_nowww === "tezfiles.com") {
+			var query_tezfiles_1 = function(fid, cb) {
+				api_query("tezfiles:" + fid, {
+					url: "https://api.tezfiles.com/v1/files/" + fid + "?referer=",
+					headers: {
+						Accept: "application/json, text/plain, */*",
+						Origin: "https://tezfiles.com",
+						Referer: "https://tezfiles.com/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					json: true,
+					imu_mode: "xhr"
+				}, cb, function(done, resp, cache_key) {
+					var baseobj = {
+						extra: {
+							page: "https://tezfiles.com/file/" + fid
+						}
+					};
+					if (resp.name) {
+						baseobj.extra.caption = resp.name;
+						baseobj.filename = resp.name;
+					}
+					var urls = [];
+					if (resp.videoPreview) {
+						urls.push({
+							url: resp.videoPreview.video,
+							video: true
+						});
+					}
+					if (resp.covers) {
+						if (resp.covers.original)
+							urls.push(resp.covers.original);
+					}
+					return done(fillobj_urls(urls, baseobj), 60 * 60);
+				});
+			};
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+file\/+([0-9a-f]+)(?:[?#].*)?$/,
+				run: function(cb, match) {
+					query_tezfiles_1(match[1], cb);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain === "cdn-prd.ggac.com") return src.replace(/(\/ggac\/+work\/+image\/+[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+[-0-9a-f]{10,})-[0-9]+x\./, "$1.");
+		if (domain === "insight.randomhouse.com") return src.replace(/(:\/\/[^/]+\/+)fullpage\.do\?/, "$1masterimage.do?");
+		if (domain_nowww === "iluxine.com") return src.replace(/(\/static\/+pics\/+[0-9]+\/+)t([0-9]+\.)/, "$1$2");
+		if (domain_nowww === "screenscraper.fr") {
+			if (/:\/\/[^/]+\/+image\.php\?/.test(src)) {
+				return add_queries(remove_queries(src, ["maxheight"]), { "maxwidth": "5999" });
+			}
+		}
+		if (domain_nowww === "nightpics.de") {
+			if (/\/img\/+bg_[a-z]+\./.test(src))
+				return {
+					url: src,
+					bad: "mask"
+				};
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+albums\/+viewpic\/+([^/?#.]+)(?:[?#].*)?$/,
+				query_for_id: "https://" + domain + "/albums/viewpic/${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key, url_match) {
+					var id = url_match[1];
+					var host_match = resp.responseText.match(/var host\s*=\s*'([^']+)'/);
+					var album_match = resp.responseText.match(/var albumKey\s*=\s*'([^']+)'/);
+					var pictures_match = resp.responseText.match(/var pictures\s*=\s*JSON\.parse\('([^']+)'\)/);
+					if (!host_match || !album_match || !pictures_match) {
+						console_error(cache_key, "Unable to find match for", resp, { host_match: host_match, album_match: album_match, pictures_match: pictures_match });
+						return done(null, false);
+					}
+					var album_links = [];
+					var our_link = null;
+					var pictures = JSON_parse(pictures_match[1]);
+					for (var _i = 0, pictures_1 = pictures; _i < pictures_1.length; _i++) {
+						var picture = pictures_1[_i];
+						var picture_url = host_match[1] + "/" + album_match[1] + "/0243/" + picture.filename;
+						var is_current = false;
+						if (picture.key === id) {
+							is_current = true;
+							our_link = picture_url;
+						}
+						album_links.push({
+							url: picture_url,
+							is_current: is_current
+						});
+					}
+					if (!our_link) {
+						console_warn(cache_key, "Unable to find current picture in", { album_links: album_links, pictures: pictures, our_link: our_link });
+						return done(null, false);
+					}
+					return done({
+						url: our_link,
+						album_info: {
+							type: "links",
+							links: album_links
+						}
+					}, 6 * 60 * 60);
+					return done(null, false);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+			return src
+				.replace(/(\/img\/+upload\/.*_)m_b\./, "$1l_b.")
+				.replace(/(\/img\/+upload\/.*\/)[0-9]+(\/+[^/]+_)s_u?b\./, "$10243$2m_b.");
+		}
+		if (domain_nowww === "mytheresa.com") return src.replace(/(\/image\/+)[0-9]+\/+[0-9]+\/+[0-9]+\/+/, "$11/0/0/");
+		if (domain === "hrd-live.cdn.scayle.cloud" && string_indexof(src, "/images/") >= 0) {
+			return src.replace(/^([^?#]+)(?:[?#].*)?$/, "$1?width=0&quality=100");
+		}
+		if (domain === "imageservice.sky.com") return src.replace(/(\/uuid\/+[-0-9a-f]{10,}\/+[^/]+\/+)[0-9]+(?:[?#].*)?$/, "$10");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
@@ -76071,11 +76654,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (/\/images\/+joomgallery\//.test(src)) {
 			return src.replace(/\/images\/+joomgallery\/+(?:thumbnails|details)\/+([^/]+\/+(?:.*\/)?[^/]+)(?:[?#].*)?$/, "/images/joomgallery/originals/$1");
 		}
-		if ((/\/_next\/+image\/*\?/.test(src)) ||
-			/\/_next\/+image(?:\/*|\.jpg)\?(?:.*&)?url=/.test(src)) {
+		if ((/\/_(?:next|vercel)\/+image\/*\?/.test(src)) ||
+			/\/_(?:next|vercel)\/+image(?:\/*|\.jpg)\?(?:.*&)?url=/.test(src)) {
 			var queries = get_queries(src);
 			if (queries && queries.url)
-				return urljoin(src.replace(/\/_next\/.*/, ""), decodeURIComponent(queries.url), false);
+				return urljoin(src.replace(/\/_(?:next|vercel)\/.*/, ""), decodeURIComponent(queries.url), false);
 		}
 		if (/\/uc_server\/+data\/+avatar\/+[0-9]{3}\/+[0-9]{2}\/+[0-9]{2}\/+[0-9]{2}_avatar(?:_[0-9a-f]+)?_[a-z]+\.[^/.]+(?:[?#].*)?$/.test(src)) {
 			return src.replace(/(\/uc_server\/+data\/+avatar\/+[0-9]{3}\/+[0-9]{2}\/+[0-9]{2}\/+[0-9]{2}_avatar(?:_[0-9a-f]+)?)_(?:small|middle)\./, "$1_big.");
@@ -76086,12 +76669,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return newsrc;
 		}
 		if (!src && options.element && (options.element.tagName === "SOURCE" || options.element.tagName === "VIDEO")) {
-			var parent_17 = options.element.parentElement;
-			if (parent_17 && (parent_17.tagName === "DIV" || parent_17.tagName === "VIDEO-JS")) {
-				if (parent_17.classList.contains("video-js")) {
-					if (typeof parent_17.player === "object" && parent_17.player &&
-						typeof parent_17.player.options_ === "object" && parent_17.player.options_) {
-						var vjs = parent_17.player;
+			var parent_18 = options.element.parentElement;
+			if (parent_18 && (parent_18.tagName === "DIV" || parent_18.tagName === "VIDEO-JS")) {
+				if (parent_18.classList.contains("video-js")) {
+					if (typeof parent_18.player === "object" && parent_18.player &&
+						typeof parent_18.player.options_ === "object" && parent_18.player.options_) {
+						var vjs = parent_18.player;
 						var vjsopts = vjs.options_;
 						var sources = [];
 						if (is_array(vjsopts.sources)) {
@@ -76672,10 +77255,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			host_domain_nowww === "x.com") {
 			return {
 				gallery: function(el, nextprev) {
-					var is_photo_a = function(el) {
-						return el.tagName === "A" && el.href && /\/status\/+[0-9]+\/+photo\/+/.test(el.href);
+					var is_twitter_photo_anchor = function(el) {
+						return el.tagName === "A" && el.href && /\/status\/+[0-9]+\/+photo\/+([0-9]+)(?:[/?#].*)?$/.test(el.href);
 					};
-					var get_img_from_photo_a = function(el) {
+					var get_twitter_photo_media_el = function(el) {
 						var imgel = el.querySelector("img");
 						if (imgel) {
 							// don't return the <img> element because opacity: 0
@@ -76685,43 +77268,63 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						return imgel;
 					};
-					var get_nextprev = function(el) {
-						if (nextprev) {
-							return el.nextElementSibling;
-						} else {
-							return el.previousElementSibling;
-						}
+					var get_twitter_tweet_article = function(el) {
+						var tweet_article = common_functions["get_parent_el_matching"](el, function(x) {
+							return x.tagName === "ARTICLE" && x.getAttribute("data-testid") === "tweet";
+						});
+						if (tweet_article)
+							return tweet_article;
+						return common_functions["get_parent_el_matching"](el, function(x) {
+							return x.tagName === "ARTICLE";
+						});
 					};
-					var get_photoel_from_photo_container = function(nextel) {
-						if (nextel.tagName === "A") {
-							return get_img_from_photo_a(nextel);
-						} else if (nextel.tagName === "DIV") {
-							var childid = nextprev ? 0 : (nextel.children.length - 1);
-							if (nextel.children.length > 0 && is_photo_a(nextel.children[childid])) {
-								return get_img_from_photo_a(nextel.children[childid]);
-							}
-						} else {
-							return "default";
-						}
-					};
-					// tweet albums: https://twitter.com/phoronix/status/1229117085432926209
-					var current = el;
-					while ((current = current.parentElement)) {
-						if (is_photo_a(current)) {
-							var nextel = get_nextprev(current);
-							if (nextel) {
-								return get_photoel_from_photo_container(nextel);
-							} else {
-								var parent = current.parentElement;
-								var sibling = get_nextprev(parent);
-								if (sibling) {
-									return get_photoel_from_photo_container(sibling);
-								}
-							}
+					var get_twitter_photo_status_base = function(el) {
+						var normalized = common_functions["twitter_normalize_status_link"](el.href);
+						if (!normalized)
 							return null;
-						}
+						return normalized;
+					};
+					var get_twitter_photo_num = function(el) {
+						var match = el.href.match(/\/status\/+[0-9]+\/+photo\/+([0-9]+)(?:[/?#].*)?$/);
+						if (!match)
+							return null;
+						return parseInt(match[1], 10);
+					};
+					var source_el = el;
+					if (!source_el || !source_el.parentElement) {
+						source_el = options.element || el;
 					}
-					return "default";
+					var current_anchor = common_functions["get_parent_el_matching"](source_el, is_twitter_photo_anchor);
+					if (!current_anchor) {
+						return "default";
+					}
+					var current_status_base = get_twitter_photo_status_base(current_anchor);
+					if (!current_status_base) {
+						return "default";
+					}
+					var article = get_twitter_tweet_article(current_anchor);
+					if (!article) {
+						return "default";
+					}
+					var photo_anchors = [];
+					array_foreach(article.querySelectorAll("a"), function(anchor) {
+						if (is_twitter_photo_anchor(anchor) &&
+							get_twitter_photo_status_base(anchor) === current_status_base) {
+							photo_anchors.push(anchor);
+						}
+					});
+					photo_anchors.sort(function(a, b) {
+						return get_twitter_photo_num(a) - get_twitter_photo_num(b);
+					});
+					var current_index = array_indexof(photo_anchors, current_anchor);
+					if (current_index < 0) {
+						return "default";
+					}
+					current_index += nextprev ? 1 : -1;
+					if (current_index < 0 || current_index >= photo_anchors.length) {
+						return null;
+					}
+					return get_twitter_photo_media_el(photo_anchors[current_index]) || null;
 				},
 				element_ok: function(el) {
 					//var tweet = common_functions["get_twitter_video_tweet"](el, window);
@@ -76879,10 +77482,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return {
 				gallery: function(el, nextprev) {
 					// thanks to nimuxoha on github: https://github.com/qsniyg/maxurl/issues/279
-					// https://www.allmusic.com/album/release/mr0002329530
-					// https://www.allmusic.com/album/release/mr0002781134 -- no gallery
-					// https://www.allmusic.com/album/release/mr0000570239
-					// https://www.allmusic.com/album/release/mr0001144566 -- no gallery
 					if (el.tagName !== "IMG" || !el.parentElement)
 						return "default";
 					if (!el.classList.contains("gallery-main-image"))
@@ -76935,7 +77534,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				element_ok: function(el) {
 					var current = el;
 					while ((current = current.parentElement)) {
-						// https://www.modelmayhem.com/portfolio/pic/45372959
 						if (current.tagName === "DIV" && current.id === "viewpic") {
 							return true;
 						}
@@ -77025,7 +77623,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 		}
 		if (host_domain_nowww === "gog.com") {
-			// https://www.gog.com/game/virtuaverse
 			return {
 				gallery: function(el, nextprev) {
 					var current = el;
@@ -77057,7 +77654,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (host_domain_nosub === "booth.pm") {
 			return {
 				element_ok: function(el) {
-					// https://hawawa-temple.booth.pm/
 					// thumbnails on https://hawawa-temple.booth.pm/items/1219489
 					if (el.tagName === "DIV" && (el.classList.contains("swap-image") || el.classList.contains("thumb")) && el.children.length > 0 && el.children[0].tagName === "IMG") {
 						return el.children[0];
@@ -77440,9 +78036,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				element_ok: function(el) {
 					if (el.tagName.toUpperCase() === "BUTTON" && (el.classList.contains("gallery-inline__next-overlay") ||
 						el.classList.contains("gallery-inline__prev-overlay"))) {
-						var parent_18 = el.parentElement;
-						if (parent_18.classList.contains("gallery-inline__container")) {
-							var slides = parent_18.querySelector(".gallery-inline__slides");
+						var parent_19 = el.parentElement;
+						if (parent_19.classList.contains("gallery-inline__container")) {
+							var slides = parent_19.querySelector(".gallery-inline__slides");
 							return {
 								el: slides,
 								search: true
@@ -77572,10 +78168,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (el.tagName === "SOURCE")
 						el = el.parentElement;
 					if (el.tagName === "VIDEO" && el.parentElement) {
-						var parent_19 = el.parentElement;
-						if (parent_19.tagName === "DIV" && parent_19.classList.contains("Player-Video"))
-							parent_19 = parent_19.parentElement;
-						var img = parent_19.querySelector("IMG");
+						var parent_20 = el.parentElement;
+						if (parent_20.tagName === "DIV" && parent_20.classList.contains("Player-Video"))
+							parent_20 = parent_20.parentElement;
+						var img = parent_20.querySelector("IMG");
 						if (img)
 							return get_next_in_gallery(img, nextprev);
 					}
@@ -77592,8 +78188,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!/\/search\?(?:.*&)?async=/.test(req.url) || !/[?&]s=images/.test(req.url))
 						return;
 					var matches = match_all(resp.response, /\[[0-9]+,\\"([^"]+)\\",\[\\"https:\/\/[^/]+\.gstatic\.com\/images\?q[^"]+\\"[^\]]+\],\[\\"([^"]+)\\"/);
-					for (var _i = 0, matches_10 = matches; _i < matches_10.length; _i++) {
-						var match = matches_10[_i];
+					for (var _i = 0, matches_11 = matches; _i < matches_11.length; _i++) {
+						var match = matches_11[_i];
 						var tbnid_raw = match[1];
 						var tbnid = unjson_str_1(unjson_str_1(tbnid_raw));
 						var url_raw = match[2];
@@ -77638,9 +78234,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					// pop up the video instead of the poster
 					// FIXME: should this be generic for video.js?
 					if (el.tagName === "DIV" && el.classList.contains("vjs-poster")) {
-						var parent_20 = el.parentElement;
-						if (parent_20) {
-							var videos = parent_20.querySelectorAll("video");
+						var parent_21 = el.parentElement;
+						if (parent_21) {
+							var videos = parent_21.querySelectorAll("video");
 							if (videos.length === 1)
 								return videos[0];
 						}
@@ -77692,6 +78288,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (videoel)
 							return videoel;
 					}
+				}
+			};
+		}
+		if (host_domain_nowww === "cosmos.so") {
+			// thanks to anonymous for reporting:
+			return {
+				element_ok: function(el) {
+					if (!el.parentElement)
+						return;
+					// for blurred images
+					if (el.parentElement.tagName === "DIV" && el.parentElement.hasAttribute("data-elt-id"))
+						return true;
 				}
 			};
 		}
@@ -77784,8 +78392,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return obj;
 		obj = force_array(obj);
 		var newobj = [];
-		for (var _i = 0, obj_19 = obj; _i < obj_19.length; _i++) {
-			var url = obj_19[_i];
+		for (var _i = 0, obj_20 = obj; _i < obj_20.length; _i++) {
+			var url = obj_20[_i];
 			if (typeof (url) === "string") {
 				newobj.push(fullurl(currenturl, url));
 			} else {
@@ -78160,7 +78768,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						_apply(big_fullurld);
 						// _apply is also needed for bigimage'd album_links
 						// thanks to fireattack on discord for reporting:
-						// https://repotama.com/wp-content/uploads/2023/11/am_gakusai2023_01.jpg without audio redirection enabled crashes because the object isn't filled
 						// pastobjs.length check is needed because pastobjs = [] in this case
 						newhref = null;
 						currentobj = pastobjs[0];
@@ -78634,7 +79241,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			});
 		};
 		(function() { return __awaiter(_this_1, void 0, void 0, function() {
-			var finalcb, oldobj, redirect_map, bad_urls, skipped_urls, tried_urls, is_bad_url, last_data, last_newurl, newoptions, option_2, obj, obj_urls, i, orig_url_1, redirected, queryobj, _i, obj_20, sobj, _a, queryobj_1, obj_21, _b, newurl, newobj, data, orig_url, tried_index, i, newurl_index;
+			var finalcb, oldobj, redirect_map, bad_urls, skipped_urls, tried_urls, is_bad_url, last_data, last_newurl, newoptions, option_2, obj, obj_urls, i, orig_url_1, redirected, queryobj, _i, obj_21, sobj, _a, queryobj_1, obj_22, _b, newurl, newobj, data, orig_url, tried_index, i, newurl_index;
 			return __generator(this, function(_c) {
 				switch (_c.label) {
 					case 0:
@@ -78675,8 +79282,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						}
 						queryobj = [];
-						for (_i = 0, obj_20 = obj; _i < obj_20.length; _i++) {
-							sobj = obj_20[_i];
+						for (_i = 0, obj_21 = obj; _i < obj_21.length; _i++) {
+							sobj = obj_21[_i];
 							if (is_bad_url(sobj.url)) {
 								continue;
 							}
@@ -78684,9 +79291,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						// required to avoid querying an ok url twice
 						for (_a = 0, queryobj_1 = queryobj; _a < queryobj_1.length; _a++) {
-							obj_21 = queryobj_1[_a];
-							if (tried_urls.has(obj_21.url) && !is_bad_url(obj_21.url))
-								return [2 /*return*/, options.cb([obj_21], last_data)];
+							obj_22 = queryobj_1[_a];
+							if (tried_urls.has(obj_22.url) && !is_bad_url(obj_22.url))
+								return [2 /*return*/, options.cb([obj_22], last_data)];
 						}
 						if (!queryobj.length) {
 							if (_nir_debug_) {
@@ -78782,12 +79389,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var header = ""; // unneeded
 		var svgdoc = header + newel.outerHTML;
 		// thanks to Rnksts on discord for these test images (base64 encode didn't work for unicode characters)
-		// https://codepen.io/Rnksts/full/KKdJWvq
 		return "data:image/svg+xml," + encodeURIComponent(svgdoc);
 	};
-	var get_canvas_src = function(el, format) {
+	var get_canvas_src = function(el, format, quality) {
 		try {
-			return el.toDataURL(format);
+			return el.toDataURL(format, quality);
 		} catch (e) {
 			console_error(e);
 			// "Tainted canvases may not be exported", CORS error in some pages
@@ -78798,7 +79404,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// FIXME for audio
 		return src && (!(/^blob:/.test(src)) || !isvideo);
 	};
-	var get_img_src = function(el) {
+	var get_img_src = function(el, options) {
+		if (!options)
+			options = {};
 		if (typeof el === "string")
 			return el;
 		var el_tagname = get_tagname(el);
@@ -78824,8 +79432,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return el.currentSrc || el.src;
 		}
 		if (el_tagname === "SOURCE") {
-			if (el.parentElement) {
-				var newsrc = get_img_src(el.parentElement);
+			// FIXME: why do we have this check?
+			if (!options.source_dont_use_parent && el.parentElement) {
+				var newsrc = get_img_src(el.parentElement, options);
 				// avoid adding blob url, e.g. reddit.com videos
 				if (newsrc && is_valid_src(newsrc, true))
 					return newsrc;
@@ -79276,8 +79885,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!content_type)
 						content_type = "";
 					content_type = content_type.toLowerCase();
-					// https://1.f.ix.de/scale/crop/3840x2160/q75/se/ct/motive/image/4291/ct-motiv-07-2019_3840x2160.jpg
-					//   https://www.heise.de/ct/motive/image/4291/ct-motiv-07-2019_3840x2160.jpg -- no content-type header
 					if ((content_type.match(/text\/html/) || !content_type) && !obj.head_wrong_contenttype &&
 						ok_error !== true) {
 						var err_txt = "Error: Not an image: " + (content_type || "(no content-type)");
@@ -79296,7 +79903,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							// such as [image/png] (server bug)
 							content_type.match(/^ *\[/)) && !obj.head_wrong_contenttype) ||
 							(headers["content-disposition"] &&
-								// https://cdn1.epicgames.com/spt-assets/3dafb7abbfc34385ba581cad1424865a/not-in-use--total-war-three-kingdoms-a8u58.jpg
 								// content-disposition: download
 								headers["content-disposition"].toLowerCase().match(/^ *(?:attachment|download)/))) {
 							console_error("Forces download");
@@ -81550,7 +82156,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// Under Waterfox, if offsetInlineStart is set to anything (even unset), it'll set the left to 0
 		// Thanks to decembre on github for reporting this: https://github.com/qsniyg/maxurl/issues/14#issuecomment-531080061
 		el.style.removeProperty("offset-inline-start");
-		// https://developer.chrome.com/en/blog/tablesng/ breaks without this with reduced-motion, thanks to Noodlers for reporting
 		el.style.setProperty("transition-duration", "0s", "important");
 	}
 	function check_bad_if(badif, resp) {
@@ -81788,7 +82393,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		a.onload = function(e) {
 			try {
 				var result = e.target.result;
-				// https://gidstats.com/fighters/alex_pereira.html
 				// data:image/webp; charset="utf-8";base64,...
 				// due to: Content-Type: image/webp; charset="utf-8"
 				result = result.replace(/^(data:[^;]+;)\s*charset=[^;]+;/, "$1");
@@ -81847,7 +82451,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	var preprocess_subtitles = function(subtitles) {
 		var newsubs = deepcopy(subtitles);
-		// https://en.wikipedia.org/wiki/IETF_language_tag
 		var langcodemap = {
 			"arabic": "ar",
 			"العربية": "ar",
@@ -82291,18 +82894,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		var url_domain = url.replace(/^([a-z]+:\/\/[^/]*).*?$/, "$1");
 		var headers = obj[0].headers;
-		if (!headers || Object.keys(headers).length === 0) {
+		// do this in finalize_imu_headers instead, because do_download sometimes fails when referer is not set
+		/*if (!headers || Object.keys(headers).length === 0) {
 			var referer_host = window.location.href;
 			if (!/^https?:\/\//.test(referer_host)) // e.g. file://
 				referer_host = "";
+
 			headers = {
 				//"Origin": url_domain,
 				"Referer": referer_host
 			};
 		} else if (!headers.Origin && !headers.origin) {
 			//headers.Origin = url_domain;
-		}
-		headers = finalize_imu_headers(headers);
+		}*/
+		headers = finalize_imu_headers(headers, obj[0]);
 		var handled = false;
 		var onload_cb = function(resp) {
 			if (handled) {
@@ -82859,6 +83464,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var popup_cursorjitterY = 0;
 		var popup_is_fullscreen = false;
 		var popup_last_zoom = null;
+		var popup_transforms_state = null;
 		var popup_client_rect_cache = null;
 		var last_popup_client_rect_cache = 0;
 		var popup_media_client_rect_cache = null;
@@ -83149,6 +83755,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			popup_wheel_cb = null;
 			popup_update_pos_func = null;
 			popup_update_zoom_func = null;
+			popup_transforms_state = null;
 			popup_client_rect_cache = null;
 			popup_is_fullscreen = false;
 			last_popup_client_rect_cache = 0;
@@ -83157,6 +83764,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (!options.automatic) {
 				popup_hold = false;
 				override_album = null;
+				// Drop the remembered zoom on user-initiated resets so the
+				// next manual popup (and any gallery navigations it spawns)
+				// starts from the configured fit/fill behavior instead of
+				// inheriting a zoom level from a previous popup session.
+				if (get_single_setting("mouseover_zoom_use_last") !== "always") {
+					popup_last_zoom = null;
+				}
 			}
 			if (!options.new_popup) {
 				can_close_popup = [false, false];
@@ -84317,8 +84931,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								var a_dec = decodeURIComponent(a);
 								if (is_amazingcdn_mp4_problem_1) {
 									// FIXME: somewhat hacky
-									// https://media3.amazingcdn.net/.../media=hls/{hex}_{hex}.mp4 -- m3u8
-									// https://media3.amazingcdn.net/.../media=hls/seg=seg-1-v1-a1.ts/{hex}_{hex}.mp4 -- ts
 									if (/\/media=hls\//.test(a_dec)) {
 										if (/\/seg=[^/]+\.ts\//.test(a_dec))
 											a = replace_ext("ts");
@@ -85159,7 +85771,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								}
 								// thanks to fireattack on discord for reporting.
 								// test: https://hiyoko-bunko.com/specials/h0xmtix1pv/
-								// https://images.microcms-assets.io/protected/ap-northeast-1:92243b3c-cb7c-44e8-9c84-28ba954120c5/service/hiyoko-bunko/media/hb_sns_%E3%82%A4%E3%83%98%E3%82%99%E3%83%B3%E3%83%88%E5%BD%93%E6%97%A5_200831.jpg
 								if (found_filename_from_url) {
 									newobj.filename = decodeURIComponent(newobj.filename);
 								}
@@ -85651,10 +86262,17 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							var changed;
 							return __generator(this, function(_a) {
 								switch (_a.label) {
-									case 0: return [4 /*yield*/, trigger_gallery(isright ? 1 : -1)];
+									case 0:
+										if (gallery_navigating)
+											return [2 /*return*/];
+										gallery_navigating = true;
+										_a.label = 1;
 									case 1:
+										_a.trys.push([1, , 5, 6]);
+										return [4 /*yield*/, trigger_gallery(isright ? 1 : -1)];
+									case 2:
 										changed = _a.sent();
-										if (!!changed) return [3 /*break*/, 3];
+										if (!!changed) return [3 /*break*/, 4];
 										if (is_scroll) {
 											if (isright && settings.scroll_past_gallery_end_to_close) {
 												resetpopups();
@@ -85662,10 +86280,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 											}
 										}
 										return [4 /*yield*/, create_ui()];
-									case 2:
+									case 3:
 										_a.sent();
-										_a.label = 3;
-									case 3: return [2 /*return*/];
+										_a.label = 4;
+									case 4: return [3 /*break*/, 6];
+									case 5:
+										gallery_navigating = false;
+										return [7 /*endfinally*/];
+									case 6: return [2 /*return*/];
 								}
 							});
 						});
@@ -86166,7 +86788,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						}
 					}
-					var is_video, is_audio, is_stream, newobj, estop, estop_pd, initial_zoom_behavior, last_zoom_behavior, use_last_zoom, bgcolor, fgcolor, textcolor, shadowcolor, enable_mask_styles, old_mask_opacity, setup_mask_el, outerdiv, zoom_move_effect_enabled, transition_effects, temp_transition_effects, fade_s, orig_transition_string, temp_transition_string, div, popupshown, transparent_gif, styles_variables, outer_thresh, border_thresh, top_thresh, top_mb, viewport, vw, vh, v_mx, v_my, update_vwh, set_top, set_left, set_lefttop, set_audio_size, el_dimensions, add_link, update_img_display, visibility_workarounds, check_visibility_workaround, apply_visibility_workaround, check_img_visibility, img_naturalHeight, img_naturalWidth, imgh, imgw, setup_initial_zoom, get_imghw_for_fit, max_width, max_height, initialpos, set_popup_size_helper, set_popup_width, set_popup_height, defaultopacity, get_popup_dimensions, btndown, ui_els, text_direction, popup_el_style, cached_previmages, cached_nextimages, create_containerel, ui_visible, a, update_popup_clickthrough, attr, click_close, orig_a_cursor, orig_img_cursor, currentmode, parsed_headers;
+					var is_video, is_audio, is_stream, newobj, estop, estop_pd, initial_zoom_behavior, last_zoom_behavior, use_last_zoom, bgcolor, fgcolor, textcolor, shadowcolor, enable_mask_styles, old_mask_opacity, setup_mask_el, outerdiv, zoom_move_effect_enabled, transition_effects, temp_transition_effects, fade_s, orig_transition_string, temp_transition_string, div, popupshown, transparent_gif, styles_variables, outer_thresh, border_thresh, top_thresh, top_mb, viewport, vw, vh, v_mx, v_my, update_vwh, set_top, set_left, set_lefttop, set_audio_size, el_dimensions, add_link, update_img_display, visibility_workarounds, check_visibility_workaround, apply_visibility_workaround, check_img_visibility, img_naturalHeight, img_naturalWidth, imgh, imgw, setup_initial_zoom, get_imghw_for_fit, max_width, max_height, initialpos, set_popup_size_helper, set_popup_width, set_popup_height, defaultopacity, get_popup_dimensions, btndown, ui_els, text_direction, popup_el_style, cached_previmages, cached_nextimages, gallery_navigating, create_containerel, ui_visible, a, update_popup_clickthrough, attr, click_close, orig_a_cursor, orig_img_cursor, currentmode, parsed_headers;
 					return __generator(this, function(_a) {
 						switch (_a.label) {
 							case 0:
@@ -86404,7 +87026,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 									// don't !important because it'll override the waiting cursor for automatic (gallery) popups
 									img.style.cursor = "pointer";
 								}
-								// https://stackoverflow.com/questions/7774814/remove-white-space-below-image
 								img.style.verticalAlign = "bottom";
 								set_important_style(img, "display", "block");
 								update_img_display = function(style) {
@@ -86813,6 +87434,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								}
 								cached_previmages = 0;
 								cached_nextimages = 0;
+								gallery_navigating = false;
 								create_containerel = function(x, y, margin, boundingclientrect) {
 									var topbarel = document_createElement("div");
 									set_el_all_initial(topbarel);
@@ -87571,7 +88193,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//var computed_style = get_computed_style(el);
 			// computed_style is slow, and also might not be what we're looking for, as it might contain the parent's zoom
 			// this is still very slow though (50ms on facebook)
-			// https://thisistian.github.io/publication/real-time-subsurface-with-adaptive-sampling/
 			// math tags don't have style
 			// TS removes the "zoom" property from CSSStyleDeclaration
 			if ("style" in el && el.style.zoom) {
@@ -87750,7 +88371,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						(visible_valid && style.visibility === "hidden")) {
 						return false;
 					}
-					// https://www.msn.com/en-us/music/news/the-weeknd-calls-grammys-corrupt-slams-lack-of-transparency-after-nominations-shutout/ar-BB1bkAHH ("more for you" section)
 					// a higher element has visibility: hidden, but a lower one has visibility: visible
 					if (visible_valid && style.visibility === "visible") {
 						visible_valid = false;
@@ -87832,7 +88452,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					};
 				}
 				// blank images
-				// https://www.harpersbazaar.com/celebrity/red-carpet-dresses/g7565/selena-gomez-style-transformation/?slide=2
 				var el_style = null;
 				if (el) {
 					el_style = window.getComputedStyle(el) || el.style;
@@ -87858,9 +88477,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return false;
 					}
 				}
-				// https://www.smugmug.com/
-				// https://www.vogue.com/article/lady-gaga-met-gala-2019-entrance-behind-the-scenes-video
-				// https://www.pinterest.com/
 				if (!check_visible(el)) {
 					if (_nir_debug_) nir_debug("find_source", "Invisible: image", el);
 					return false;
@@ -87954,12 +88570,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							return;
 						}
 					}
-					var el_src = get_img_src(el);
+					var el_src = get_img_src(el, {
+						// FIXME: what was the logic of using the parent? it doesn't seem right for this
+						source_dont_use_parent: true
+					});
 					if (el_src) {
 						var src = norm(el_src);
 						addImage(src, el, { layer: layer });
 						if (!el.srcset && src in sources) {
 							var dimensions = get_el_dimensions(el);
+							// don't descriminate against <source> elements with no description over a blob: video element (xsz-av.com, thanks to anonymous for reporting)
+							if (!dimensions[0] && !dimensions[1] && el_tagname === "SOURCE" && el.parentElement)
+								dimensions = get_el_dimensions(el.parentElement);
 							sources[src].width = dimensions[0];
 							sources[src].height = dimensions[1];
 						}
@@ -87968,22 +88590,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return;
 					var ssources = [];
 					var srcset = el.srcset;
-					// https://www.erinyamagata.com/art-direction/kiernan-shipka
-					// https://format-com-cld-res.cloudinary.com/image/private/s--hNRUHHWH--/c_crop,h_1596,w_1249,x_0,y_0/c_fill,g_center,w_2500/fl_keep_iptc.progressive,q_95/v1/986aaf7dd74bd5041ddfc495c430bf0d/KShipkaR29MW_FULL_3468.jpg?2500 2500w 3194h, https://format-com-cld-res.cloudinary.com/image/private/s--VSup0NR3--/c_crop,h_1596,w_1249,x_0,y_0/c_fill,g_center,w_900/fl_keep_iptc.progressive,q_95/v1/986aaf7dd74bd5041ddfc495c430bf0d/KShipkaR29MW_FULL_3468.jpg?900 900w 1150h
 					// newlines: https://www.rt.com/russia/447357-miss-moscow-2018-photos/
 					//
-					// https://cdni.rt.com/files/2018.12/xxs/5c221e1ffc7e9397018b4600.jpg 280w,
-					// https://cdni.rt.com/files/2018.12/xs/5c221e1ffc7e9397018b4601.jpg 320w,
-					// https://cdni.rt.com/files/2018.12/thumbnail/5c221e1ffc7e9397018b45ff.jpg 460w,
-					// https://cdni.rt.com/files/2018.12/m/5c221e1ffc7e9397018b4602.jpg 540w,
-					// https://cdni.rt.com/files/2018.12/l/5c221e1ffc7e9397018b4603.jpg 768w,
-					// https://cdni.rt.com/files/2018.12/article/5c221e1ffc7e9397018b45fe.jpg 980w,
-					// https://cdni.rt.com/files/2018.12/xxl/5c221e20fc7e9397018b4604.jpg 1240w
 					while (srcset.length > 0) {
 						var old_srcset = srcset;
 						srcset = srcset.replace(/^\s+/, "");
 						// reference: https://html.spec.whatwg.org/multipage/images.html#srcset-attribute
-						// https://mindbodygreen-res.cloudinary.com/image/upload/c_fill,g_auto,w_70,h_70,q_auto,f_auto,fl_lossy/usr/RhDUPFE.jpg, https://mindbodygreen-res.cloudinary.com/image/upload/c_fill,g_auto,w_70,h_70,q_auto,f_auto,fl_lossy/dpr_2.0/usr/RhDUPFE.jpg 2x
 						var match = srcset.match(/^(\S+)(?:,\s+.*)?$/);
 						if (!match)
 							match = srcset.match(/^(\S+(?:\s+[^,]+)?)(?:,[\s\S]*)?\s*$/);
@@ -88000,7 +88612,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (el.sizes) {
 						sizes = el.sizes.split(",");
 					}
-					// https://www.gamestar.de/artikel/red-dead-redemption-2-pc-vorabversion-mit-limit-bei-120-fps-directx-12-und-vulkan,3350718.html
 					// sidebar articles: //8images.cgames.de/images/gamestar/256/red-dead-redemption-2_6062507.jpg, //8images.cgames.de/images/gamestar/210/red-dead-redemption-2_6062507.jpg 2x
 					for (var i = 0; i < ssources.length; i++) {
 						var src = norm(ssources[i].replace(/^(\S+)(?:\s+[\s\S]+)?\s*$/, "$1"));
@@ -88008,7 +88619,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (!addImage(src, el, { layer: layer }))
 							continue;
 						//picture_sources[src] = sources[src];
-						// https://www.antoineverglas.com/fashion
 						// <img srcset=...>, parentElement is DIV, not PICTURE
 						var el_parent = el.parentElement;
 						if (el_parent) {
@@ -88020,7 +88630,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						//sources[src].picture = el.parentElement;
 						if (desc) {
 							sources[src].desc = desc;
-							// https://format-com-cld-res.cloudinary.com/image/pr…dc82/004_003_03-000083520001.jpg?2500 2500w 1831h
 							while (desc.length > 0) {
 								desc = desc.replace(/^\s+/, "");
 								var whxmatch = desc.match(/^([0-9.]+)([whx])(?:\s+[0-9.]+[\s\S]*)?\s*$/);
@@ -88194,7 +88803,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							var number = parseFloat(whxmatch[1]);
 							if (number > 0) {
 								var unit = whxmatch[2];
-								// https://drafts.csswg.org/css-values-3/#cm
 								if (unit === "dppx") {
 									number *= 96;
 									unit = "dpi";
@@ -88566,7 +89174,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (!el)
 				return null;
 			var elparent = get_element_parent(el);
-			// https://www.gog.com/game/shadow_warrior_complete
 			// "Buy series" gallery
 			if (array_indexof(["SOURCE", "IMG"], el.tagName) >= 0 && elparent && array_indexof(["PICTURE", "VIDEO"], elparent.tagName) >= 0) {
 				el = elparent;
@@ -88841,6 +89448,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				currenttab_is_image() && !imagetab_ok_override;
 		}
 		var exclude_find_els = new_set();
+		var disable_pointer_events_style = null;
 		function find_els_at_point(xy, options, els, prev, zoom_cache) {
 			// test for pointer-events: none: https://www.shacknews.com/article/114834/should-you-choose-vulkan-or-directx-12-in-red-dead-redemption-2
 			if (false && _nir_debug_)
@@ -88867,7 +89475,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			var ret = [];
 			var afterret = [];
 			if (!els) {
+				if (settings.popup_reset_pointerevents) {
+					if (!disable_pointer_events_style) {
+						disable_pointer_events_style = document_createElement("style");
+						// TODO: if a website has a more specific selector, parse document.styleSheets
+						disable_pointer_events_style.innerText = "* {pointer-events: initial !important;}";
+					}
+					document.documentElement.appendChild(disable_pointer_events_style);
+				}
 				var orig_els = document.elementsFromPoint(xy[0], xy[1]);
+				if (settings.popup_reset_pointerevents) {
+					disable_pointer_events_style.parentElement.removeChild(disable_pointer_events_style);
+				}
 				els = [];
 				for (var _i = 0, orig_els_1 = orig_els; _i < orig_els_1.length; _i++) {
 					var el = orig_els_1[_i];
@@ -88959,7 +89578,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					return parent_zindex;
 				} else {
 					zindex = parseFloat(zindex);
-					// https://robertsspaceindustries.com/orgs/LUG/members
 					if (zindex < parent_zindex)
 						return parent_zindex + zindex; // hack:
 					// <div style="z-index: 9"></div>
@@ -89301,6 +89919,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					});
 				} catch (e) {
 					console_error(e);
+					delay_handle_triggering = false;
 					//console.trace();
 					// this doesn't work
 					//makePopup(source.src);
@@ -89350,6 +89969,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (helpers && helpers.gallery) {
 				gallery = function(el, nextprev) {
 					var value = helpers.gallery(el, nextprev);
+					if (typeof value === "string") {
+						return value;
+					}
 					if (value || value === null) {
 						if (!value)
 							return value;
@@ -89391,7 +90013,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				wrap_gallery_func(nextprev, origel, el, resolve, new_options);
 			});
 		}
-		// https://developer.chrome.com/en/blog/tablesng/
 		// keeps re-requesting the same element, which causes massive performance issues
 		// <img alt="correct and incorrect table rendering" height="333" loading="lazy" sizes="(min-width: 800px) 800px, calc(100vw - 48px)" src="https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?auto=format" srcset="https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=200 200w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=228 228w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=260 260w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=296 296w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=338 338w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=385 385w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=439 439w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=500 500w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=571 571w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=650 650w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=741 741w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=845 845w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=964 964w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1098 1098w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1252 1252w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1428 1428w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1600 1600w" width="800">
 		var valid_el_cache = new IMUCache();
@@ -89617,6 +90238,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return { transforms: transforms, types: transform_types };
 		};
 		var get_popup_transforms = function() {
+			if (popup_transforms_state) {
+				return deepcopy(popup_transforms_state);
+			}
 			var style = null;
 			if (popups && popups[0]) {
 				var media = get_popup_media_el();
@@ -89625,7 +90249,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 			if (style && style.transform) {
-				return parse_transforms(style.transform);
+				var parsed = parse_transforms(style.transform);
+				popup_transforms_state = deepcopy(parsed);
+				return parsed;
 			} else {
 				return { transforms: [], types: {} };
 			}
@@ -89633,7 +90259,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var stringify_transforms = function(transforms) {
 			return transforms.transforms.join(" ");
 		};
+		var sync_popup_transform_types = function(transforms) {
+			var parsed = parse_transforms(stringify_transforms(transforms));
+			transforms.transforms = parsed.transforms;
+			transforms.types = parsed.types;
+			return transforms;
+		};
 		var set_popup_transforms = function(transforms) {
+			popup_transforms_state = deepcopy(transforms);
 			var media = get_popup_media_el();
 			if (media) {
 				media.parentElement.parentElement.style.transform = stringify_transforms(transforms);
@@ -89645,14 +90278,38 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				index = transforms.types.rotate[0];
 			} else {
 				transforms.transforms.unshift("rotate(0deg)");
+				sync_popup_transform_types(transforms);
+				index = transforms.types.rotate[0];
 			}
-			var match = transforms.transforms[index].match(/^rotate\(([-0-9]+)deg\)$/);
+			var match = transforms.transforms[index].match(/^rotate\(([-0-9.]+)deg\)$/);
 			var deg = 0;
 			if (match) {
-				deg = parseInt(match[1]);
+				deg = parseFloat(match[1]);
 			}
 			return {
 				deg: deg,
+				index: index
+			};
+		};
+		var get_scale_data_from_transforms = function(transforms) {
+			var index = 0;
+			if ("scale" in transforms.types) {
+				index = transforms.types.scale[0];
+			} else {
+				transforms.transforms.push("scale(1,1)");
+				sync_popup_transform_types(transforms);
+				index = transforms.types.scale[0];
+			}
+			var match = transforms.transforms[index].match(/^scale\(([-0-9.]+)\s*,\s*([-0-9.]+)\)$/);
+			var scaleh = 1;
+			var scalev = 1;
+			if (match) {
+				scaleh = parseFloat(match[1]);
+				scalev = parseFloat(match[2]);
+			}
+			return {
+				scaleh: scaleh,
+				scalev: scalev,
 				index: index
 			};
 		};
@@ -90122,10 +90779,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 				var our_id = current_img_i;
 				current_img_i++;
+				//console.log("STARTING", our_id, our_source, deepcopy(domains_processing), currently_processing);
 				if (our_source) {
 					options.replace_image_func(options, our_source, function() {
+						//console.log("FINISHED", our_id, deepcopy(domains_processing), currently_processing);
 						finish_img(our_id);
 					}, function() {
+						//console.log("DOMAIN", our_id, deepcopy(domains_processing), currently_processing);
 						if (our_domain)
 							domains_processing[our_domain]--;
 					}, function(progobj) {
@@ -91558,8 +92218,295 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			else
 				return null;
 		};
+		var normalize_rotation = function(rotation) {
+			rotation = rotation % 360;
+			if (rotation < 0)
+				rotation += 360;
+			if (Math_abs(rotation - Math_round(rotation)) < 0.000001)
+				rotation = Math_round(rotation);
+			return rotation;
+		};
+		var get_rotated_canvas_bounds = function(width, height, rotation) {
+			rotation = normalize_rotation(rotation);
+			if (rotation === 0 || rotation === 180) {
+				return {
+					width: width,
+					height: height
+				};
+			}
+			if (rotation === 90 || rotation === 270) {
+				return {
+					width: height,
+					height: width
+				};
+			}
+			var radians = rotation * Math.PI / 180;
+			return {
+				width: Math.ceil(Math_abs(width * Math.cos(radians)) + Math_abs(height * Math.sin(radians))),
+				height: Math.ceil(Math_abs(width * Math.sin(radians)) + Math_abs(height * Math.cos(radians)))
+			};
+		};
+		var dataurl_to_blob = function(dataurl, cb) {
+			var match = dataurl && dataurl.match(/^data:([^;,]*)(;base64)?,([\s\S]*)$/);
+			if (!match) {
+				cb(null);
+				return;
+			}
+			try {
+				var data = null;
+				if (match[2]) {
+					var binary = atob(match[3]);
+					var bytes = new Uint8Array(binary.length);
+					for (var i = 0; i < binary.length; i++) {
+						bytes[i] = binary.charCodeAt(i);
+					}
+					data = bytes;
+				} else {
+					data = decodeURIComponent(match[3]);
+				}
+				var blob_options = null;
+				if (match[1]) {
+					blob_options = {
+						type: match[1]
+					};
+				}
+				new_blob(data, function(blob) {
+					cb(blob);
+				}, blob_options);
+			} catch (e) {
+				console_error(e);
+				cb(null);
+			}
+		};
+		var get_canvas_blob = function(canvas, mime, quality, cb) {
+			var fallback = function() {
+				var dataurl = get_canvas_src(canvas, mime, quality);
+				if (!dataurl) {
+					cb(null);
+					return;
+				}
+				dataurl_to_blob(dataurl, cb);
+			};
+			if (!canvas.toBlob) {
+				fallback();
+				return;
+			}
+			try {
+				canvas.toBlob(function(blob) {
+					if (blob) {
+						cb(blob);
+					} else {
+						fallback();
+					}
+				}, mime, quality);
+			} catch (e) {
+				console_error(e);
+				fallback();
+			}
+		};
+		var popup_rotated_export_contenttypes = {
+			jpg: "image/jpeg",
+			jpeg: "image/jpeg",
+			jpe: "image/jpeg",
+			jfif: "image/jpeg",
+			png: "image/png",
+			apng: "image/png",
+			webp: "image/webp"
+		};
+		var get_popup_rotated_export_ext = function(source) {
+			if (!source || typeof source !== "string")
+				return null;
+			source = source.trim();
+			if (!source)
+				return null;
+			var source_value = source;
+			if (/^\.[a-z0-9]+$/i.test(source_value)) {
+				source = source_value.replace(/^\./, "");
+			} else if (/^data:/i.test(source_value)) {
+				var dataurl_match = source_value.match(/^data:([^;,]+)/i);
+				if (!dataurl_match)
+					return null;
+				source = get_ext_from_contenttype(dataurl_match[1]);
+			} else {
+				var basename_split = url_basename(source_value, {
+					split_ext: true,
+					known_ext: true
+				});
+				source = basename_split[1];
+				if (!source) {
+					var format_match = source_value.match(/[?&#](?:format|fm|output|type)=([a-z0-9]+)/i);
+					if (format_match)
+						source = format_match[1];
+				}
+			}
+			if (!source || typeof source !== "string")
+				return null;
+			source = source.toLowerCase();
+			if (!(source in popup_rotated_export_contenttypes))
+				return null;
+			return source;
+		};
+		var get_popup_rotated_export_quality = function() {
+			var quality = parseFloat(settings.rotated_image_max_quality);
+			if (isNaN(quality))
+				quality = 0.92;
+			return Math_min(Math_max(quality, 0), 1);
+		};
+		var get_popup_rotated_export_options = function(filename, urls, rotation, format_ext) {
+			var ext = null;
+			var ext_sources = [filename];
+			if (format_ext)
+				ext_sources.push(format_ext);
+			for (var i = 0; i < urls.length; i++) {
+				ext_sources.push(urls[i]);
+			}
+			for (var i = 0; i < ext_sources.length; i++) {
+				ext = get_popup_rotated_export_ext(ext_sources[i]);
+				if (ext)
+					break;
+			}
+			var mime = ext ? popup_rotated_export_contenttypes[ext] : "image/png";
+			var transparent_corners = normalize_rotation(rotation) % 90 !== 0;
+			if (transparent_corners && mime === "image/jpeg")
+				mime = "image/png";
+			if (mime === "image/webp")
+				mime = "image/png";
+			return {
+				mime: mime,
+				quality: mime === "image/jpeg" ? get_popup_rotated_export_quality() : void 0
+			};
+		};
+		var get_popup_rotated_export_filename = function(filename, mime) {
+			var source_name = filename;
+			if (!source_name || !source_name.length)
+				source_name = "download";
+			var split = url_basename(source_name, {
+				split_ext: true
+			});
+			var base = split[0] || source_name;
+			var ext = get_ext_from_contenttype(mime) || split[1];
+			if (!ext)
+				return source_name;
+			return base + "." + ext;
+		};
+		var export_popup_transformed_image = function(export_media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, cleanup_cb, cb) {
+			var export_width = export_media.naturalWidth || export_media.width;
+			var export_height = export_media.naturalHeight || export_media.height;
+			if (!export_width || !export_height) {
+				if (cleanup_cb)
+					cleanup_cb();
+				return cb(false);
+			}
+			var canvas = document_createElement("canvas");
+			var bounds = get_rotated_canvas_bounds(export_width, export_height, rotation);
+			canvas.width = bounds.width;
+			canvas.height = bounds.height;
+			var context = canvas.getContext("2d");
+			if (!context) {
+				if (cleanup_cb)
+					cleanup_cb();
+				return cb(false);
+			}
+			try {
+				context.translate(bounds.width / 2, bounds.height / 2);
+				if (rotation)
+					context.rotate(rotation * Math.PI / 180);
+				if (scale_data.scaleh !== 1 || scale_data.scalev !== 1)
+					context.scale(scale_data.scaleh, scale_data.scalev);
+				context.drawImage(export_media, -export_width / 2, -export_height / 2, export_width, export_height);
+			} catch (e) {
+				console_error(e);
+				if (cleanup_cb)
+					cleanup_cb();
+				return cb(false);
+			}
+			var source_urls = [
+				current_popup_obj && current_popup_obj.url,
+				get_popup_media_url(),
+				export_media.currentSrc,
+				export_media.src
+			];
+			var export_options = get_popup_rotated_export_options(current_filename, source_urls, rotation, current_format_ext);
+			get_canvas_blob(canvas, export_options.mime, export_options.quality, function(blob) {
+				if (cleanup_cb)
+					cleanup_cb();
+				if (!blob) {
+					return cb(false);
+				}
+				var blob_mime = blob.type || export_options.mime;
+				var filename = get_popup_rotated_export_filename(current_filename, blob_mime);
+				do_blob_download(blob, filename);
+				return cb(true);
+			});
+		};
+		var load_popup_export_image = function(current_popup_obj, cb) {
+			if (!current_popup_obj || !current_popup_obj.url || !/^https?:\/\//i.test(current_popup_obj.url)) {
+				return cb(null);
+			}
+			check_image_get([deepcopy(current_popup_obj)], function(img) {
+				if (!img || img.tagName !== "IMG") {
+					return cb(null);
+				}
+				return cb(img, function() {
+					check_image_unref(img);
+				});
+			}, {
+				running: true,
+				incomplete_image: false,
+				incomplete_video: false
+			});
+		};
 		var download_popup_image = function() {
-			do_download(popup_obj, popup_obj.filename, popup_contentlength);
+			if (!settings.popup_download_transformed_images) {
+				do_download(popup_obj, popup_obj.filename, popup_contentlength);
+				return;
+			}
+			var media = get_popup_media_el();
+			if (!media || media.tagName !== "IMG") {
+				do_download(popup_obj, popup_obj.filename, popup_contentlength);
+				return;
+			}
+			var transforms = get_popup_transforms();
+			var rotation_data = get_rotation_data_from_transforms(transforms);
+			var scale_data = get_scale_data_from_transforms(transforms);
+			var rotation = normalize_rotation(rotation_data.deg);
+			var needs_export = rotation !== 0 || scale_data.scaleh !== 1 || scale_data.scalev !== 1;
+			if (!needs_export) {
+				do_download(popup_obj, popup_obj.filename, popup_contentlength);
+				return;
+			}
+			var width = media.naturalWidth || media.width;
+			var height = media.naturalHeight || media.height;
+			if (!width || !height) {
+				do_download(popup_obj, popup_obj.filename, popup_contentlength);
+				return;
+			}
+			var current_popup_obj = popup_obj ? deepcopy(popup_obj) : popup_obj;
+			var current_filename = current_popup_obj && current_popup_obj.filename;
+			var current_contentlength = popup_contentlength;
+			var current_format_ext = current_popup_obj && current_popup_obj.format_vars && current_popup_obj.format_vars.ext;
+			var fallback_download = function() {
+				do_download(current_popup_obj, current_filename, current_contentlength);
+			};
+			var try_requested_export = function() {
+				load_popup_export_image(current_popup_obj, function(export_media, cleanup_cb) {
+					if (!export_media) {
+						fallback_download();
+						return;
+					}
+					export_popup_transformed_image(export_media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, cleanup_cb, function(success) {
+						if (!success) {
+							fallback_download();
+						}
+					});
+				});
+			};
+			export_popup_transformed_image(media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, null, function(success) {
+				if (success) {
+					return;
+				}
+				try_requested_export();
+			});
 		};
 		var download_popup_media = function() {
 			if (popup_obj.media_info && popup_obj.media_info.delivery && settings.enable_stream_download) {
