@@ -13,7 +13,6 @@ var __assign = (this && this.__assign) || function() {
 };
 // ==UserScript==
 // @name              Image Max URL
-// @name:en           Image Max URL
 // @name:ar           Image Max URL
 // @name:cs           Image Max URL
 // @name:da           Image Max URL
@@ -44,40 +43,39 @@ var __assign = (this && this.__assign) || function() {
 // @name:zh-CN        Image Max URL
 // @name:zh-TW        Image Max URL
 // @name:zh-HK        Image Max URL
-// @description       Finds larger or original versions of images and videos for 10,000+ websites, including a powerful media popup and download feature
-// @description:en    Finds larger or original versions of images and videos for 10,000+ websites, including a powerful media popup and download feature
-// @description:ar    البحث عن نسخ أكبر أو أصلية من الصور لأكثر من 10,000 موقع ويب
-// @description:cs    Vyhledá větší nebo původní verze obrázků a videí pro více než 10,000 webů
-// @description:da    Finder større eller originale versioner af billeder og videoer til mere end 10,000 websteder
-// @description:de    Sucht nach größeren oder originalen Versionen von Bildern und Videos für mehr als 10,000 Websites
-// @description:el    Βρίσκει μεγαλύτερες ή πρωτότυπες εκδόσεις εικόνων και βίντεο για περισσότερους από 10,000 ιστότοπους
-// @description:eo    Trovas pli grandajn aŭ originalajn versiojn de bildoj kaj filmetoj por pli ol 10,000 retejoj
-// @description:es    Encuentra imágenes más grandes y originales para más de 10,000 sitios
-// @description:fi    Etsii suurempia tai alkuperäisiä versioita kuvista ja videoista yli 10,000 verkkosivustolle
-// @description:fr    Trouve des versions plus grandes ou originales d'images et de vidéos pour plus de 10 000 sites web, y compris une puissante fonction de popup média
-// @description:fr-CA Trouve des versions plus grandes ou originales d'images et de vidéos pour plus de 10 000 sites web, y compris une puissante fonction de popup média
-// @description:he    מוצא גרסאות גדולות יותר או מקוריות של תמונות וסרטונים עבור יותר מ-10,000 אתרים
-// @description:hi    10,000 से अधिक वेबसाइटों के लिए फ़ोटो और वीडियो के बड़े या मूल संस्करण ढूँढता है
-// @description:hu    Több mint 10,000 webhely képének és videóinak nagyobb vagy eredeti változatát találja
-// @description:id    Menemukan versi gambar dan video yang lebih besar atau orisinal untuk lebih dari 10,000 situs web
-// @description:it    Trova versioni più grandi o originali di immagini e video per oltre 10,000 siti web
-// @description:ja    10,000以上のウェブサイトで高画質や原本画像を見つけ出します
-// @description:ko    10,000개 이상의 사이트에 대해 고화질이나 원본 이미지를 찾아드립니다
-// @description:nb    Finner større eller originale versjoner av bilder og videoer for mer enn 10,000 nettsteder
-// @description:nl    Vindt grotere of originele versies van foto's en video's voor meer dan 10,000 websites
-// @description:pl    Wyszukuje większe lub oryginalne wersje obrazów i filmów dla ponad 10,000 stron internetowych
-// @description:pt-BR Encontra versões maiores ou originais de imagens e vídeos para mais de 10,000 sites
-// @description:ru    Находит увеличенные или оригинальные версии изображений и видео для 10,000+ сайтов. Имеет мощную функцию всплывающего окна и скачивание медиафайлов.
-// @description:bg    Намира увеличени или оригинални версии на изображения за повече от 10,000 уеб сайтове
-// @description:uk    Знаходить збільшені або оригінальні версії зображень для більш ніж 10,000 веб-сайтів
-// @description:th    หาที่ใหญ่กว่าหรือเวอร์ชั่นดั้งเดิมของภาพทั้งหมดและวีดีโอสำหรับมากกว่า 10,000 งเว็บไซต์
-// @description:tr    10,000'den fazla web sitesi için resim ve videoların daha büyük veya orijinal sürümlerini bulur
-// @description:vi    Tìm phiên bản lớn hơn hoặc phiên bản gốc của hình ảnh và video cho hơn 10,000 trang web
+// @description       Finds larger or original versions of images and videos for 11,000+ websites, including a powerful media popup and download feature
+// @description:ar    البحث عن نسخ أكبر أو أصلية من الصور لأكثر من 11,000 موقع ويب
+// @description:cs    Vyhledá větší nebo původní verze obrázků a videí pro více než 11,000 webů
+// @description:da    Finder større eller originale versioner af billeder og videoer til mere end 11,000 websteder
+// @description:de    Sucht nach größeren oder originalen Versionen von Bildern und Videos für mehr als 11,000 Websites
+// @description:el    Βρίσκει μεγαλύτερες ή πρωτότυπες εκδόσεις εικόνων και βίντεο για περισσότερους από 11,000 ιστότοπους
+// @description:eo    Trovas pli grandajn aŭ originalajn versiojn de bildoj kaj filmetoj por pli ol 11,000 retejoj
+// @description:es    Encuentra imágenes más grandes y originales para más de 11,000 sitios
+// @description:fi    Etsii suurempia tai alkuperäisiä versioita kuvista ja videoista yli 11,000 verkkosivustolle
+// @description:fr    Trouve des versions plus grandes ou originales d'images et de vidéos pour plus de 11 000 sites web, y compris une puissante fonction de popup média
+// @description:fr-CA Trouve des versions plus grandes ou originales d'images et de vidéos pour plus de 11 000 sites web, y compris une puissante fonction de popup média
+// @description:he    מוצא גרסאות גדולות יותר או מקוריות של תמונות וסרטונים עבור יותר מ-11,000 אתרים
+// @description:hi    11,000 से अधिक वेबसाइटों के लिए फ़ोटो और वीडियो के बड़े या मूल संस्करण ढूँढता है
+// @description:hu    Több mint 11,000 webhely képének és videóinak nagyobb vagy eredeti változatát találja
+// @description:id    Menemukan versi gambar dan video yang lebih besar atau orisinal untuk lebih dari 11,000 situs web
+// @description:it    Trova versioni più grandi o originali di immagini e video per oltre 11,000 siti web
+// @description:ja    11,000以上のウェブサイトで高画質や原本画像を見つけ出します
+// @description:ko    11,000개 이상의 사이트에 대해 고화질이나 원본 이미지를 찾아드립니다
+// @description:nb    Finner større eller originale versjoner av bilder og videoer for mer enn 11,000 nettsteder
+// @description:nl    Vindt grotere of originele versies van foto's en video's voor meer dan 11,000 websites
+// @description:pl    Wyszukuje większe lub oryginalne wersje obrazów i filmów dla ponad 11,000 stron internetowych
+// @description:pt-BR Encontra versões maiores ou originais de imagens e vídeos para mais de 11,000 sites
+// @description:ru    Находит увеличенные или оригинальные версии изображений и видео для 11,000+ сайтов. Имеет мощную функцию всплывающего окна и скачивание медиафайлов.
+// @description:bg    Намира увеличени или оригинални версии на изображения за повече от 11,000 уеб сайтове
+// @description:uk    Знаходить збільшені або оригінальні версії зображень для більш ніж 11,000 веб-сайтів
+// @description:th    หาที่ใหญ่กว่าหรือเวอร์ชั่นดั้งเดิมของภาพทั้งหมดและวีดีโอสำหรับมากกว่า 11,000 งเว็บไซต์
+// @description:tr    11,000'den fazla web sitesi için resim ve videoların daha büyük veya orijinal sürümlerini bulur
+// @description:vi    Tìm phiên bản lớn hơn hoặc phiên bản gốc của hình ảnh và video cho hơn 11,000 trang web
 // @description:zh-CN 在近万个网站上查找尺寸更大或原版的图像/视频，提供媒体文件小弹窗和下载功能
-// @description:zh-TW 為10,000多個網站查找更大或原始圖像
-// @description:zh-HK 為10,000多個網站查找更大或原始圖像
+// @description:zh-TW 為11,000多個網站查找更大或原始圖像
+// @description:zh-HK 為11,000多個網站查找更大或原始圖像
 // @namespace         http://tampermonkey.net/
-// @version           2026.3.0
+// @version           2026.11.0
 // @author            qsniyg
 // @homepageURL       https://qsniyg.github.io/maxurl/options.html
 // @supportURL        https://github.com/qsniyg/maxurl/issues
@@ -109,7 +107,13 @@ var __assign = (this && this.__assign) || function() {
 // non-greasyfork/oujs versions need updateURL and downloadURL to auto-update for certain userscript managers
 // @updateURL         https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript.meta.js
 // @downloadURL       https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript_smaller.user.js
-// imu:require_rules  (this is replaced by the build system for userscript versions that require external rules)
+//
+//  Greasyfork and OpenUserJS have 2MB and 1MB limits for userscripts (respectively).
+//  Because of this, the rules (~2.1MB) have been split into a separate file, linked below.
+//  Note that jsdelivr.net might not always be reliable, but (AFAIK) this is the only reasonable option from what greasyfork allows.
+//  I'd recommend using the Github version of the script if you encounter any issues (linked in the 'Project links' section below).
+//
+// @require https://cdn.jsdelivr.net/gh/qsniyg/maxurl@3e20b161ce726dbafd037f90dec7208e7f774b20/build/rules.js
 // ==/UserScript==
 // If you see "A userscript wants to access a cross-origin resource.", it's used for:
 //   * Detecting whether or not the destination URL exists before redirecting
@@ -137,8 +141,6 @@ var __assign = (this && this.__assign) || function() {
 //   * Firefox addon:   https://addons.mozilla.org/firefox/addon/image-max-url/
 //   * Opera extension: https://addons.opera.com/en/extensions/details/image-max-url/
 
-/// All comments within bigimage() have been removed to ensure the file remains within Greasyfork and AMO limits
-/// You can view the original source code here: https://github.com/qsniyg/maxurl/blob/master/userscript.user.js
 var $$IMU_EXPORT$$;
 // Disable linting because otherwise editing is incredibly slow
 // jshint ignore: start
@@ -221,7 +223,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	//var greasyfork_update_url = "https://greasyfork.org/scripts/36662-image-max-url/code/Image%20Max%20URL.user.js";
 	var github_issues_page = "https://github.com/qsniyg/maxurl/issues";
 	var imu_icon = "https://raw.githubusercontent.com/qsniyg/maxurl/b5c5488ec05e6e2398d4e0d6e32f1bbad115f6d2/resources/logo_256.png";
-	var current_version = "2026.3.0";
+	var current_version = "2026.11.0";
 	var imagetab_ok_override = false;
 	var has_ffmpeg_lib = true;
 	// -- Currently this is unused, it'll be used in a future release (to workaround the 1MB and 2MB limits for OUJS and Greasyfork respectively) --
@@ -530,7 +532,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var base64_decode, base64_encode, is_array, array_indexof, string_indexof, 
 	// https://www.bing.com/ overrides Blob
 	// https://www.dpreview.com/ overrides URL
-	native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, document_createElement;
+	native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, set_interval, clear_interval, document_createElement;
 	if (is_node) {
 		base64_decode = function(a) {
 			return Buffer.from(a, 'base64').toString('binary');
@@ -947,27 +949,97 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		get_compat_blob();
 		var get_compat_settimeout = function() {
-			// ublock on txxx.com blocks settimeout
-			// TODO: support setInterval blocked and requestAnimationFrame fallback
 			var good = {
-				timeout: false
+				timeout: false,
+				interval: false
 			};
-			try {
-				setTimeout(function() { }, 1);
-				good.timeout = true;
-			} catch (e) {
-			}
+			// ublock on txxx.com blocks settimeout
+			(function() {
+				try {
+					setTimeout(function() { }, 1);
+					good.timeout = true;
+				} catch (e) {
+				}
+			})();
+			// ublock on temu.com blocks setInterval
+			(function() {
+				var interval = null;
+				try {
+					interval = setInterval(function() { }, 10);
+					good.interval = true;
+				} catch (e) {
+				}
+				if (interval) {
+					try {
+						clearInterval(interval);
+					} catch (e) { }
+				}
+			})();
 			if (good.timeout) {
 				set_timeout = setTimeout;
 				clear_timeout = clearTimeout;
 			} else {
-				set_timeout = function(func, timeout) {
-					var interval = setInterval(function() {
-						clearInterval(interval);
-						func();
-					}, timeout);
+				if (good.interval) {
+					set_timeout = function(func, timeout) {
+						var interval = setInterval(function() {
+							clearInterval(interval);
+							func();
+						}, timeout);
+					};
+					clear_timeout = clearInterval;
+				} else {
+					var timeouts_1 = {};
+					var lasttimeout_1 = 1;
+					set_timeout = function(func, timeout) {
+						var timeout_id = lasttimeout_1++;
+						var start_time = performance.now();
+						timeouts_1[timeout_id] = true;
+						requestAnimationFrame(function() {
+							if (!(timeout_id in timeouts_1))
+								return;
+							var current_time = performance.now();
+							if (current_time - start_time >= timeout) {
+								func();
+							}
+						});
+						return timeout_id;
+					};
+					clear_timeout = function(timeout_id) {
+						delete timeouts_1[timeout_id];
+					};
+				}
+			}
+			if (good.interval) {
+				set_interval = setInterval;
+				clear_interval = clearInterval;
+			} else {
+				// interval assumes we have a working set_timeout
+				var intervals_1 = {};
+				var lastinterval_1 = 1;
+				set_interval = function(func, timeout) {
+					var interval_id = lastinterval_1++;
+					var timer = null;
+					var timerfunc = function() {
+						try {
+							func();
+						} catch (e) {
+							console_error(e);
+						}
+						runtimer();
+					};
+					var runtimer = function() {
+						timer = set_timeout(timerfunc, timeout);
+						intervals_1[interval_id] = timer;
+					};
+					runtimer();
+					return interval_id;
 				};
-				clear_timeout = clearInterval;
+				clear_interval = function(interval_id) {
+					if (!(interval_id in intervals_1))
+						return;
+					clear_timeout(intervals_1[interval_id]);
+					delete intervals_1[interval_id];
+				};
 			}
 		};
 		get_compat_settimeout();
@@ -1306,6 +1378,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				newtext = newnum.toString(26);
 			} else if (num === "both") {
 				newtext = newnum.toString(36);
+			} else if (num === "hex") {
+				newtext = newnum.toString(16);
 			} else {
 				newtext = newnum.toString(10);
 			}
@@ -2109,6 +2183,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					finalcb(resp, true);
 				};
 			}
+			// scriptcat returns a finalUrl of "" for data: urls
+			(function(real_onload) {
+				data.onload = function(resp) {
+					if (!resp.finalUrl && data.url && /^data:/.test(data.url)) {
+						resp.finalUrl = data.url;
+					}
+					return real_onload(resp);
+				};
+			})(data.onload);
 			if (data.responseType === "blob" && !settings.use_blob_over_arraybuffer) {
 				(function(real_onload) {
 					data.onload = function(resp) {
@@ -2214,6 +2297,17 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	} else if (is_interactive) {
 		console.warn("Unable to initialize do_request, most functions will likely fail");
 	}
+	// creates an element that can be verifiably be created by IMU
+	// note that this is only secure under the extension/firefox version, and the element cannot be added to the DOM.
+	var imu_el_nonce = get_random_text(20, "both");
+	var document_createElement_imu = function(tagName) {
+		var el = document_createElement(tagName);
+		el["__imu_nonce"] = imu_el_nonce;
+		return el;
+	};
+	var is_imu_el = function(el) {
+		return "__imu_nonce" in el && el["__imu_nonce"] === imu_el_nonce;
+	};
 	var fixup_filename = function(filename) {
 		var special_regex = /["<>/:?\\*|\^]/g;
 		if (settings.filename_replace_special_underscores)
@@ -2602,6 +2696,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			} else {
 				console_error("Bad status", resp.status, resp);
+				return options.onload(null, resp);
+			}
+			if (!resp.response) {
+				console_error("No response", resp);
 				return options.onload(null, resp);
 			}
 			data = new Uint8Array(Math_max(content_length, resp.response.byteLength));
@@ -5592,11 +5690,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			"ru": "\u041F\u043E\u0440\u043E\u0433 \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u044F \u043C\u044B\u0448\u0438 \u0434\u043E \u0442\u043E\u0433\u043E, \u043A\u0430\u043A \u043A\u0443\u0440\u0441\u043E\u0440 \u043C\u044B\u0448\u0438 \u0431\u0443\u0434\u0435\u0442 \u043F\u043E\u043A\u0430\u0437\u0430\u043D \u0441\u043D\u043E\u0432\u0430. `0` - \u0432\u0441\u0435\u0433\u0434\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043A\u0443\u0440\u0441\u043E\u0440 \u043F\u043E\u0441\u043B\u0435 \u043B\u044E\u0431\u043E\u0433\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F.",
 			"zh-CN": "\u9F20\u6807\u6307\u9488\u518D\u6B21\u663E\u793A\u524D\u7684\u79FB\u52A8\u9608\u503C\uFF0C0 \u4E3A\u59CB\u7EC8\u663E\u793A\u79FB\u52A8\u540E\u7684\u6307\u9488"
 		},
-		"px": {
-			"pt-BR": "px",
-			"ru": "\u043F\u0438\u043A\u0441.",
-			"zh-CN": "\u50CF\u7D20"
-		},
 		"Disable pointer events": {
 			"pt-BR": "Desabilitar eventos do ponteiro",
 			"ru": "\u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u043E\u0431\u044B\u0442\u0438\u044F \u0443\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044F",
@@ -6152,11 +6245,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			"pt-BR": "Tempo de fade in/out (em milissegundos) para o fundo da p\u00E1gina, defina como 0 para desativar",
 			"ru": "\u0412\u0440\u0435\u043C\u044F \u0437\u0430\u0442\u0443\u0445\u0430\u043D\u0438\u044F/\u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F (\u0432 \u043C\u0438\u043B\u043B\u0438\u0441\u0435\u043A\u0443\u043D\u0434\u0430\u0445) \u0434\u043B\u044F \u0444\u043E\u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B. 0 - \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
 			"zh-CN": "\u9875\u9762\u80CC\u666F\u7684\u6DE1\u5165/\u6DE1\u51FA\u65F6\u95F4\uFF08\u6BEB\u79D2\uFF09 \uFF0C\u8BBE\u4E3A 0 \u5219\u7981\u7528"
-		},
-		"ms": {
-			"pt-BR": "ms",
-			"ru": "\u043C\u0441",
-			"zh-CN": "\u6BEB\u79D2"
 		},
 		"Button CSS style": {
 			"pt-BR": "Estilo CSS dos bot\u00F5es",
@@ -7193,6 +7281,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			"ru": "\u0421\u0442\u0438\u043B\u0438\u0437\u0430\u0446\u0438\u044F CSS, \u0434\u043B\u044F \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u043A \u043F\u043E\u0434\u0441\u0432\u0435\u0442\u043A\u0435. \u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F \u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u0432 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430\u0446\u0438\u0438 '\u0421\u0442\u0438\u043B\u0438\u0437\u0430\u0446\u0438\u044F CSS \u0432\u0441\u043F\u043B\u044B\u0432\u0430\u044E\u0449\u0435\u0433\u043E \u043E\u043A\u043D\u0430' (\u0437\u0434\u0435\u0441\u044C \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 URL thumb/full).",
 			"zh-CN": "\u9AD8\u4EAE\u65F6\u4F7F\u7528\u7684 CSS \u6837\u5F0F\u3002\u66F4\u591A\u4FE1\u606F\u8BE6\u89C1\u201C\u5F39\u7A97 CSS \u6837\u5F0F\u201D\u6587\u6863\uFF08\u6B64\u5904\u4E0D\u652F\u6301 thumb/full URL \u53D8\u91CF\uFF09"
 		},
+		"ms": {
+			"pt-BR": "ms",
+			"ru": "\u043C\u0441",
+			"zh-CN": "\u6BEB\u79D2"
+		},
+		"px": {
+			"pt-BR": "px",
+			"ru": "\u043F\u0438\u043A\u0441.",
+			"zh-CN": "\u50CF\u7D20"
+		},
 		"Enable trigger key": {
 			"pt-BR": "Habilitar tecla de disparo",
 			"ru": "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043A\u043B\u0430\u0432\u0438\u0448\u0443 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F",
@@ -7486,8 +7584,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		disable_keybind_when_editing: true,
 		enable_gm_download: true,
 		gm_download_max: 15,
-		popup_download_transformed_images: false,
-		rotated_image_max_quality: 0.92,
 		enable_chunked_download: false,
 		// thanks to pax romana on discord for the idea: https://github.com/qsniyg/maxurl/issues/372
 		// this must be false, because it requires a permission
@@ -10082,27 +10178,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			],
 			category: "popup",
 			subcategory: "behavior"
-		},
-		popup_download_transformed_images: {
-			name: "Download transformed images",
-			description: "Exports transformed popup images so manual rotation or flip is kept in downloads. When disabled, downloads use the original media file.",
-			requires: "action:popup",
-			category: "popup",
-			subcategory: "behavior",
-			advanced: true
-		},
-		rotated_image_max_quality: {
-			name: "Maximum quality for transformed JPEG downloads",
-			description: "Caps the quality used when exporting transformed popup images as JPEG. PNG exports remain lossless.",
-			requires: {
-				popup_download_transformed_images: true
-			},
-			type: "number",
-			number_min: 0,
-			number_max: 1,
-			category: "popup",
-			subcategory: "behavior",
-			advanced: true
 		},
 		mouseover_close_key: {
 			name: "Close key",
@@ -12744,7 +12819,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				url = currentobj.url;
 			}
 			url = url;
-			var regex = /(.*)\.([^/.]*?)([?#].*)?$/;
+			var regex = /([^?#]*)\.([^/.?#]*?)([?#].*)?$/;
 			if (!url.match(regex)) {
 				result.push(currentobj);
 				continue;
@@ -13418,6 +13493,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 	}
 	var parse_headers = function(headerstr) {
+		// occasionally check_image calls this with null or undefined
+		if (!headerstr)
+			return [];
 		var headers = [];
 		var splitstr = "\r\n";
 		if (string_indexof(headerstr, "\r") < 0) {
@@ -14089,10 +14167,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var get_image_size = function(url, cb) {
 		var image = new Image();
 		var timeout = null;
-		var finalcb = function(e) {
+		var finalcb = function() {
 			image.onload = null;
 			image.onerror = null;
-			clear_timeout(timeout);
+			clear_interval(timeout);
 			var x, y;
 			if (!image.naturalHeight || !image.naturalWidth) {
 				x = null;
@@ -14104,7 +14182,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			cb(x, y);
 		};
 		image.onload = image.onerror = finalcb;
-		timeout = setInterval(function() {
+		timeout = set_interval(function() {
 			if (image.naturalHeight && image.naturalWidth) {
 				finalcb();
 			}
@@ -14190,7 +14268,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		return parsed;
 	};
 	var get_meta = function(text, property) {
-		var regex = new RegExp("<meta\\s+(?:(?:property|name|itemprop)=[\"']?" + property + "[\"']?\\s+(?:content|value|href)=[\"']([^'\"]+)[\"']|(?:content|value|href)=[\"']([^'\"]+)[\"']\\s+(?:property|name|itemprop)=[\"']?" + property + "[\"']?)\\s*\/?>", "i");
+		var regex = new RegExp("<meta\\s+(?:[^>]*\\s+)?(?:(?:property|name|itemprop)=[\"']?" + property + "[\"']?\\s+(?:content|value|href)=[\"']([^'\"]+)[\"']|(?:content|value|href)=[\"']([^'\"]+)[\"']\\s+(?:property|name|itemprop)=[\"']?" + property + "[\"']?)\\s*\/?>", "i");
 		var match = text.match(regex);
 		if (!match)
 			return null;
@@ -14399,8 +14477,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var fixup_js_obj_proper = function(objtext) {
 		var parsed = parse_js_obj(objtext, js_obj_token_types);
 		//console.log(parsed);
-		if (!parsed)
-			throw "unable to parse";
+		if (!parsed) {
+			throw "fixup_js_obj_proper: unable to parse";
+		}
 		var token_types = {
 			whitespace: " ",
 			jvarname: function(x) { return '"' + x + '"'; },
@@ -15631,6 +15710,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				if (!websessionid) {
 					console_warn("Unable to find value for x-web-session-id");
 				}
+				var maxtouchpoints = 0;
+				try {
+					maxtouchpoints = navigator.maxTouchPoints || 0;
+				} catch (e) {
+					console_warn("Unable to find maxTouchPoints");
+				}
 				// https://www.instagram.com/static/bundles/es6/ConsumerLibCommons.js/...
 				var headers = {
 					"Accept": "*/*",
@@ -15639,8 +15724,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					// id as of august 10 2023: 129477
 					// same as of jan 26 2025
 					// id as of sept 22 2025: 359341
+					// same as of apr 10 2026
+					// same as of aug 1 2026
 					// TODO: x-csrftoken (csrftoken cookie)
 					"X-IG-App-ID": "936619743392459", // instagramWebDesktopFBAppId
+					"X-IG-Max-Touch-Points": maxtouchpoints,
 					"X-Requested-With": "XMLHttpRequest",
 					"Origin": "https://www.instagram.com",
 					"Referer": "https://www.instagram.com/",
@@ -15677,7 +15765,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return cb(null);
 			var cache_key = "instagram_mediainfo:" + id;
 			api_cache.fetch(cache_key, cb, function(done) {
-				var url = "https://www.instagram.com/api/v1/media/" + id + "/info/?hl=en";
+				var url = "https://www.instagram.com/api/v1/media/" + id + "/info/";
 				app_api_call(url, function(result) {
 					if (!result)
 						return done(null, false);
@@ -16849,7 +16937,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 			// home
 			if (current.tagName === "ARTICLE" && host_url.match(/:\/\/[^/]+\/+(?:[?#].*)?$/)) {
-				var timeel = current.querySelector("a time");
+				var timeel = current.querySelector("a > time");
 				if (!timeel)
 					timeel = current.querySelector("a > div > time");
 				if (timeel) {
@@ -18079,11 +18167,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					urls.push({
 						url: newsrc,
 						extra: {
-							page: data.link_url,
-							caption: data.video_title
+							page: data.link_url || data.videoUrl,
+							caption: data.video_title || data.title
 						},
 						headers: {
-							Referer: data.link_url
+							Referer: data.link_url || data.videoUrl
 						},
 						video: video,
 						is_private: true // linked to IP
@@ -18512,11 +18600,29 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		});
 		return urls;
 	};
+	common_functions["get_ldjsons"] = function(resptext) {
+		var ldjsons = [];
+		var matches = match_all(resptext, /<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+		for (var _i = 0, matches_3 = matches; _i < matches_3.length; _i++) {
+			var match = matches_3[_i];
+			var json = null;
+			try {
+				json = JSON_parse(match[1]);
+			} catch (e) {
+				console_error(e);
+				continue;
+			}
+			ldjsons.push(json);
+		}
+		return ldjsons;
+	};
 	common_functions["fill_ldjson"] = function(urls, resp, options) {
 		if (!options)
 			options = {};
 		if (!("baseobj" in options))
 			options.baseobj = {};
+		if (!("video" in options))
+			options.video = true;
 		if (!("thumbnail" in options))
 			options.thumbnail = true;
 		if (!("overwrite_mode" in options))
@@ -18530,12 +18636,19 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			urls = [urls];
 		urls = urls;
 		var ldjson = {};
-		var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
-		if (ldjsonmatch && options.ldjson) {
+		var ldjsontxt = null;
+		if (typeof options.ldjson === "string") {
+			ldjsontxt = options.ldjson;
+		} else {
+			var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+			if (ldjsonmatch)
+				ldjsontxt = ldjsonmatch[1];
+		}
+		if (ldjsontxt && options.ldjson) {
 			try {
-				ldjson = JSON_parse(ldjsonmatch[1]);
+				ldjson = JSON_parse(ldjsontxt);
 			} catch (e) {
-				console_warn("Unable to parse ld+json", { e: e, ldjsonmatch: ldjsonmatch });
+				console_warn("Unable to parse ld+json", { e: e, ldjsontxt: ldjsontxt });
 			}
 			if (typeof ldjson !== "object")
 				ldjson = {};
@@ -18620,6 +18733,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			page = resp.finalUrl;
 		if (page)
 			baseobj.extra.page = page;
+		if (options.video) {
+			var ogvideo = get_meta(resp.responseText, "og:video");
+			if (ogvideo) {
+				urls.push({
+					url: urljoin(resp.finalUrl, ogvideo, true),
+					video: true
+				});
+			}
+		}
 		if (options.thumbnail) {
 			var ogimage = get_meta(resp.responseText, "og:image");
 			if (!ogimage)
@@ -18800,7 +18922,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (jsontext) {
 			// remove comments
 			jsontext = jsontext.replace(/\n\s*\/\/.*/ig, "");
-			var proper_json = fixup_js_obj_proper(jsontext);
+			var proper_json = void 0;
+			try {
+				proper_json = fixup_js_obj_proper(jsontext);
+			} catch (e) {
+				console_error(e, { resp: resp, jsontext: jsontext, jwplayerstr: jwplayerstr });
+				return null;
+			}
 			try {
 				json = JSON_parse(proper_json);
 			} catch (e) {
@@ -20082,6 +20210,83 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		return result;
 	};
+	common_functions["sha256"] = function(message, cb) {
+		var _this_1 = this;
+		(function() { return __awaiter(_this_1, void 0, void 0, function() {
+			var hex, buffer, hashbuffer, hashuint8, e_1;
+			return __generator(this, function(_a) {
+				switch (_a.label) {
+					case 0:
+						hex = null;
+						_a.label = 1;
+					case 1:
+						_a.trys.push([1, 3, , 4]);
+						buffer = new TextEncoder().encode(message);
+						return [4 /*yield*/, crypto.subtle.digest('SHA-256', buffer)];
+					case 2:
+						hashbuffer = _a.sent();
+						hashuint8 = new Uint8Array(hashbuffer);
+						hex = numberarray_to_hex(hashuint8);
+						return [3 /*break*/, 4];
+					case 3:
+						e_1 = _a.sent();
+						console.error(e_1);
+						return [3 /*break*/, 4];
+					case 4:
+						cb(hex);
+						return [2 /*return*/];
+				}
+			});
+		}); })();
+	};
+	common_functions["parse_nuxt"] = function(nuxt_array) {
+		if (typeof nuxt_array === "string") {
+			var nuxt_array_match = nuxt_array.match(/<script[^>]*\sid=["']__NUXT_DATA__["'][^>]*>(.*?)<\/script>/);
+			if (nuxt_array_match) {
+				return common_functions["parse_nuxt"](JSON_parse(nuxt_array_match[1]));
+			} else {
+				console_error("Unable to get nuxt match from", { nuxt_array: nuxt_array });
+				return null;
+			}
+		}
+		var root = nuxt_array[0];
+		var is_number_array = function(array) {
+			for (var _i = 0, array_1 = array; _i < array_1.length; _i++) {
+				var el = array_1[_i];
+				if (typeof el !== "number")
+					return false;
+			}
+			return true;
+		};
+		var parse_el = function(el) {
+			if (is_array(el)) {
+				if (el.length === 2 && typeof el[0] === "string" && typeof el[1] === "number") {
+					if (el[0] === "ShallowReactive") {
+						return parse_el(nuxt_array[el[1]]);
+					} else if (el[0] === "Reactive") {
+						return deepcopy(parse_el(nuxt_array[el[1]]));
+					}
+				}
+				if (is_number_array(el)) {
+					var result = [];
+					for (var _i = 0, el_1 = el; _i < el_1.length; _i++) {
+						var sub_el_id = el_1[_i];
+						result.push(parse_el(nuxt_array[sub_el_id]));
+					}
+					return result;
+				}
+				return el;
+			} else if (el && typeof el === "object") {
+				var result = {};
+				for (var key in el) {
+					result[key] = parse_el(nuxt_array[el[key]]);
+				}
+				return result;
+			}
+			return el;
+		};
+		return parse_el(root);
+	};
 	// -- end common_functions --
 	var get_domain_from_url = function(url) {
 		return url.replace(/^[a-z]+:\/\/([^/]*)(?:\/+.*)?$/, "$1");
@@ -20245,13 +20450,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	                    data: bigimage_obj,
 	                    message: "Unable to get bigimage function"
 	                };
-	            } else if (bigimage_obj.nonce !== "1253kgb22gg3h643") {
+	            } else if (bigimage_obj.nonce !== "76h5lp2pocnom257") {
 	                // This could happen if for some reason the userscript manager updates the userscript,
 	                // but not the required libraries.
 	                require_rules_failed = {
 	                    type: "bad_nonce",
 	                    data: bigimage_obj.nonce,
-	                    message: "Bad nonce, expected: " + "1253kgb22gg3h643"
+	                    message: "Bad nonce, expected: " + "76h5lp2pocnom257"
 	                };
 	            } else {
 	                bigimage = bigimage_obj.bigimage;
@@ -20659,10 +20864,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			host_domain_nowww === "x.com") {
 			return {
 				gallery: function(el, nextprev) {
-					var is_twitter_photo_anchor = function(el) {
-						return el.tagName === "A" && el.href && /\/status\/+[0-9]+\/+photo\/+([0-9]+)(?:[/?#].*)?$/.test(el.href);
+					var is_photo_a = function(el) {
+						return el.tagName === "A" && el.href && /\/status\/+[0-9]+\/+photo\/+/.test(el.href);
 					};
-					var get_twitter_photo_media_el = function(el) {
+					var get_img_from_photo_a = function(el) {
 						var imgel = el.querySelector("img");
 						if (imgel) {
 							// don't return the <img> element because opacity: 0
@@ -20672,63 +20877,43 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						return imgel;
 					};
-					var get_twitter_tweet_article = function(el) {
-						var tweet_article = common_functions["get_parent_el_matching"](el, function(x) {
-							return x.tagName === "ARTICLE" && x.getAttribute("data-testid") === "tweet";
-						});
-						if (tweet_article)
-							return tweet_article;
-						return common_functions["get_parent_el_matching"](el, function(x) {
-							return x.tagName === "ARTICLE";
-						});
-					};
-					var get_twitter_photo_status_base = function(el) {
-						var normalized = common_functions["twitter_normalize_status_link"](el.href);
-						if (!normalized)
-							return null;
-						return normalized;
-					};
-					var get_twitter_photo_num = function(el) {
-						var match = el.href.match(/\/status\/+[0-9]+\/+photo\/+([0-9]+)(?:[/?#].*)?$/);
-						if (!match)
-							return null;
-						return parseInt(match[1], 10);
-					};
-					var source_el = el;
-					if (!source_el || !source_el.parentElement) {
-						source_el = options.element || el;
-					}
-					var current_anchor = common_functions["get_parent_el_matching"](source_el, is_twitter_photo_anchor);
-					if (!current_anchor) {
-						return "default";
-					}
-					var current_status_base = get_twitter_photo_status_base(current_anchor);
-					if (!current_status_base) {
-						return "default";
-					}
-					var article = get_twitter_tweet_article(current_anchor);
-					if (!article) {
-						return "default";
-					}
-					var photo_anchors = [];
-					array_foreach(article.querySelectorAll("a"), function(anchor) {
-						if (is_twitter_photo_anchor(anchor) &&
-							get_twitter_photo_status_base(anchor) === current_status_base) {
-							photo_anchors.push(anchor);
+					var get_nextprev = function(el) {
+						if (nextprev) {
+							return el.nextElementSibling;
+						} else {
+							return el.previousElementSibling;
 						}
-					});
-					photo_anchors.sort(function(a, b) {
-						return get_twitter_photo_num(a) - get_twitter_photo_num(b);
-					});
-					var current_index = array_indexof(photo_anchors, current_anchor);
-					if (current_index < 0) {
-						return "default";
+					};
+					var get_photoel_from_photo_container = function(nextel) {
+						if (nextel.tagName === "A") {
+							return get_img_from_photo_a(nextel);
+						} else if (nextel.tagName === "DIV") {
+							var childid = nextprev ? 0 : (nextel.children.length - 1);
+							if (nextel.children.length > 0 && is_photo_a(nextel.children[childid])) {
+								return get_img_from_photo_a(nextel.children[childid]);
+							}
+						} else {
+							return "default";
+						}
+					};
+					// tweet albums: https://twitter.com/phoronix/status/1229117085432926209
+					var current = el;
+					while ((current = current.parentElement)) {
+						if (is_photo_a(current)) {
+							var nextel = get_nextprev(current);
+							if (nextel) {
+								return get_photoel_from_photo_container(nextel);
+							} else {
+								var parent = current.parentElement;
+								var sibling = get_nextprev(parent);
+								if (sibling) {
+									return get_photoel_from_photo_container(sibling);
+								}
+							}
+							return null;
+						}
 					}
-					current_index += nextprev ? 1 : -1;
-					if (current_index < 0 || current_index >= photo_anchors.length) {
-						return null;
-					}
-					return get_twitter_photo_media_el(photo_anchors[current_index]) || null;
+					return "default";
 				},
 				element_ok: function(el) {
 					//var tweet = common_functions["get_twitter_video_tweet"](el, window);
@@ -20951,7 +21136,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			};
 		}
-		if (host_domain_nowww === "imagefap.com" && /\/photo\/+[0-9]+\//.test(options.host_url)) {
+		if (false && host_domain_nowww === "imagefap.com" && /\/photo\/+[0-9]+\//.test(options.host_url)) {
 			return {
 				gallery: function(el, nextprev) {
 					if (el.tagName !== "IMG" || !options.do_request)
@@ -21447,9 +21632,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				element_ok: function(el) {
 					if (el.tagName.toUpperCase() === "BUTTON" && (el.classList.contains("gallery-inline__next-overlay") ||
 						el.classList.contains("gallery-inline__prev-overlay"))) {
-						var parent_16 = el.parentElement;
-						if (parent_16.classList.contains("gallery-inline__container")) {
-							var slides = parent_16.querySelector(".gallery-inline__slides");
+						var parent_18 = el.parentElement;
+						if (parent_18.classList.contains("gallery-inline__container")) {
+							var slides = parent_18.querySelector(".gallery-inline__slides");
 							return {
 								el: slides,
 								search: true
@@ -21579,10 +21764,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (el.tagName === "SOURCE")
 						el = el.parentElement;
 					if (el.tagName === "VIDEO" && el.parentElement) {
-						var parent_17 = el.parentElement;
-						if (parent_17.tagName === "DIV" && parent_17.classList.contains("Player-Video"))
-							parent_17 = parent_17.parentElement;
-						var img = parent_17.querySelector("IMG");
+						var parent_19 = el.parentElement;
+						if (parent_19.tagName === "DIV" && parent_19.classList.contains("Player-Video"))
+							parent_19 = parent_19.parentElement;
+						var img = parent_19.querySelector("IMG");
 						if (img)
 							return get_next_in_gallery(img, nextprev);
 					}
@@ -21599,8 +21784,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!/\/search\?(?:.*&)?async=/.test(req.url) || !/[?&]s=images/.test(req.url))
 						return;
 					var matches = match_all(resp.response, /\[[0-9]+,\\"([^"]+)\\",\[\\"https:\/\/[^/]+\.gstatic\.com\/images\?q[^"]+\\"[^\]]+\],\[\\"([^"]+)\\"/);
-					for (var _i = 0, matches_9 = matches; _i < matches_9.length; _i++) {
-						var match = matches_9[_i];
+					for (var _i = 0, matches_10 = matches; _i < matches_10.length; _i++) {
+						var match = matches_10[_i];
 						var tbnid_raw = match[1];
 						var tbnid = unjson_str_1(unjson_str_1(tbnid_raw));
 						var url_raw = match[2];
@@ -21645,9 +21830,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					// pop up the video instead of the poster
 					// FIXME: should this be generic for video.js?
 					if (el.tagName === "DIV" && el.classList.contains("vjs-poster")) {
-						var parent_18 = el.parentElement;
-						if (parent_18) {
-							var videos = parent_18.querySelectorAll("video");
+						var parent_20 = el.parentElement;
+						if (parent_20) {
+							var videos = parent_20.querySelectorAll("video");
 							if (videos.length === 1)
 								return videos[0];
 						}
@@ -21676,12 +21861,29 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			};
 		}
-		if (host_domain === "resumes.breakdownexpress.com") {
+		if (host_domain_nosub === "breakdownexpress.com") {
 			// thanks to anonymous for reporting:
 			return {
 				element_ok: function(el) {
 					if (el.tagName === "A" && el.hasAttribute("onclick"))
 						return true;
+				}
+			};
+		}
+		if (host_domain_nosub === "fikfap.com") {
+			// thanks to anonymous for reporting:
+			return {
+				element_ok: function(el) {
+					if (!el.parentElement)
+						return;
+					var props = common_functions["get_react_props"](el.parentElement);
+					if (!props)
+						return;
+					if (props.children && is_array(props.children) && props.children[0] && props.children[0].props && props.children[0].props.src) {
+						var videoel = el.querySelector("video");
+						if (videoel)
+							return videoel;
+					}
 				}
 			};
 		}
@@ -21753,9 +21955,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return result;
 		if (typeof result === "string") {
 			var url = result;
-			result = document_createElement("img");
+			result = document_createElement_imu("img");
 			// don't set src, because otherwise the browser will try to load it
 			result.setAttribute("data-imu-fake-src", url);
+			if (popup_obj) {
+				if (!result.hasAttribute("imu-obj")) {
+					result.setAttribute("imu-obj", JSON_stringify(popup_obj));
+				}
+			}
 		}
 		if (!result.hasAttribute("imu-album-info")) {
 			// album_info can be modified by _get_album_info_gallery, so we must re-stringify it
@@ -21769,8 +21976,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return obj;
 		obj = force_array(obj);
 		var newobj = [];
-		for (var _i = 0, obj_18 = obj; _i < obj_18.length; _i++) {
-			var url = obj_18[_i];
+		for (var _i = 0, obj_19 = obj; _i < obj_19.length; _i++) {
+			var url = obj_19[_i];
 			if (typeof (url) === "string") {
 				newobj.push(fullurl(currenturl, url));
 			} else {
@@ -22619,7 +22826,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			});
 		};
 		(function() { return __awaiter(_this_1, void 0, void 0, function() {
-			var finalcb, oldobj, redirect_map, bad_urls, skipped_urls, tried_urls, is_bad_url, last_data, last_newurl, newoptions, option_2, obj, obj_urls, i, orig_url_1, redirected, queryobj, _i, obj_19, sobj, _a, queryobj_1, obj_20, _b, newurl, newobj, data, orig_url, tried_index, i, newurl_index;
+			var finalcb, oldobj, redirect_map, bad_urls, skipped_urls, tried_urls, is_bad_url, last_data, last_newurl, newoptions, option_2, obj, obj_urls, i, orig_url_1, redirected, queryobj, _i, obj_20, sobj, _a, queryobj_1, obj_21, _b, newurl, newobj, data, orig_url, tried_index, i, newurl_index;
 			return __generator(this, function(_c) {
 				switch (_c.label) {
 					case 0:
@@ -22660,8 +22867,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						}
 						queryobj = [];
-						for (_i = 0, obj_19 = obj; _i < obj_19.length; _i++) {
-							sobj = obj_19[_i];
+						for (_i = 0, obj_20 = obj; _i < obj_20.length; _i++) {
+							sobj = obj_20[_i];
 							if (is_bad_url(sobj.url)) {
 								continue;
 							}
@@ -22669,9 +22876,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						// required to avoid querying an ok url twice
 						for (_a = 0, queryobj_1 = queryobj; _a < queryobj_1.length; _a++) {
-							obj_20 = queryobj_1[_a];
-							if (tried_urls.has(obj_20.url) && !is_bad_url(obj_20.url))
-								return [2 /*return*/, options.cb([obj_20], last_data)];
+							obj_21 = queryobj_1[_a];
+							if (tried_urls.has(obj_21.url) && !is_bad_url(obj_21.url))
+								return [2 /*return*/, options.cb([obj_21], last_data)];
 						}
 						if (!queryobj.length) {
 							if (_nir_debug_) {
@@ -22770,9 +22977,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// https://codepen.io/Rnksts/full/KKdJWvq
 		return "data:image/svg+xml," + encodeURIComponent(svgdoc);
 	};
-	var get_canvas_src = function(el, format, quality) {
+	var get_canvas_src = function(el, format) {
 		try {
-			return el.toDataURL(format, quality);
+			return el.toDataURL(format);
 		} catch (e) {
 			console_error(e);
 			// "Tainted canvases may not be exported", CORS error in some pages
@@ -22828,7 +23035,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// IMG or IFRAME
 		// currentSrc is used if another image is used in the srcset
 		var src = el.currentSrc || el.src;
-		if (!src && el.tagName === "IMG") {
+		if (!src && el.tagName === "IMG" && is_imu_el(el)) {
 			// fake-src is used to avoid loading the image
 			var fake_src = el.getAttribute("data-imu-fake-src");
 			if (fake_src)
@@ -26031,8 +26238,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var create_image_el = function(obj, good_cb, err_cb) {
 		var img = document_createElement("img");
 		set_common_el_properties(img, obj);
+		var height_interval = null;
 		var end_cbs = function() {
-			clearInterval(height_interval);
+			if (height_interval !== null) {
+				clear_interval(height_interval);
+				height_interval = null;
+			}
 			img.onload = null;
 			img.onerror = null;
 		};
@@ -26052,7 +26263,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			end_cbs();
 			err_cb();
 		};
-		var height_interval = setInterval(function() {
+		height_interval = set_interval(function() {
 			if (img.naturalWidth !== 0 && img.naturalHeight !== 0) {
 				end_cbs();
 				good_cb(img);
@@ -26840,7 +27051,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var popup_cursorjitterY = 0;
 		var popup_is_fullscreen = false;
 		var popup_last_zoom = null;
-		var popup_transforms_state = null;
 		var popup_client_rect_cache = null;
 		var last_popup_client_rect_cache = 0;
 		var popup_media_client_rect_cache = null;
@@ -27131,7 +27341,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			popup_wheel_cb = null;
 			popup_update_pos_func = null;
 			popup_update_zoom_func = null;
-			popup_transforms_state = null;
 			popup_client_rect_cache = null;
 			popup_is_fullscreen = false;
 			last_popup_client_rect_cache = 0;
@@ -27412,6 +27621,28 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				});
 			};
 		})();
+		// hotscope.tv doesn't support blob workers, but supports data: urls
+		var is_blob_worker_supported = function(cb) {
+			var blob = new native_blob(["self.postMessage({})"]);
+			var objurl = create_objecturl(blob);
+			var resolved = false;
+			var resolve = function(value) {
+				if (resolved)
+					return;
+				resolved = true;
+				revoke_objecturl(objurl);
+				cb(value);
+			};
+			var worker = new Worker(objurl, {
+				type: void 0
+			});
+			worker.addEventListener("error", function() {
+				cb(false);
+			});
+			worker.addEventListener("message", function() {
+				cb(true);
+			});
+		};
 		var ffmpeg_progress_cb = null;
 		var get_ffmpeg_inner = function(cb) {
 			get_library("ffmpeg", settings, do_request, function(ffmpeg_lib) {
@@ -27480,6 +27711,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					do_request({
 						method: "GET",
 						url: "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm",
+						//url: "https://raw.githubusercontent.com/qsniyg/maxurl/ccbe52d6e9974c21e9559e67f885873fff6b6956/lib/ffmpeg-core.wasm",
 						headers: {
 							Referer: "",
 							Origin: ""
@@ -27515,7 +27747,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				console_error("Unable to load FFmpeg library: disabled for this build");
 				return cb(null);
 			}
-			get_ffmpeg_inner(cb);
+			is_blob_worker_supported(function(supported) {
+				if (!supported) {
+					console_error("Unable to load FFmpeg library: site doesn't support blob workers");
+					return cb(null);
+				} else {
+					get_ffmpeg_inner(cb);
+				}
+			});
+			//get_ffmpeg_inner(cb);
 			/*check_sharedarraybuffer(function(success) {
 				// if we don't check for this, ffmpeg will hang under firefox
 				if (!success) {
@@ -27659,20 +27899,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			// files = array of {data: uint8array, mime: ...}, not filenames
 			var ffmpeg_concat = function(ffmpeg, files, cb) {
 				return __awaiter(this, void 0, void 0, function() {
-					var total_size, _i, files_2, file, out, current_size, _a, files_3, file, ourfilename, prefix, files_txt_filename, files_txt_files, filenames, i, file, filename, out_filename, cleanup;
+					var total_size, _i, files_3, file, out, current_size, _a, files_4, file, ourfilename, prefix, files_txt_filename, files_txt_files, filenames, i, file, filename, out_filename, cleanup;
 					return __generator(this, function(_b) {
 						switch (_b.label) {
 							case 0:
 								if (!true) return [3 /*break*/, 2];
 								total_size = 0;
-								for (_i = 0, files_2 = files; _i < files_2.length; _i++) {
-									file = files_2[_i];
+								for (_i = 0, files_3 = files; _i < files_3.length; _i++) {
+									file = files_3[_i];
 									total_size += file.data.byteLength;
 								}
 								out = new Uint8Array(total_size);
 								current_size = 0;
-								for (_a = 0, files_3 = files; _a < files_3.length; _a++) {
-									file = files_3[_a];
+								for (_a = 0, files_4 = files; _a < files_4.length; _a++) {
+									file = files_4[_a];
 									out.set(file.data, current_size);
 									current_size += file.data.byteLength;
 								}
@@ -27711,7 +27951,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								out_filename = prefix + "out";
 								cleanup = function(delete_out) {
 									return __awaiter(this, void 0, void 0, function() {
-										var _i, filenames_1, filename_3, e_1;
+										var _i, filenames_1, filename_4, e_2;
 										return __generator(this, function(_a) {
 											switch (_a.label) {
 												case 0:
@@ -27719,8 +27959,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 													_a.label = 1;
 												case 1:
 													if (!(_i < filenames_1.length)) return [3 /*break*/, 4];
-													filename_3 = filenames_1[_i];
-													return [4 /*yield*/, ffmpeg.deleteFile(filename_3)];
+													filename_4 = filenames_1[_i];
+													return [4 /*yield*/, ffmpeg.deleteFile(filename_4)];
 												case 2:
 													_a.sent();
 													_a.label = 3;
@@ -27741,7 +27981,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 													_a.sent();
 													return [3 /*break*/, 9];
 												case 8:
-													e_1 = _a.sent();
+													e_2 = _a.sent();
 													return [3 /*break*/, 9];
 												case 9: return [2 /*return*/];
 											}
@@ -27803,7 +28043,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			var ffmpeg_mux_single = function(ffmpeg, video_file, audio_file, out_filename, progress, success, fail) {
 				var failfunc = function(err) {
 					return __awaiter(this, void 0, void 0, function() {
-						var e_2;
+						var e_3;
 						return __generator(this, function(_a) {
 							switch (_a.label) {
 								case 0:
@@ -27813,7 +28053,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 									_a.sent();
 									return [3 /*break*/, 3];
 								case 2:
-									e_2 = _a.sent();
+									e_3 = _a.sent();
 									return [3 /*break*/, 3];
 								case 3:
 									fail(err);
@@ -27889,15 +28129,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var prefix = get_ffmpeg_prefix("join");
 				var cleanup = function() {
 					return __awaiter(this, void 0, void 0, function() {
-						var _i, files_4, filename;
+						var _i, files_5, filename;
 						return __generator(this, function(_a) {
 							switch (_a.label) {
 								case 0:
-									_i = 0, files_4 = files;
+									_i = 0, files_5 = files;
 									_a.label = 1;
 								case 1:
-									if (!(_i < files_4.length)) return [3 /*break*/, 4];
-									filename = files_4[_i];
+									if (!(_i < files_5.length)) return [3 /*break*/, 4];
+									filename = files_5[_i];
 									//await ffmpeg.deleteFile(filename);
 									return [4 /*yield*/, ffmpeg_unmount_file(ffmpeg, filename)];
 								case 2:
@@ -27942,8 +28182,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 									streams[i] = null; // deref
 									next_stream = function() {
 										// deref current stream data
-										for (var i_27 = 0; i_27 < stream.length; i_27++) {
-											stream[i_27] = null;
+										for (var i_29 = 0; i_29 < stream.length; i_29++) {
+											stream[i_29] = null;
 										}
 										set_timeout(function() {
 											process_stream(i + 1);
@@ -28006,9 +28246,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var has_1x1png_problem = function(info_obj) {
 			return info_obj.media_info && info_obj.media_info.problems && array_indexof(info_obj.media_info.problems, "1x1png") >= 0;
 		};
+		var has_incorrect_ts_ext_problem = function(info_obj) {
+			return info_obj.media_info && info_obj.media_info.problems && array_indexof(info_obj.media_info.problems, "incorrect_ts_ext") >= 0;
+		};
 		var fixup_respdata_for_streaming_infoobj = function(data, mime, info_obj) {
 			if (has_1x1png_problem(info_obj) && mime === "image/png") {
 				var arr = new Uint8Array(data);
+				if (arr[0] === 71 && // G
+					arr[1] === 64 && // @
+					arr[2] === 0) {
+					// already mp2t
+					return arr.buffer;
+				}
 				while (true) {
 					var i_idx = arr.indexOf(73); // I
 					if (i_idx < 0)
@@ -28046,6 +28295,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				resp.responseHeaders = resp.responseHeaders.replace(/(content-type: )image\/png/i, "$1video/mp2t");
 				fixup = true;
 			}
+			if (mime === "video/MP2T") {
+				resp.responseHeaders = resp.responseHeaders.replace(/(content-type: )video\/MP2T/i, "$1video/mp2t");
+			}
+			console.log(resp);
 			// check if arraybuffer
 			if (fixup && resp.response && resp.response.byteLength) {
 				resp.response = fixup_respdata_for_streaming_infoobj(resp.response, mime, info_obj);
@@ -28246,11 +28499,36 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 									mime = override_mime_1;
 								return origfactory_1(url, mime);
 							};
+							var is_amazingcdn_mp4_problem_1 = /\.mp4(?:[?#].*)?$/.test(src);
+							// punyu.com has a .mp4 extension for hls streams
+							var orig_guessmimetype_1 = shaka.Player.prototype.guessMimeType_;
+							shaka.Player.prototype.guessMimeType_ = function(a) {
+								var replace_ext = function(new_ext) {
+									return a.replace(/\.[a-zA-Z0-9]+(?:[?#].*)?$/, "." + new_ext);
+								};
+								var a_dec = decodeURIComponent(a);
+								if (is_amazingcdn_mp4_problem_1) {
+									// FIXME: somewhat hacky
+									// https://media3.amazingcdn.net/.../media=hls/{hex}_{hex}.mp4 -- m3u8
+									// https://media3.amazingcdn.net/.../media=hls/seg=seg-1-v1-a1.ts/{hex}_{hex}.mp4 -- ts
+									if (/\/media=hls\//.test(a_dec)) {
+										if (/\/seg=[^/]+\.ts\//.test(a_dec))
+											a = replace_ext("ts");
+										else
+											a = replace_ext("m3u8");
+									}
+								}
+								return orig_guessmimetype_1.bind(this)(a);
+							};
+							var src_dec = decodeURIComponent(src);
+							if (is_amazingcdn_mp4_problem_1 && /\/media=hls\//.test(src_dec))
+								shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set("mp4", "video/mp2t");
 						}
 					} catch (e) {
 						console_error(e);
 					}
-					if (has_1x1png_problem(info_obj)) {
+					if (has_1x1png_problem(info_obj) ||
+						has_incorrect_ts_ext_problem(info_obj)) {
 						try {
 							// kamehamehaa.xyz
 							var orig_createseg_1 = shaka.hls.HlsParser.prototype.createSegmentReference_;
@@ -28260,6 +28538,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								return orig_createseg_1.bind(this)(a, b, c, d, e, f, g, h, k, l);
 							};
 							shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set("png", "video/mp2t");
+							shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set("woff2", "video/mp2t"); // morencius / businessanalyticspro.cfd
+							if (has_incorrect_ts_ext_problem(info_obj)) {
+								shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set("css", "video/mp2t");
+								shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set("js", "video/mp2t");
+							}
 							shaka.hls.HlsParser.VIDEO_EXTENSIONS_TO_MIME_TYPES_.set(null, "video/mp2t");
 						} catch (e) {
 							console_error(e);
@@ -28735,18 +29018,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 															console.error("Invalid regex stage:", { stage: stage, c: c, regexval: regexval_1 });
 														}
 													};
-													for (var i_28 = 0; i_28 < regexval_1.length; i_28++) {
-														var c = regexval_1[i_28];
+													for (var i_30 = 0; i_30 < regexval_1.length; i_30++) {
+														var c = regexval_1[i_30];
 														var nextc = null;
-														if (i_28 + 1 < regexval_1.length)
-															nextc = regexval_1[i_28 + 1];
+														if (i_30 + 1 < regexval_1.length)
+															nextc = regexval_1[i_30 + 1];
 														if (stage === 2) {
 															commit(c);
 															continue;
 														}
 														if (c === "\\" && nextc === "/") {
 															commit("/");
-															i_28++;
+															i_30++;
 															continue;
 														}
 														if (c === "/") {
@@ -29560,17 +29843,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							var changed;
 							return __generator(this, function(_a) {
 								switch (_a.label) {
-									case 0:
-										if (gallery_navigating)
-											return [2 /*return*/];
-										gallery_navigating = true;
-										_a.label = 1;
+									case 0: return [4 /*yield*/, trigger_gallery(isright ? 1 : -1)];
 									case 1:
-										_a.trys.push([1, , 5, 6]);
-										return [4 /*yield*/, trigger_gallery(isright ? 1 : -1)];
-									case 2:
 										changed = _a.sent();
-										if (!!changed) return [3 /*break*/, 4];
+										if (!!changed) return [3 /*break*/, 3];
 										if (is_scroll) {
 											if (isright && settings.scroll_past_gallery_end_to_close) {
 												resetpopups();
@@ -29578,14 +29854,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 											}
 										}
 										return [4 /*yield*/, create_ui()];
-									case 3:
+									case 2:
 										_a.sent();
-										_a.label = 4;
-									case 4: return [3 /*break*/, 6];
-									case 5:
-										gallery_navigating = false;
-										return [7 /*endfinally*/];
-									case 6: return [2 /*return*/];
+										_a.label = 3;
+									case 3: return [2 /*return*/];
 								}
 							});
 						});
@@ -30086,7 +30358,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						}
 					}
-					var is_video, is_audio, is_stream, newobj, estop, estop_pd, initial_zoom_behavior, last_zoom_behavior, use_last_zoom, bgcolor, fgcolor, textcolor, shadowcolor, enable_mask_styles, old_mask_opacity, setup_mask_el, outerdiv, zoom_move_effect_enabled, transition_effects, temp_transition_effects, fade_s, orig_transition_string, temp_transition_string, div, popupshown, transparent_gif, styles_variables, outer_thresh, border_thresh, top_thresh, top_mb, viewport, vw, vh, v_mx, v_my, update_vwh, set_top, set_left, set_lefttop, set_audio_size, el_dimensions, add_link, update_img_display, visibility_workarounds, check_visibility_workaround, apply_visibility_workaround, check_img_visibility, img_naturalHeight, img_naturalWidth, imgh, imgw, setup_initial_zoom, get_imghw_for_fit, max_width, max_height, initialpos, set_popup_size_helper, set_popup_width, set_popup_height, defaultopacity, get_popup_dimensions, btndown, ui_els, text_direction, popup_el_style, cached_previmages, cached_nextimages, gallery_navigating, create_containerel, ui_visible, a, update_popup_clickthrough, attr, click_close, orig_a_cursor, orig_img_cursor, currentmode, parsed_headers;
+					var is_video, is_audio, is_stream, newobj, estop, estop_pd, initial_zoom_behavior, last_zoom_behavior, use_last_zoom, bgcolor, fgcolor, textcolor, shadowcolor, enable_mask_styles, old_mask_opacity, setup_mask_el, outerdiv, zoom_move_effect_enabled, transition_effects, temp_transition_effects, fade_s, orig_transition_string, temp_transition_string, div, popupshown, transparent_gif, styles_variables, outer_thresh, border_thresh, top_thresh, top_mb, viewport, vw, vh, v_mx, v_my, update_vwh, set_top, set_left, set_lefttop, set_audio_size, el_dimensions, add_link, update_img_display, visibility_workarounds, check_visibility_workaround, apply_visibility_workaround, check_img_visibility, img_naturalHeight, img_naturalWidth, imgh, imgw, setup_initial_zoom, get_imghw_for_fit, max_width, max_height, initialpos, set_popup_size_helper, set_popup_width, set_popup_height, defaultopacity, get_popup_dimensions, btndown, ui_els, text_direction, popup_el_style, cached_previmages, cached_nextimages, create_containerel, ui_visible, a, update_popup_clickthrough, attr, click_close, orig_a_cursor, orig_img_cursor, currentmode, parsed_headers;
 					return __generator(this, function(_a) {
 						switch (_a.label) {
 							case 0:
@@ -30733,7 +31005,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								}
 								cached_previmages = 0;
 								cached_nextimages = 0;
-								gallery_navigating = false;
 								create_containerel = function(x, y, margin, boundingclientrect) {
 									var topbarel = document_createElement("div");
 									set_el_all_initial(topbarel);
@@ -33111,6 +33382,26 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						x = null;
 						y = null;
 					}
+					// for e.g. reddit albums, going to the next image will wipe out the extra field
+					if (source_imu && is_imu_el(source.el) && source.el.hasAttribute("imu-obj")) {
+						//console.log(source.el);
+						var imu_obj = null;
+						try {
+							imu_obj = JSON_parse(source.el.getAttribute("imu-obj"));
+						} catch (e) {
+							console_error(e);
+						}
+						if (imu_obj) {
+							var simplified_imu_obj = {
+								extra: imu_obj.extra
+							};
+							source_imu = fillobj_urls(source_imu, simplified_imu_obj, "null");
+							if (data.obj && typeof data.obj === "object" && !is_array(data.obj)) {
+								data.obj = fillobj_urls([data.obj], simplified_imu_obj, "null")[0];
+							}
+							//console.log(imu_obj, source_imu);
+						}
+					}
 					cb(source_imu, source, processing, {
 						data: data,
 						x: x,
@@ -33202,7 +33493,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					});
 				} catch (e) {
 					console_error(e);
-					delay_handle_triggering = false;
 					//console.trace();
 					// this doesn't work
 					//makePopup(source.src);
@@ -33252,9 +33542,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (helpers && helpers.gallery) {
 				gallery = function(el, nextprev) {
 					var value = helpers.gallery(el, nextprev);
-					if (typeof value === "string") {
-						return value;
-					}
 					if (value || value === null) {
 						if (!value)
 							return value;
@@ -33522,9 +33809,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return { transforms: transforms, types: transform_types };
 		};
 		var get_popup_transforms = function() {
-			if (popup_transforms_state) {
-				return deepcopy(popup_transforms_state);
-			}
 			var style = null;
 			if (popups && popups[0]) {
 				var media = get_popup_media_el();
@@ -33533,9 +33817,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 			if (style && style.transform) {
-				var parsed = parse_transforms(style.transform);
-				popup_transforms_state = deepcopy(parsed);
-				return parsed;
+				return parse_transforms(style.transform);
 			} else {
 				return { transforms: [], types: {} };
 			}
@@ -33543,14 +33825,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var stringify_transforms = function(transforms) {
 			return transforms.transforms.join(" ");
 		};
-		var sync_popup_transform_types = function(transforms) {
-			var parsed = parse_transforms(stringify_transforms(transforms));
-			transforms.transforms = parsed.transforms;
-			transforms.types = parsed.types;
-			return transforms;
-		};
 		var set_popup_transforms = function(transforms) {
-			popup_transforms_state = deepcopy(transforms);
 			var media = get_popup_media_el();
 			if (media) {
 				media.parentElement.parentElement.style.transform = stringify_transforms(transforms);
@@ -33562,38 +33837,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				index = transforms.types.rotate[0];
 			} else {
 				transforms.transforms.unshift("rotate(0deg)");
-				sync_popup_transform_types(transforms);
-				index = transforms.types.rotate[0];
 			}
-			var match = transforms.transforms[index].match(/^rotate\(([-0-9.]+)deg\)$/);
+			var match = transforms.transforms[index].match(/^rotate\(([-0-9]+)deg\)$/);
 			var deg = 0;
 			if (match) {
-				deg = parseFloat(match[1]);
+				deg = parseInt(match[1]);
 			}
 			return {
 				deg: deg,
-				index: index
-			};
-		};
-		var get_scale_data_from_transforms = function(transforms) {
-			var index = 0;
-			if ("scale" in transforms.types) {
-				index = transforms.types.scale[0];
-			} else {
-				transforms.transforms.push("scale(1,1)");
-				sync_popup_transform_types(transforms);
-				index = transforms.types.scale[0];
-			}
-			var match = transforms.transforms[index].match(/^scale\(([-0-9.]+)\s*,\s*([-0-9.]+)\)$/);
-			var scaleh = 1;
-			var scalev = 1;
-			if (match) {
-				scaleh = parseFloat(match[1]);
-				scalev = parseFloat(match[2]);
-			}
-			return {
-				scaleh: scaleh,
-				scalev: scalev,
 				index: index
 			};
 		};
@@ -33684,7 +33935,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			var bar = el.children[0];
 			if (typeof percent === "number") {
 				if (bar.getAttribute("data-timer")) {
-					clearInterval(parseInt(bar.getAttribute("data-timer")));
+					clear_interval(parseInt(bar.getAttribute("data-timer")));
 					bar.removeAttribute("data-timer");
 				}
 				if (percent >= 1 && remove_on_complete && el.parentElement) {
@@ -33697,7 +33948,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				if (!bar.getAttribute("data-timer")) {
 					bar.style.left = "0%";
 					bar.setAttribute("data-dir", "right");
-					var timer = setInterval(function() {
+					var timer = set_interval(function() {
 						var left = parseFloat(bar.style.left);
 						var delta = (15 / 1000) * 1;
 						var size = 90;
@@ -34213,8 +34464,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							sources = [];
 							source_el_set = new_set();
 							_find_source = function(source_el) {
-								for (var _i = 0, sources_4 = sources; _i < sources_4.length; _i++) {
-									var src = sources_4[_i];
+								for (var _i = 0, sources_6 = sources; _i < sources_6.length; _i++) {
+									var src = sources_6[_i];
 									if (src.el === source_el)
 										return src;
 								}
@@ -34263,8 +34514,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								return remove_source_el(source.el);
 							};
 							reposition_source_outlines = function() {
-								for (var _i = 0, sources_5 = sources; _i < sources_5.length; _i++) {
-									var source = sources_5[_i];
+								for (var _i = 0, sources_7 = sources; _i < sources_7.length; _i++) {
+									var source = sources_7[_i];
 									var rect = source._real_el.getBoundingClientRect();
 									var outline_el = source._outline_el;
 									if (!outline_el)
@@ -34293,8 +34544,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								if (!sources.length)
 									return;
 								override_album = [];
-								for (var _i = 0, sources_6 = sources; _i < sources_6.length; _i++) {
-									var source = sources_6[_i];
+								for (var _i = 0, sources_8 = sources; _i < sources_8.length; _i++) {
+									var source = sources_8[_i];
 									override_album.push(source.el);
 								}
 								trigger_popup_with_source(sources[0], options);
@@ -35499,295 +35750,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			else
 				return null;
 		};
-		var normalize_rotation = function(rotation) {
-			rotation = rotation % 360;
-			if (rotation < 0)
-				rotation += 360;
-			if (Math_abs(rotation - Math_round(rotation)) < 0.000001)
-				rotation = Math_round(rotation);
-			return rotation;
-		};
-		var get_rotated_canvas_bounds = function(width, height, rotation) {
-			rotation = normalize_rotation(rotation);
-			if (rotation === 0 || rotation === 180) {
-				return {
-					width: width,
-					height: height
-				};
-			}
-			if (rotation === 90 || rotation === 270) {
-				return {
-					width: height,
-					height: width
-				};
-			}
-			var radians = rotation * Math.PI / 180;
-			return {
-				width: Math.ceil(Math_abs(width * Math.cos(radians)) + Math_abs(height * Math.sin(radians))),
-				height: Math.ceil(Math_abs(width * Math.sin(radians)) + Math_abs(height * Math.cos(radians)))
-			};
-		};
-		var dataurl_to_blob = function(dataurl, cb) {
-			var match = dataurl && dataurl.match(/^data:([^;,]*)(;base64)?,([\s\S]*)$/);
-			if (!match) {
-				cb(null);
-				return;
-			}
-			try {
-				var data = null;
-				if (match[2]) {
-					var binary = atob(match[3]);
-					var bytes = new Uint8Array(binary.length);
-					for (var i = 0; i < binary.length; i++) {
-						bytes[i] = binary.charCodeAt(i);
-					}
-					data = bytes;
-				} else {
-					data = decodeURIComponent(match[3]);
-				}
-				var blob_options = null;
-				if (match[1]) {
-					blob_options = {
-						type: match[1]
-					};
-				}
-				new_blob(data, function(blob) {
-					cb(blob);
-				}, blob_options);
-			} catch (e) {
-				console_error(e);
-				cb(null);
-			}
-		};
-		var get_canvas_blob = function(canvas, mime, quality, cb) {
-			var fallback = function() {
-				var dataurl = get_canvas_src(canvas, mime, quality);
-				if (!dataurl) {
-					cb(null);
-					return;
-				}
-				dataurl_to_blob(dataurl, cb);
-			};
-			if (!canvas.toBlob) {
-				fallback();
-				return;
-			}
-			try {
-				canvas.toBlob(function(blob) {
-					if (blob) {
-						cb(blob);
-					} else {
-						fallback();
-					}
-				}, mime, quality);
-			} catch (e) {
-				console_error(e);
-				fallback();
-			}
-		};
-		var popup_rotated_export_contenttypes = {
-			jpg: "image/jpeg",
-			jpeg: "image/jpeg",
-			jpe: "image/jpeg",
-			jfif: "image/jpeg",
-			png: "image/png",
-			apng: "image/png",
-			webp: "image/webp"
-		};
-		var get_popup_rotated_export_ext = function(source) {
-			if (!source || typeof source !== "string")
-				return null;
-			source = source.trim();
-			if (!source)
-				return null;
-			var source_value = source;
-			if (/^\.[a-z0-9]+$/i.test(source_value)) {
-				source = source_value.replace(/^\./, "");
-			} else if (/^data:/i.test(source_value)) {
-				var dataurl_match = source_value.match(/^data:([^;,]+)/i);
-				if (!dataurl_match)
-					return null;
-				source = get_ext_from_contenttype(dataurl_match[1]);
-			} else {
-				var basename_split = url_basename(source_value, {
-					split_ext: true,
-					known_ext: true
-				});
-				source = basename_split[1];
-				if (!source) {
-					var format_match = source_value.match(/[?&#](?:format|fm|output|type)=([a-z0-9]+)/i);
-					if (format_match)
-						source = format_match[1];
-				}
-			}
-			if (!source || typeof source !== "string")
-				return null;
-			source = source.toLowerCase();
-			if (!(source in popup_rotated_export_contenttypes))
-				return null;
-			return source;
-		};
-		var get_popup_rotated_export_quality = function() {
-			var quality = parseFloat(settings.rotated_image_max_quality);
-			if (isNaN(quality))
-				quality = 0.92;
-			return Math_min(Math_max(quality, 0), 1);
-		};
-		var get_popup_rotated_export_options = function(filename, urls, rotation, format_ext) {
-			var ext = null;
-			var ext_sources = [filename];
-			if (format_ext)
-				ext_sources.push(format_ext);
-			for (var i = 0; i < urls.length; i++) {
-				ext_sources.push(urls[i]);
-			}
-			for (var i = 0; i < ext_sources.length; i++) {
-				ext = get_popup_rotated_export_ext(ext_sources[i]);
-				if (ext)
-					break;
-			}
-			var mime = ext ? popup_rotated_export_contenttypes[ext] : "image/png";
-			var transparent_corners = normalize_rotation(rotation) % 90 !== 0;
-			if (transparent_corners && mime === "image/jpeg")
-				mime = "image/png";
-			if (mime === "image/webp")
-				mime = "image/png";
-			return {
-				mime: mime,
-				quality: mime === "image/jpeg" ? get_popup_rotated_export_quality() : void 0
-			};
-		};
-		var get_popup_rotated_export_filename = function(filename, mime) {
-			var source_name = filename;
-			if (!source_name || !source_name.length)
-				source_name = "download";
-			var split = url_basename(source_name, {
-				split_ext: true
-			});
-			var base = split[0] || source_name;
-			var ext = get_ext_from_contenttype(mime) || split[1];
-			if (!ext)
-				return source_name;
-			return base + "." + ext;
-		};
-		var export_popup_transformed_image = function(export_media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, cleanup_cb, cb) {
-			var export_width = export_media.naturalWidth || export_media.width;
-			var export_height = export_media.naturalHeight || export_media.height;
-			if (!export_width || !export_height) {
-				if (cleanup_cb)
-					cleanup_cb();
-				return cb(false);
-			}
-			var canvas = document_createElement("canvas");
-			var bounds = get_rotated_canvas_bounds(export_width, export_height, rotation);
-			canvas.width = bounds.width;
-			canvas.height = bounds.height;
-			var context = canvas.getContext("2d");
-			if (!context) {
-				if (cleanup_cb)
-					cleanup_cb();
-				return cb(false);
-			}
-			try {
-				context.translate(bounds.width / 2, bounds.height / 2);
-				if (rotation)
-					context.rotate(rotation * Math.PI / 180);
-				if (scale_data.scaleh !== 1 || scale_data.scalev !== 1)
-					context.scale(scale_data.scaleh, scale_data.scalev);
-				context.drawImage(export_media, -export_width / 2, -export_height / 2, export_width, export_height);
-			} catch (e) {
-				console_error(e);
-				if (cleanup_cb)
-					cleanup_cb();
-				return cb(false);
-			}
-			var source_urls = [
-				current_popup_obj && current_popup_obj.url,
-				get_popup_media_url(),
-				export_media.currentSrc,
-				export_media.src
-			];
-			var export_options = get_popup_rotated_export_options(current_filename, source_urls, rotation, current_format_ext);
-			get_canvas_blob(canvas, export_options.mime, export_options.quality, function(blob) {
-				if (cleanup_cb)
-					cleanup_cb();
-				if (!blob) {
-					return cb(false);
-				}
-				var blob_mime = blob.type || export_options.mime;
-				var filename = get_popup_rotated_export_filename(current_filename, blob_mime);
-				do_blob_download(blob, filename);
-				return cb(true);
-			});
-		};
-		var load_popup_export_image = function(current_popup_obj, cb) {
-			if (!current_popup_obj || !current_popup_obj.url || !/^https?:\/\//i.test(current_popup_obj.url)) {
-				return cb(null);
-			}
-			check_image_get([deepcopy(current_popup_obj)], function(img) {
-				if (!img || img.tagName !== "IMG") {
-					return cb(null);
-				}
-				return cb(img, function() {
-					check_image_unref(img);
-				});
-			}, {
-				running: true,
-				incomplete_image: false,
-				incomplete_video: false
-			});
-		};
 		var download_popup_image = function() {
-			if (!settings.popup_download_transformed_images) {
-				do_download(popup_obj, popup_obj.filename, popup_contentlength);
-				return;
-			}
-			var media = get_popup_media_el();
-			if (!media || media.tagName !== "IMG") {
-				do_download(popup_obj, popup_obj.filename, popup_contentlength);
-				return;
-			}
-			var transforms = get_popup_transforms();
-			var rotation_data = get_rotation_data_from_transforms(transforms);
-			var scale_data = get_scale_data_from_transforms(transforms);
-			var rotation = normalize_rotation(rotation_data.deg);
-			var needs_export = rotation !== 0 || scale_data.scaleh !== 1 || scale_data.scalev !== 1;
-			if (!needs_export) {
-				do_download(popup_obj, popup_obj.filename, popup_contentlength);
-				return;
-			}
-			var width = media.naturalWidth || media.width;
-			var height = media.naturalHeight || media.height;
-			if (!width || !height) {
-				do_download(popup_obj, popup_obj.filename, popup_contentlength);
-				return;
-			}
-			var current_popup_obj = popup_obj ? deepcopy(popup_obj) : popup_obj;
-			var current_filename = current_popup_obj && current_popup_obj.filename;
-			var current_contentlength = popup_contentlength;
-			var current_format_ext = current_popup_obj && current_popup_obj.format_vars && current_popup_obj.format_vars.ext;
-			var fallback_download = function() {
-				do_download(current_popup_obj, current_filename, current_contentlength);
-			};
-			var try_requested_export = function() {
-				load_popup_export_image(current_popup_obj, function(export_media, cleanup_cb) {
-					if (!export_media) {
-						fallback_download();
-						return;
-					}
-					export_popup_transformed_image(export_media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, cleanup_cb, function(success) {
-						if (!success) {
-							fallback_download();
-						}
-					});
-				});
-			};
-			export_popup_transformed_image(media, current_popup_obj, current_filename, current_contentlength, current_format_ext, rotation, scale_data, null, function(success) {
-				if (success) {
-					return;
-				}
-				try_requested_export();
-			});
+			do_download(popup_obj, popup_obj.filename, popup_contentlength);
 		};
 		var download_popup_media = function() {
 			if (popup_obj.media_info && popup_obj.media_info.delivery && settings.enable_stream_download) {
@@ -37179,7 +37143,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		var real_xhr = unsafeWindow["XMLHttpRequest"];
 		var private_props = ["_actual", "method", "data", "url", "headers", "responseType", "response", "responseText"];
-		var passthrough_methods = ["addEventListener", "send", "open", "abort", "getAllResponseHeaders", "getResponseHeader", "overrideMimeType", "setRequestHeader"];
+		var passthrough_methods = ["send", "open", "abort", "getAllResponseHeaders", "getResponseHeader", "overrideMimeType", "setRequestHeader"];
 		// HEADERS_RECEIVED is needed by google
 		var copy_xhr_props = ["DONE", "HEADERS_RECEIVED", "LOADING", "OPENED", "UNSENT", "length"];
 		var copy_xhr_prototype_props = ["DONE", "HEADERS_RECEIVED", "LOADING", "OPENED", "UNSENT"];
@@ -37208,7 +37172,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				});
 			});
 			// add all proxy getters/setters
-			["ontimeout, timeout", "withCredentials", "onload", "onloadend", "onerror", "onprogress", "onreadystatechange", "responseType"].forEach(function(item) {
+			["ontimeout", "timeout", "withCredentials", "onload", "onloadend", "onerror", "onprogress", "onreadystatechange", "responseType"].forEach(function(item) {
 				Object.defineProperty(self, item, {
 					get: function() { return actual[item]; },
 					set: function(val) { actual[item] = val; }
@@ -37247,6 +37211,33 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 			this[get_hotprefixed("headers")][header] = value;
 		};
+		var get_hotpatch_event_cb = function(xhr, real_cb) {
+			return function() {
+				if (helpers.xhr_override_resp && this.readyState >= 3) {
+					var newresp = null;
+					try {
+						newresp = helpers.xhr_override_resp(get_req_info(this), get_resp_info(this));
+					} catch (e) {
+						console_error(e);
+					}
+					if (newresp) {
+						if (newresp.response) {
+							this[get_hotprefixed("response")] = newresp.response;
+							try {
+								this[get_hotprefixed("responseText")] = newresp.response.toString();
+							} catch (e) {
+								console_error(e);
+							}
+						}
+					}
+				}
+				return real_cb.apply(this, arguments);
+			}.bind(xhr);
+		};
+		hotxhr.prototype.addEventListener = function(type, listener, options) {
+			var real_xhr = this[get_hotprefixed("_actual")];
+			return real_xhr.addEventListener.apply(real_xhr, [type, get_hotpatch_event_cb(this, listener), options]);
+		};
 		hotxhr.prototype.send = function(data) {
 			var actual = this[get_hotprefixed("_actual")];
 			this[get_hotprefixed("data")] = data;
@@ -37283,27 +37274,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var real_cb = this[evt];
 				if (!real_cb)
 					return;
-				this[evt] = function() {
-					if (helpers.xhr_override_resp && this.readyState >= 3) {
-						var newresp = null;
-						try {
-							newresp = helpers.xhr_override_resp(get_req_info(this), get_resp_info(this));
-						} catch (e) {
-							console_error(e);
-						}
-						if (newresp) {
-							if (newresp.response) {
-								this[get_hotprefixed("response")] = newresp.response;
-								try {
-									this[get_hotprefixed("responseText")] = newresp.response.toString();
-								} catch (e) {
-									console_error(e);
-								}
-							}
-						}
-					}
-					return real_cb.apply(this, arguments);
-				}.bind(this);
+				this[evt] = get_hotpatch_event_cb(this, real_cb);
 			};
 			hotpatch_event.bind(this)("onload");
 			hotpatch_event.bind(this)("onloadend");
@@ -37359,8 +37330,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 				xhr.onerror = reject;
 				xhr.withCredentials = options.credentials === "include";
-				for (var header in options.headers) {
-					xhr.setRequestHeader(header, options.headers[header]);
+				if (options.headers && typeof options.headers === "object") {
+					if (typeof options.headers.forEach === "function") {
+						// Headers object, used by reddit and google ai
+						// thanks to BlueBull010 on github for reporting: https://github.com/qsniyg/maxurl/issues/1637
+						options.headers.forEach(function(value, header) {
+							xhr.setRequestHeader(header, value);
+						});
+					} else {
+						for (var header in options.headers) {
+							xhr.setRequestHeader(header, options.headers[header]);
+						}
+					}
 				}
 				if (options.signal) {
 					options.signal.addEventListener("abort", function() {

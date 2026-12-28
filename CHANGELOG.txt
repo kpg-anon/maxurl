@@ -1,7 +1,49 @@
-2026.3.0 (in-dev)
+2026.12.0 (in-dev)
 
 New features:
 
+ * Option to temporarily disable styles that hinder the script from detecting media (enabled by default)
+
+Improvements:
+
+ * Various improvements/fixes to existing rules (including Patreon, YouTube)
+
+Bugfixes:
+
+ * Fix source elements being ignored as sources when popping up for video tags
+ * Fix downloads not working where popups work due to incorrect headers
+
+Special thanks to GHVirus, exurd, kapa-fanta, rudolphos, iotaOmicron, fyhtma, sn3akyb3ar, a-random-lemurian, Froktime, Regis, FecklessFeck, rudolphos, adz, randomuser1574, xrock, KyuJuEX099, lololol, mahhorn56, olipra for their contributions and reports for this release
+
+---
+
+2026.11.0
+
+New features:
+
+ * Support for ~165 new websites (using ~85 new rules)
+
+Improvements:
+
+ * Various improvements/fixes to existing rules (including Google Docs, Pinterest, Reddit)
+
+Bugfixes:
+
+ * Fix crash when downloading HLS/DASH streams if blob workers aren't supported
+ * Fix extra properties disappearing when switching between album images on some websites
+ * Fix userscript failing to load on websites with setInterval blocked due to adblockers
+ * Fix XHR hotpatching failing when a Headers object was sent (#1637, thanks to BlueBull010 for reporting)
+ * Fix data URLs under ScriptCat (workaround for upstream bug)
+
+Special thanks to sn3akyb3ar, Froktime, jespermhl, a-random-lemurian, karpuzikov, BlindWanda, ChipFIN, rRoler, Liz, f2005, in-the-halfway, FibreTTP, fireattack, nimbuz, thomased9412, randomuser1574, elevate, iotaOmicron, BlueBull010, SFWarriorsfan, pikseli3a, 03302024, Burner Man, dunharg, exurd for their contributions and reports for this release
+
+---
+
+2026.6.0
+
+New features:
+
+ * Support for ~360 new websites (using ~100 new rules)
  * Popup icon beside media (#1570, disabled by default, thanks to PMiles for the idea)
 
 Improvements:
@@ -17,7 +59,7 @@ Bugfixes:
  * Fix downloading playlists with redirected URLs
  * Fix custom gallery detection for img elements with srcsets
 
-Special thanks to ValiumBear, PMiles, a-random-lemurian, remlap, haz, fyhtma, sn3akyb3ar, Froktime, Gateway31, fireattack, abc1763613206, karpuzikov, newstarshipsmell, nimbuz, ChipFIN, sunshinespecialist, Skye, Fractal-Infinity, liamengland1 for their contributions and reports for this release
+Special thanks to ValiumBear, PMiles, a-random-lemurian, remlap, haz, fyhtma, sn3akyb3ar, Froktime, Gateway31, fireattack, abc1763613206, karpuzikov, newstarshipsmell, nimbuz, ChipFIN, sunshinespecialist, Skye, Fractal-Infinity, liamengland1, in-the-halfway, f2005, unaware for their contributions and reports for this release
 
 ---
 
