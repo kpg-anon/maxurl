@@ -69277,8 +69277,11 @@ var $$IMU_EXPORT$$;
 		if (domain === "d2l930y2yx77uc.cloudfront.net" ||
 			// thanks to anonymous for reporting:
 			domain === "assets.st-note.com") {
+			// https://assets.st-note.com/img/[timestamp]-[id].png?width=4000&height=4000&fit=bounds&format=jpg&quality=90
+			//   https://assets.st-note.com/img/[timestamp]-[id].png -- 403 unless loaded by an <img>, and then re-encoded to webp
+			//   https://d2l930y2yx77uc.cloudfront.net/img/[timestamp]-[id].png -- original (binary/octet-stream)
 			return src
-				.replace(/(:\/\/[^/]+\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "$1")
+				.replace(/:\/\/[^/]+(\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://d2l930y2yx77uc.cloudfront.net$1")
 				.replace(/(\/production\/+uploads\/+images\/+[0-9]+\/+)(?:[^/]*_)?([0-9a-f]+\.[^/.]*?)(?:[?#].*)?$/, "$1$2");
 		}
 
