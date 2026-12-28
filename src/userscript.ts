@@ -67,7 +67,7 @@
 // @description:zh-TW 為11,000多個網站查找更大或原始圖像
 // @description:zh-HK 為11,000多個網站查找更大或原始圖像
 // @namespace         http://tampermonkey.net/
-// @version           2026.11.0
+// @version           2026.11.1
 // @author            qsniyg
 // @homepageURL       https://qsniyg.github.io/maxurl/options.html
 // @supportURL        https://github.com/qsniyg/maxurl/issues
@@ -97,8 +97,8 @@
 // @run-at            document-start
 // @license           Apache-2.0
 // non-greasyfork/oujs versions need updateURL and downloadURL to auto-update for certain userscript managers
-// @updateURL         https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript.meta.js
-// @downloadURL       https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript_smaller.user.js
+// @updateURL         https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript.meta.js
+// @downloadURL       https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript_smaller.user.js
 // imu:require_rules  (this is replaced by the build system for userscript versions that require external rules)
 // ==/UserScript==
 
@@ -180,7 +180,7 @@ var $$IMU_EXPORT$$;
 	var archive_options_page = "https://web.archive.org/web/20210328063940/https://qsniyg.github.io/maxurl/options.html";
 	var preferred_options_page = options_page;
 	var firefox_addon_page = "https://addons.mozilla.org/en-US/firefox/addon/image-max-url/";
-	var userscript_update_url = "https://raw.githubusercontent.com/qsniyg/maxurl/master/userscript_smaller.user.js";
+	var userscript_update_url = "https://raw.githubusercontent.com/kpg-anon/maxurl/master/userscript_smaller.user.js";
 	var greasyfork_update_url = userscript_update_url;
 	//var greasyfork_update_url = "https://greasyfork.org/scripts/36662-image-max-url/code/Image%20Max%20URL.user.js";
 	var github_issues_page = "https://github.com/qsniyg/maxurl/issues";
